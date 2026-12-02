@@ -2,9 +2,9 @@
 
 **Thời gian:** 02–11/12/2026 · Hạn chính thức: 12/12/2026, 23:59 (VN)  
 **Nhóm:** Khang (K/TV1), Trung (T/TV2), Duy (D/TV3).  
-**Cơ sở:** `clustering-paper.md` (đề bài), `paper.pdf` (SAGSC, AAAI 2023), `clustering_plan.md` (plan gốc), `clustering_plan_02-12_to_11-12_v2.md` (plan lịch mới).
+**Cơ sở:** `clustering-paper.md` (đề bài), `paper.pdf` (SAGSC, AAAI 2023), `clustering_plan.md` (kế hoạch lịch hiện hành).
 
-Phiên bản đồng bộ v2: checklist là nguồn chính về ID, owner, deadline, dependency và Done; plan lịch mới dùng cùng ID và mốc. Hai file v2 thay thế hai bản lịch 02–11/12 trước đó, không thay plan gốc tháng 11. Chưa kiểm tra repository, chưa đánh dấu task nào Done. Ngày 02/12 kiểm kê và bỏ qua công việc đã có bằng chứng đạt. Nếu sản phẩm hiện tại dùng quy ước khác nhưng đáp ứng mục đích, không tạo lại vô ích.
+Phiên bản đồng bộ v2: checklist là nguồn chính về ID, owner, deadline, dependency và Done; kế hoạch dùng cùng ID và mốc. Bộ tài liệu này là lịch hiện hành cho giai đoạn 02–11/12. Chưa kiểm tra repository, chưa đánh dấu task nào Done. Ngày 02/12 kiểm kê và bỏ qua công việc đã có bằng chứng đạt. Nếu sản phẩm hiện tại dùng quy ước khác nhưng đáp ứng mục đích, không tạo lại vô ích.
 
 ## Cách sử dụng
 

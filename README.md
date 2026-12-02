@@ -12,20 +12,37 @@
 
 Điền MSSV thật cho Khang, Trung và Duy trước khi public repository. Chi tiết task, người kiểm tra và hạn nằm trong [kế hoạch thực hiện](docs/clustering_plan.md).
 
-## Bố cục
+## Cấu trúc repo theo kế hoạch
 
-| Đường dẫn | Nội dung |
-| --- | --- |
-| `src/teamproject_clustering/` | Mã nguồn thuật toán và tiện ích dùng chung |
-| `tests/` | Kiểm tra thuật toán, dữ liệu và metrics |
-| `notebooks/` | Mỗi thực nghiệm là một marimo notebook độc lập |
-| `configs/` | Cấu hình tái lập cho E1–E4 |
-| `results/raw/` | Kết quả từng run, W&B run ID; file kết quả sinh ra không commit |
-| `results/tables/`, `results/figures/` | Bảng số liệu và hình do nhóm tạo |
-| `paper/paper.pdf` | PDF paper gốc |
-| `report/` | Nguồn báo cáo IEEE |
-| `Report.pdf` | Báo cáo hoàn chỉnh, đặt ở root trước khi nộp |
-| `docs/` | Đề bài, kế hoạch, tóm tắt paper, biên bản và ghi chú nghiên cứu |
+Cây dưới là cấu trúc mục tiêu theo plan; các file sản phẩm được thêm khi task tương ứng hoàn thành.
+
+```text
+paper/paper.pdf
+src/teamproject_clustering/       # data, graph, subspace, kernel, spectral, model,
+                                  # baselines, metrics, tracking và runner dùng chung
+configs/experiments.json          # ma trận cấu hình thực nghiệm
+tests/test_*.py                   # kiểm tra thuật toán, dữ liệu và metrics
+notebooks/
+├── 01_main_quality.py
+├── 02_runtime_comparison.py
+├── 03_kernel_ablation.py
+├── 04_new_dataset.py
+├── 05_affinity_normalization_ablation.py
+└── 06_graph_normalization_ablation.py
+results/
+├── raw/                           # kết quả từng run và provenance; không commit output lớn
+├── tables/                        # paper_reference.csv và bảng tổng hợp
+└── figures/                       # hình do nhóm tạo
+report/                            # LaTeX, references.bib và hình tự vẽ
+Report.pdf                         # báo cáo cuối ở root trước khi nộp
+docs/
+├── research/                      # manifest, đặc tả, quyết định và audit
+├── meetings/                      # biên bản
+└── submission.md                  # bằng chứng nộp bài
+README.md
+pyproject.toml
+uv.lock
+```
 
 ## Tài liệu dự án
 
@@ -33,7 +50,7 @@
 - [Kế hoạch ba thành viên](docs/clustering_plan.md)
 - [Trạng thái đăng ký và phạm vi thực nghiệm](docs/research/registration.md)
 - [Thiết kế ba ablation E3: bias, affinity normalization, graph normalization](docs/research/ablation_study-research.md)
-- [Tóm tắt SAGSC, ký hiệu và phương pháp](docs/%23%20T%C3%B3m%20t%E1%BA%AFt%20b%C3%A0i%20b%C3%A1o%20SAGSC.md)
+- [Tóm tắt SAGSC, ký hiệu và phương pháp](docs/T%C3%B3m%20t%E1%BA%AFt%20b%C3%A0i%20b%C3%A1o%20SAGSC.md)
 - [Paper gốc trên AAAI](https://doi.org/10.1609/aaai.v37i6.25918)
 - [Repository tác giả](https://github.com/chakib401/SAGSC) — chỉ dùng để đối chiếu. Bản checkout và dữ liệu địa phương nằm trong `sagsc/`, được loại khỏi repository nhóm.
 
