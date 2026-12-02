@@ -14,7 +14,7 @@
 
 ## Cấu trúc repo theo kế hoạch
 
-Cây dưới là cấu trúc mục tiêu theo plan; các file sản phẩm được thêm khi task tương ứng hoàn thành.
+Cây dưới là cấu trúc mục tiêu theo plan. Sáu notebook hiện có khung Marimo; nội dung chạy thực nghiệm, config, test và báo cáo sẽ được bổ sung khi task tương ứng hoàn thành.
 
 ```text
 paper/paper.pdf
