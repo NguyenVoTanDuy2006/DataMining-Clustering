@@ -1,0 +1,69 @@
+\section{Introduction}
+\subsection{Background and Motivation}
+In a citation network, each node represents a paper, each edge records a
+citation relationship, and each node has a feature vector derived from its
+text. Grouping papers by topic can help readers find related work. Two papers
+on the same topic may use different terms, so their citation links can help
+connect them. A paper that introduces a widely used method may also be cited
+across several fields. In that case, the text helps distinguish papers that
+cite the same work for different reasons.
+
+\subsection{Problem Statement}
+Scalable Attributed-Graph Subspace Clustering (SAGSC) partitions the nodes of
+an undirected graph into a given number of clusters $k$, using the adjacency
+matrix $A$ and the node feature matrix $X$ \cite{fettal2023sagsc}. It learns
+the node representation without class labels. SAGSC first smooths
+the features over the graph and then uses self-expression, which models a
+node's feature vector as a linear combination of vectors from the same
+subspace. With $n$ nodes, storing a coefficient for every pair already
+requires $n^2$ entries. Building a dense affinity matrix for spectral
+clustering adds another matrix of that size.
+
+\subsection{Related Work}
+\subsubsection{Least Squares Regression}
+Least Squares Regression (LSR) estimates reconstruction coefficients with an
+$\ell_2$ penalty \cite{lu2012lsr}. Highly correlated points tend to receive
+similar coefficients when they help reconstruct the same point. LSR has a
+closed-form solution, but its standard pipeline forms a dense coefficient
+matrix and derives an affinity matrix from it. Doubling the number of nodes
+quadruples the memory needed to store either dense matrix. The LSR baseline
+in the SAGSC paper uses $X$ alone, so citation links cannot help it connect
+papers that use different terms \cite[Table~3]{fettal2023sagsc}. SAGSC
+incorporates those links before the reconstruction step and stores a factor
+of the coefficient matrix.
+
+\subsubsection{Simple Graph Convolution}
+Simple Graph Convolution (SGC) removes the nonlinear activations between
+layers of a graph convolutional network and combines the weight matrices
+into a single matrix $W$
+\cite{wu2019sgc}. The original classifier can precompute $S^pX$, where $S$
+is a normalized propagation matrix and $p$ is the number of propagation
+steps. SAGSC uses this same operation to prepare the node features. Applying
+$k$-means directly to $S^pX$ assigns nodes by their distances to cluster
+centers. This can make two groups hard to separate when their points stretch
+in different directions but have similar centers. SAGSC uses self-expression
+to account for how points reconstruct one another. The choice of $p$ matters
+in both approaches because repeated smoothing can make groups harder to
+distinguish \cite{fettal2023sagsc}.
+
+\subsection{Contributions}
+The paper formulates self-expression as a projection problem. It writes the
+coefficient matrix as $C = UU^\top$, where $U$ has $k$ orthonormal columns.
+The resulting rank $k$ projection minimizes reconstruction error on the
+smoothed features $H = S^pX$ when $U$ contains the leading $k$ left singular
+vectors of $H$ \cite[Eq.~(5)]{fettal2023sagsc}.
+
+The algorithm applies a quadratic kernel feature map to each row of $U$ to
+obtain $Q$. This gives a symmetric affinity $M = QQ^\top$ with nonnegative
+entries. The algorithm computes the row sums of $M$ from $Q$ and obtains the
+spectral embedding by applying singular value decomposition (SVD) to the
+normalized factor. It therefore avoids storing either dense $n \times n$
+matrix \cite[Algorithm~1]{fettal2023sagsc}.
+
+The authors evaluate SAGSC on six datasets. On OGBN-arXiv, they report a
+mean clustering accuracy of $47.8\%$, compared with $41.9\%$ for
+$\mathrm{S}^{2}\mathrm{GC}$, a gap of 5.9 percentage points. SAGSC also
+has the lowest mean runtime among the methods reported for each dataset
+\cite[Tables~4 and~5]{fettal2023sagsc}. The paper selects $p$ by grid
+search on clustering accuracy. A reproduction with prespecified values of
+$p$ therefore compares scores obtained under a different tuning protocol.

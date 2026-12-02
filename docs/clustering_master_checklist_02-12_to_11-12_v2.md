@@ -21,8 +21,8 @@ Tổng số task: **114**, 13 Work Packages. Giờ công theo người: K 43.5h,
 
 | Done | ID | Loại | Owner | Hạn | Depends on | Effort (h) | Công việc, đầu ra và điều kiện nghiệm thu |
 |---|---|---|---|---|---|---|---|
-| [ ] | 00-01 | B | K | 02/12 | — | K 0.5 | Kiểm tra đăng ký SAGSC không trùng nhóm; lưu PDF gốc trong `paper/`, bằng chứng và trạng thái xác nhận thực tế. |
-| [ ] | 00-02 | H | K | 02/12 | 00-01 | K 0.5, T 0.5, D 0.5 | Kiểm kê repo, source, tests, notebooks, dữ liệu, run, report, link public; phân loại Done/Partial/Blocked/Not started theo bằng chứng. |
+| [x] | 00-01 | B | K | 02/12 | — | K 0.5 | Kiểm tra đăng ký SAGSC không trùng nhóm; lưu PDF gốc trong `paper/`, bằng chứng và trạng thái xác nhận thực tế. Duy xác nhận task đã xong. [Hồ sơ đăng ký](research/registration.md). |
+| [x] | 00-02 | H | K | 02/12 | 00-01 | K 0.5, T 0.5, D 0.5 | Kiểm kê repo, source, tests, notebooks, dữ liệu, run, report, link public; phân loại Done/Partial/Blocked/Not started theo bằng chứng. [Biên bản kiểm kê](research/repo_inventory_2026-12-03.md). |
 | [ ] | 00-03 | P | K | 02/12 | 00-02 | K 0.5 | Xác nhận với nhóm phạm vi E1/E2 (một phần Table 3/5, ba baseline, dùng chung lượt chạy), ba ablation, Cora; hỏi giảng viên nếu chưa rõ phạm vi. Không ghi đã duyệt khi chưa có bằng chứng. |
 | [ ] | 00-04 | H | K | 02/12 | 00-03 | K 0.5, T 0.5, D 0.5 | Chốt phân công, reviewer, giờ làm, máy benchmark, issue và lịch; ghi việc phụ thuộc và người xử lý blocker. Chốt khả dụng từng người theo giờ công thực tế, điều chỉnh backlog và lịch nếu vượt; máy benchmark tạm chọn, chốt sau pilot. Đăng ký scope chưa có phản hồi vẫn là pending. |
 | [ ] | 00-05 | H | K | 11/12 | 00-04 | K 1.5 | Cập nhật trạng thái và blocker cuối ngày; chỉ khóa mốc khi có bằng chứng; kiểm soát thay đổi phạm vi. Thực hiện hằng ngày 02–11/12 (không dồn đến hạn); cập nhật issue, giờ còn lại và blocker trước 22:00; ngày 11 trước giờ nộp. |
@@ -71,8 +71,8 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 
 | Done | ID | Loại | Owner | Hạn | Depends on | Effort (h) | Công việc, đầu ra và điều kiện nghiệm thu |
 |---|---|---|---|---|---|---|---|
-| [ ] | 04-01 | B/P | K | 02/12 | 00-02 | K 1.5, T 1.5, D 1.5 | Đọc toàn paper, ghi câu hỏi/công thức khó, hiểu input/output và hai đóng góp chính; không chỉ đọc phần được giao. Mỗi người ghi chú riêng, giải thích một công thức khó; không cần tạo file nếu đã có bằng chứng tương đương. |
-| [ ] | 04-02 | B | D | 04/12 | 04-01 | D 1.5 | Bối cảnh, motivation, bài toán, ví dụ thực tế; phân tích LSR và SGC (ý tưởng, hạn chế, ảnh hưởng thực tế); phân biệt đóng góp lý thuyết/kỹ thuật/thực nghiệm. |
+| [ ] | 04-01 | B/P | K | 02/12 | 00-02 | K 1.5, T 1.5, D 1.5 | Đọc toàn paper, ghi câu hỏi/công thức khó, hiểu input/output và hai đóng góp chính; không chỉ đọc phần được giao. Mỗi người ghi chú riêng, giải thích một công thức khó; không cần tạo file nếu đã có bằng chứng tương đương. [Ghi chú Duy](research/reading_Duy.md); task chung vẫn chờ ghi chú của Khang và Trung. |
+| [ ] | 04-02 | B | D | 04/12 | 04-01 | D 1.5 | Bối cảnh, motivation, bài toán, ví dụ thực tế; phân tích LSR và SGC (ý tưởng, hạn chế, ảnh hưởng thực tế); phân biệt đóng góp lý thuyết/kỹ thuật/thực nghiệm. [Bản nháp của Duy](research/reading_Duy.md#bản-nháp-04-02). |
 | [ ] | 04-03 | B | K | 03/12 | 04-01 | K 1.5 | Attributed graph, GCN/SGC, Laplacian, propagation S^p X, self-loop, degree, p và oversmoothing; giải thích bằng ví dụ nhỏ. |
 | [ ] | 04-04 | B | K | 03/12 | 04-01 | K 2 | Subspace, self-expressive property, objective, orthogonal constraints, nghiệm từ truncated SVD, C=UUᵀ, điều kiện rank. |
 | [ ] | 04-05 | B | D | 03/12 | 04-01 | D 2 | Quadratic kernel, bias, explicit feature map, số chiều, M=QQᵀ không âm và đối xứng; suy dẫn và ví dụ số. |
@@ -169,7 +169,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 
 | Done | ID | Loại | Owner | Hạn | Depends on | Effort (h) | Công việc, đầu ra và điều kiện nghiệm thu |
 |---|---|---|---|---|---|---|---|
-| [ ] | 11-01 | B | D | 04/12 | 04-02, 02-05 | D 1 | Introduction: vấn đề, ví dụ thực tế, ≥2 phương pháp tiền nhiệm và hạn chế, đóng góp. |
+| [ ] | 11-01 | B | D | 04/12 | 04-02, 02-05 | D 1 | Introduction: vấn đề, ví dụ thực tế, ≥2 phương pháp tiền nhiệm và hạn chế, đóng góp. [Bản nháp trong báo cáo](../report/sections/01_introduction.tex). |
 | [ ] | 11-02 | B | K | 08/12 | 05-05, 04-08, 06-05, 02-05 | K 2.5, T 1, D 2 | Methodology: K graph/subspace/SVD/time; D kernel/affinity/spectral; T KMeans/space; toàn ký hiệu, objective, sơ đồ tự vẽ, lý thuyết, complexity và so tiền nhiệm. Draft 04/12, bản hoàn chỉnh 08/12; người viết module chịu trách nhiệm nội dung tương ứng; đối chiếu quyết định toán và test. |
 | [ ] | 11-03 | B | D | 08/12 | 10-07 | D 1 | Critical Analysis đầy đủ theo WP04/10. Draft 04/12; hoàn thiện 08/12 sau E1–E4; giữ rõ nhận định paper và nhận định nhóm. |
 | [ ] | 11-04 | B | K | 08/12 | 10-06, 10-08 | K 1.5, T 1.5, D 1.5 | Experimental Reproduction: scope, datasets, baselines, metrics/protocol, E1/E2/E3/E4, code tác giả, relative deviation, phân tích sai lệch. K/T/D tự viết phần đã phân công. |
