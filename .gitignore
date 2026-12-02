@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local checkout of the authors' code and datasets, used only for comparison
+/sagsc/
+
+# Experiment outputs and downloaded data
+/results/raw/*
+!/results/raw/.gitkeep
+/data/
+
+# Local credentials
+.env
+.env.*
+!.env.example
