@@ -31,9 +31,10 @@ def _(mo):
 
 @app.cell
 def _():
-    import teamproject_clustering
+    import graph
+    import subspace
 
-    return (teamproject_clustering,)
+    return graph, subspace
 
 
 @app.cell

@@ -18,7 +18,7 @@ Cây dưới là cấu trúc mục tiêu theo plan. Sáu notebook hiện có khu
 
 ```text
 paper/paper.pdf
-src/teamproject_clustering/       # data, graph, subspace, kernel, spectral, model,
+src/                              # data, graph, subspace, kernel, spectral, model,
                                   # baselines, metrics, tracking và runner dùng chung
 configs/experiments.json          # ma trận cấu hình thực nghiệm
 tests/test_*.py                   # kiểm tra thuật toán, dữ liệu và metrics
@@ -60,7 +60,7 @@ Yêu cầu Python 3.12 và `uv`.
 
 ```bash
 uv sync
-uv run teamproject-clustering
+uv run pytest
 ```
 
 Các lệnh thực nghiệm, dependencies và hướng dẫn tải dữ liệu sẽ được bổ sung cùng notebook tương ứng. Dataset lớn được tải từ nguồn công khai theo hướng dẫn trong notebook/README, không lưu trực tiếp trong Git.
