@@ -1,22 +1,51 @@
 \section{Experimental Reproduction}
 \subsection{Experimental Setup}
 \subsubsection{Datasets}
-% TODO: Describe ACM, DBLP, Wiki, and Cora, including versions and preprocessing.
+We evaluate on three benchmark citation/hyperlink graphs from Table~2 of the paper (ACM, DBLP, Wiki) and one additional citation network not included in the paper (Cora) for generalization testing (E4). All sources are pinned by commit and verified via SHA-256 in \texttt{configs/datasets\_manifest.json}. Table~\ref{tab:dataset-stats} summarizes the verified statistics.
+
+\begin{table}[t]
+\centering
+\caption{Verified dataset statistics from \texttt{configs/datasets\_manifest.json}. For ACM, DBLP, and Wiki, edge counts report upper-triangle nonzeros of $W$ including source self-loops to match the paper's Table~2 convention; for Cora, edges are the undirected binary union of citation links without self-loops.}
+\label{tab:dataset-stats}
+\begin{tabular}{lrrrrr}
+\hline
+Dataset & Nodes ($n$) & Edges & Features ($d$) & Classes ($k$) & Imbalance \\
+\hline
+ACM  & 3,025 & 16,153 & 1,870 & 3  & 1.10 \\
+DBLP & 4,057 & 2,502,276 & 334 & 4 & 1.61 \\
+Wiki & 2,405 & 12,761$^\dagger$ & 4,973 & 17 & 45.11 \\
+Cora (E4) & 2,708 & 5,278 & 1,433 & 7 & 4.54 \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent$^\dagger$ACM and DBLP match Table~2 of the paper exactly. On Wiki, the pinned SAGSC archive matches $n = 2{,}405$, $d = 4{,}973$, $k = 17$, and class imbalance $45.1$, while the same upper-triangle count yields $12{,}761$ nonzeros (including $1{,}165$ self-loops and edge weights up to $16.0$) compared to $14{,}001$ printed in Table~2. Following DL-01, the loader preserves source weights and self-loops on ACM/DBLP/Wiki and passes a symmetric CSR \texttt{float64} adjacency matrix together with dense \texttt{float64} features to \texttt{graph.propagate\_features}.
 
 \subsubsection{Compared Methods}
 % TODO: Describe SAGSC and the three clustering baselines.
 
 \subsubsection{Metrics}
-% TODO: Define ACC, NMI, and ARI, including implementation conventions.
+Clustering quality is evaluated with three standard external metrics implemented in \texttt{src/metrics.py} (DL-14):
+\begin{itemize}
+    \item \textbf{Clustering Accuracy (ACC / CA)}: maximum fraction of correctly matched nodes over all cluster-to-class permutations, computed via the Hungarian algorithm (\texttt{scipy.optimize.linear\_sum\_assignment}) on a padded square contingency matrix.
+    \item \textbf{Normalized Mutual Information (NMI)}: symmetric arithmetic-mean normalization (\texttt{average\_method="arithmetic"}) following Strehl and Ghosh (2002).
+    \item \textbf{Adjusted Rand Index (ARI)}: chance-corrected pairwise clustering agreement following Hubert and Arabie (1985).
+\end{itemize}
+Raw artifacts store metrics in $[0, 1]$ (ARI $\in [-1, 1]$); report tables multiply by $100$ to report percentages matching Table~3 of the paper.
 
 \subsubsection{Reproducibility Protocol}
-% TODO: Record seeds, hyperparameters, software versions, hardware, and run stages.
+All runs are orchestrated by \texttt{src/runner.py} using \texttt{configs/experiments.json} over ten fixed seeds ($0$--$9$). Unlike the paper---which reports the best accuracy from a grid search over propagation power $p$ on a 12\,GB GPU in TensorFlow---our protocol fixes $p = 2$ for ACM, DBLP, and Cora and $p = 4$ for Wiki to prevent label leakage during hyperparameter selection. K-Means uses \texttt{n\_init=20}, \texttt{k-means++}, \texttt{max\_iter=300}, \texttt{tol=1e-4}, and \texttt{lloyd} (DL-13). Subspace SVD uses SciPy PROPACK (dense NumPy SVD when $\max(n,d) \le 64$ or $k = \min(n,d)$) rather than randomized SVD (DL-04). Wall-clock runtime is measured with \texttt{time.perf\_counter()} strictly from in-RAM \texttt{DatasetBundle} inputs to predicted labels, after one untimed warm-up per configuration, excluding file I/O, metric evaluation, and W\&B logging. Every run is persisted atomically as JSON before optional W\&B logging, with failed runs logged explicitly rather than retried under different seeds.
 
 \subsection{Main Clustering-Quality Results (E1)}
 % TODO: Compare reproduced results with paper values and report mean and standard deviation.
+% Preliminary DBLP baselines recorded in results/tables/trung_baselines_summary.csv (10 seeds):
+% kmeans: ACC 38.7 +/- 0.4, NMI 11.6 +/- 0.4, ARI 7.0 +/- 0.3
+% sgc_kmeans (p=2): ACC 73.6 +/- 0.0, NMI 55.3 +/- 0.0, ARI 55.0 +/- 0.0
+% [PENDING: DBLP SC & SAGSC; ACM and Wiki E1 runs from Khang/Duy]
 
 \subsection{Runtime Comparison (E2)}
-% TODO: Compare runtime under the shared timing protocol and discuss comparability.
+E2 reuses the valid \texttt{final} runs of E1 without introducing separate benchmark runs (see \texttt{notebooks/02\_runtime\_comparison.py}). Because Table~5 of the paper measures TensorFlow GPU execution whereas our implementation runs on CPU with SciPy/scikit-learn and PROPACK SVD, absolute seconds are not directly comparable; analysis focuses on within-machine relative speedups. Preliminary DBLP CPU runtimes over 10 seeds are $2.944 \pm 0.059$\,s for \texttt{kmeans} and $3.347 \pm 0.040$\,s for \texttt{sgc\_kmeans} ($p = 2$).
+% [PENDING: Complete E2 table and speedup analysis once all 120 E1 runs (ACM, DBLP, Wiki x 4 methods) are merged.]
 
 \subsection{Ablation Study (E3)}
 \subsubsection{Kernel-Bias Ablation (AB1)}
@@ -29,10 +58,31 @@
 % TODO: Compare symmetric with random-walk normalization.
 
 \subsection{Evaluation on the New Dataset (E4)}
-% TODO: Report and interpret results on Cora.
+Table~\ref{tab:e4-cora} reports the E4 evaluation on Cora ($p = 2$, $k = 7$, seeds $0$--$9$) from \texttt{notebooks/04\_new\_dataset.py}.
+
+\begin{table}[t]
+\centering
+\caption{Clustering quality (\%) and CPU runtime (s) on Cora ($p = 2$, $k = 7$, mean $\pm$ std over 10 seeds).}
+\label{tab:e4-cora}
+\begin{tabular}{lrrrr}
+\hline
+Method & ACC (\%) & NMI (\%) & ARI (\%) & Time (s) \\
+\hline
+K-Means ($X$) & $34.7 \pm 2.2$ & $16.7 \pm 1.9$ & $9.5 \pm 1.1$ & $4.248 \pm 0.270$ \\
+SGC + K-Means ($A, X$) & $58.0 \pm 4.3$ & $48.1 \pm 1.8$ & $35.5 \pm 4.0$ & $4.692 \pm 0.260$ \\
+SC ($A$) & \multicolumn{4}{c}{\textit{[PENDING: Duy \texttt{spectral\_graph}]}} \\
+SAGSC ($A, X$) & \multicolumn{4}{c}{\textit{[PENDING: Khang \texttt{model.py} + Duy \texttt{kernel}/\texttt{spectral}]}} \\
+\hline
+\end{tabular}
+\end{table}
+
+Preliminary observations from the completed baselines: (1) two-hop graph propagation raises Cora performance substantially over feature-only K-Means (+23.3 pp ACC, +31.4 pp NMI, +26.0 pp ARI) for only $\sim 0.44$\,s of additional CPU time; (2) seed variance is markedly higher on Cora ($\pm 4.3\%$ ACC) than on DBLP ($\pm 0.0\%$ ACC) due to Cora's sparser edge structure ($5{,}278$ edges) and higher class imbalance ($4.54$). Generalization remains bounded because Cora is still a homophilic citation network; final conclusions await the pending SC and SAGSC runs.
 
 \subsection{Comparison with the Paper and Author Code}
 % TODO: Keep paper, author-code, and group results distinct and traceable.
 
 \subsection{Discrepancy Analysis}
 % TODO: Explain observed differences using evidence from configurations and runs.
+% Note for final analysis: On DBLP, raw-feature kmeans (38.7% ACC) and fixed-p=2 sgc_kmeans (73.6% ACC)
+% sit below Table 3 (67.9% and 88.8%), pointing to feature normalization / K-Means metric / p-grid-search
+% differences to verify during task 09-11 author-code comparison.
