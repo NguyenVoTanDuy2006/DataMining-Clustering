@@ -1,15 +1,20 @@
 [project]
 name = "teamproject-clustering"
 version = "0.1.0"
-description = "Add your description here"
+description = "Independent reproduction and analysis of Scalable Attributed-Graph Subspace Clustering (SAGSC)"
 readme = "README.md"
 authors = [
     { name = "Nguyen Vo Tan Duy", email = "nguyenvotanduy2006@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "numpy>=2.5.5",
-    "scipy>=1.17",
+    "marimo>=0.10",
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "scipy>=1.15",
+    "wandb>=0.18",
 ]
 
 [build-system]
@@ -23,5 +28,5 @@ sources = ["src"]
 
 [dependency-groups]
 dev = [
-    "pytest>=9.2.0",
+    "pytest>=8.0",
 ]

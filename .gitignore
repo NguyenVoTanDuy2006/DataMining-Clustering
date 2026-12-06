@@ -16,6 +16,7 @@ wheels/
 /results/raw/*
 !/results/raw/.gitkeep
 /data/
+/wandb/
 
 # Local credentials
 .env

@@ -2,14 +2,14 @@
 
 ## Project Structure & Module Organization
 
-This is a Python 3.12 clustering research project. Reusable code belongs in `src/teamproject_clustering/`; the current package contains only a starter CLI. `docs/clustering-paper.md` is the project brief and defines the paper analysis, experiments, and submission requirements. `docs/clustering_plan.md` is the task-by-task plan for the three-person SAGSC project. Keep the original paper at `paper/paper.pdf`, one marimo experiment per file in `notebooks/`, and the final `Report.pdf` at the repository root. Keep large datasets on Hugging Face or Kaggle and link them from the README.
+This is a Python 3.12 clustering research project. Reusable code belongs in flat modules under `src/` (e.g., `src/data.py`, `src/graph.py`, `src/subspace.py`, `src/metrics.py`, `src/baselines.py`, `src/tracking.py`, `src/runner.py`) imported directly via `import graph`, `import data`, etc. `docs/clustering-paper.md` is the project brief and defines the paper analysis, experiments, and submission requirements. `docs/clustering_plan.md` is the task-by-task plan for the three-person SAGSC project. Keep the original paper at `paper/paper.pdf`, one marimo experiment per file in `notebooks/`, and the final `Report.pdf` at the repository root. Keep large datasets on Hugging Face or Kaggle and link them from the README.
 
 ## Build, Test, and Development Commands
 
-- `uv sync` creates the environment and installs the package from `pyproject.toml`.
-- `uv run teamproject-clustering` runs the current starter CLI.
+- `uv sync` creates the environment and installs dependencies and local modules from `pyproject.toml`.
+- `uv run pytest` runs the test suite in `tests/`.
 - `uv build` creates distribution artifacts in `dist/` when packaging needs checking.
-- `uv run marimo edit notebooks/01_main_experiments.py` opens an experiment after marimo has been added as a dependency and the notebook exists.
+- `uv run marimo edit notebooks/01_main_quality.py` opens a marimo experiment notebook.
 
 There is no configured lint command or test suite yet. Add dependencies to `pyproject.toml` as the implementation requires them.
 
