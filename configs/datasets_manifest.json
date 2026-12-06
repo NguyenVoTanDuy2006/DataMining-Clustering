@@ -1,0 +1,94 @@
+{
+  "manifest_version": "1.0",
+  "preprocessing_version": "1.0",
+  "updated_at": "2026-12-07",
+  "datasets": {
+    "acm": {
+      "role": "benchmark_e1_e2_e3",
+      "source_url": "https://raw.githubusercontent.com/chakib401/SAGSC/97a6e01f66086f1bae5f0dce107ee3c48a0d6fe8/data.zip",
+      "source_commit": "97a6e01f66086f1bae5f0dce107ee3c48a0d6fe8",
+      "archive_sha256": "8b533ed84eb33c3fca417404c1e0279eedbb4f616a0bb3593c4684a9556ff7af",
+      "file_sha256": "c87ee21d81218c41bdde1d66a10080835899a1f45d6d6cdefa11859148fba3b3",
+      "edge_convention": "preserve_source_weights_and_self_loops",
+      "n_nodes": 3025,
+      "n_features": 1870,
+      "n_clusters": 3,
+      "n_edges_upper_tri_with_diag": 16153,
+      "n_edges_undirected_no_diag": 13128,
+      "n_self_loops_in_source": 3025,
+      "max_edge_weight": 1.0,
+      "class_imbalance": 1.0995,
+      "class_counts": [1061, 965, 999],
+      "paper_table2_notes": "Matches Table 2 exactly (3,025 nodes; 16,153 edges counting upper triangle incl. diagonal; 1,870 features; 3 classes; imbalance 1.1)."
+    },
+    "dblp": {
+      "role": "benchmark_e1_e2_e3",
+      "source_url": "https://raw.githubusercontent.com/chakib401/SAGSC/97a6e01f66086f1bae5f0dce107ee3c48a0d6fe8/data.zip",
+      "source_commit": "97a6e01f66086f1bae5f0dce107ee3c48a0d6fe8",
+      "archive_sha256": "8b533ed84eb33c3fca417404c1e0279eedbb4f616a0bb3593c4684a9556ff7af",
+      "file_sha256": "4980c995e68c3f61781106124c1eb08f02e3058865fa3cf5e4c2e0afe5c931d3",
+      "edge_convention": "preserve_source_weights_and_self_loops",
+      "n_nodes": 4057,
+      "n_features": 334,
+      "n_clusters": 4,
+      "n_edges_upper_tri_with_diag": 2502276,
+      "n_edges_undirected_no_diag": 2498219,
+      "n_self_loops_in_source": 4057,
+      "max_edge_weight": 1.0,
+      "class_imbalance": 1.6067,
+      "class_counts": [1197, 745, 1109, 1006],
+      "paper_table2_notes": "Matches Table 2 exactly (4,057 nodes; 2,502,276 edges counting upper triangle incl. diagonal; 334 features; 4 classes; imbalance 1.6)."
+    },
+    "wiki": {
+      "role": "benchmark_e1_e2_e3",
+      "source_url": "https://raw.githubusercontent.com/chakib401/SAGSC/97a6e01f66086f1bae5f0dce107ee3c48a0d6fe8/data.zip",
+      "source_commit": "97a6e01f66086f1bae5f0dce107ee3c48a0d6fe8",
+      "archive_sha256": "8b533ed84eb33c3fca417404c1e0279eedbb4f616a0bb3593c4684a9556ff7af",
+      "file_sha256": "1b59b0b19cbf398bbc5c1c940f3c262300bcd56dae04890094666f9d220533b3",
+      "edge_convention": "preserve_source_weights_and_self_loops",
+      "n_nodes": 2405,
+      "n_features": 4973,
+      "n_clusters": 17,
+      "n_edges_upper_tri_with_diag": 12761,
+      "n_edges_undirected_no_diag": 11596,
+      "n_self_loops_in_source": 1165,
+      "max_edge_weight": 16.0,
+      "class_imbalance": 45.1111,
+      "class_counts": [92, 406, 203, 103, 10, 361, 157, 53, 109, 11, 269, 179, 9, 30, 77, 228, 108],
+      "paper_table2_notes": "Matches Table 2 on nodes (2,405), features (4,973), classes (17), and imbalance (45.1); upper-triangle nonzeros incl. diagonal = 12,761 vs. 14,001 printed in Table 2 (archive preserves weighted edges up to 16.0 and 1,165 self-loops)."
+    },
+    "cora": {
+      "role": "new_dataset_e4",
+      "source_urls": {
+        "cora.content": "https://raw.githubusercontent.com/tkipf/pygcn/1600b5b748b3976413d1e307540ccc62605b4d6d/data/cora/cora.content",
+        "cora.cites": "https://raw.githubusercontent.com/tkipf/pygcn/1600b5b748b3976413d1e307540ccc62605b4d6d/data/cora/cora.cites"
+      },
+      "source_commit": "1600b5b748b3976413d1e307540ccc62605b4d6d",
+      "combined_sha256": "fd7960091684c60210816292da99b9b57a30fc20498ab78fd0118827ae5ded82",
+      "file_sha256": {
+        "cora.content": "b8ebed0fd45e53995abafd1b70cf6a9fcc8f86abc5826d69b97fe6ca46e9c8ee",
+        "cora.cites": "ec1a372391b7f0f60a6aff0084e8abd8f19f0faa7e1f2441a41c492042d5945e"
+      },
+      "edge_convention": "undirected_binary_union_no_self_loops",
+      "n_nodes": 2708,
+      "n_features": 1433,
+      "n_clusters": 7,
+      "n_edges_upper_tri_with_diag": 5278,
+      "n_edges_undirected_no_diag": 5278,
+      "n_self_loops_in_source": 0,
+      "max_edge_weight": 1.0,
+      "class_imbalance": 4.5444,
+      "class_counts": [298, 418, 818, 426, 217, 180, 351],
+      "label_names": [
+        "Case_Based",
+        "Genetic_Algorithms",
+        "Neural_Networks",
+        "Probabilistic_Methods",
+        "Reinforcement_Learning",
+        "Rule_Learning",
+        "Theory"
+      ],
+      "paper_table2_notes": "Additional citation network (Sen et al., 2008; LINQS/pygcn mirror) used for E4 generalization experiment; not part of SAGSC Table 2."
+    }
+  }
+}
