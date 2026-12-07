@@ -63,7 +63,7 @@ Giữ package hiện có, không tạo lại thư mục nếu đã có sản ph�
 
 ```text
 paper/paper.pdf
-src/teamproject_clustering/   # data, graph, subspace, kernel, spectral, model, baselines, metrics, tracking, runner
+src/                          # data, graph, subspace, kernel, spectral, model, baselines, metrics, tracking, runner
 configs/experiments.json
 tests/test_*.py
 notebooks/01_main_quality.py

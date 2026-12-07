@@ -23,3 +23,7 @@ wheels/
 !.env.example
 template/
 /report/.output/
+/.omx
+/.specify
+/.agents
+.AGENTS.md

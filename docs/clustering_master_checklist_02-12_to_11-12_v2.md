@@ -33,7 +33,7 @@ Tổng số task: **114**, 13 Work Packages. Giờ công theo người: K 43.5h,
 |---|---|---|---|---|---|---|---|
 | [ ] | 01-01 | B/H | K | 02/12 | 00-02 | K 0.5 | Repo GitHub nhóm, đủ quyền cho ba thành viên; clone/push thử; public trước khi nộp. Không tạo repo mới nếu repo hiện tại dùng được. |
 | [ ] | 01-02 | H | K | 02/12 | 01-01 | K 0.5 | Thống nhất branch/PR/review/merge; Trung và Duy không sửa chồng `baselines.py`; main có phiên bản tích hợp ổn định. |
-| [ ] | 01-03 | H | T | 02/12 | 01-01 | T 0.5 | Khởi tạo/kiểm tra `src/teamproject_clustering/`, `notebooks/`, `tests/`, `configs/`, `results/`, `report/`, `paper/`; khung package và cấu hình build/install đã có; xác minh import tại 01-06 và 02-01. |
+| [ ] | 01-03 | H | T | 02/12 | 01-01 | T 0.5 | Khởi tạo/kiểm tra `src/`, `notebooks/`, `tests/`, `configs/`, `results/`, `report/`, `paper/`; khung package và cấu hình build/install đã có; xác minh import tại 01-06 và 02-01. |
 | [ ] | 01-04 | P/H | T | 02/12 | 01-01 | T 0.5 | Kiểm tra Python 3.12 theo plan (đề bài ≥3.9), uv và môi trường `.venv`; nếu môi trường hiện tại khác và hợp lệ thì ghi rõ thay đổi. |
 | [ ] | 01-05 | H | T | 02/12 | 01-03, 01-04 | T 0.75 | Kiểm tra `pyproject.toml`, `uv.lock`; khai báo NumPy, SciPy, scikit-learn, marimo, wandb, pytest và dependency thực sự dùng cho dữ liệu/vẽ hình; không dùng thư viện thay thế implementation SAGSC. Sync môi trường local đầu tiên và kiểm tra import dependency trước smoke ngày 02/12; dùng lockfile hiện có nếu hợp lệ; khai báo package build/install và dependency hỗ trợ thực sự cần thiết; không yêu cầu TensorFlow ở môi trường chính. |
 | [ ] | 01-06 | H | T | 03/12 | 01-05 | T 0.75 | Cài từ lockfile (`uv sync --locked` nếu cấu hình uv tương thích); kiểm tra import, phiên bản, package local; một người khác clone và cài độc lập thành công. |
@@ -42,7 +42,7 @@ Tổng số task: **114**, 13 Work Packages. Giờ công theo người: K 43.5h,
 | [ ] | 01-09 | B/H | T | 03/12 | 01-06, 01-08 | T 0.5 | README ban đầu có setup, lệnh chạy notebook/test, thông tin thành viên/MSSV hoặc mục còn thiếu cần điền; kiểm tra lệnh thực tế. |
 | [ ] | 01-10 | H | T | 02/12 | 01-04, 00-04 | T 0.25 | Ma trận môi trường: local dev, benchmark, author, Molab, clean clone; ghi Python/dependency, đường dẫn, cách chạy, quyền và người phụ trách; ghi máy dự kiến, khóa máy tại 08-05/06. |
 
-Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`, `uv run python -c "import numpy, scipy, sklearn, marimo, wandb, teamproject_clustering"`, `uv run marimo --version`, `uv run pytest tests/` khi có test suite. Không giả định đã chạy.
+Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`, `uv run python -c "import numpy, scipy, sklearn, marimo, wandb, graph, subspace"`, `uv run marimo --version`, `uv run pytest tests/` khi có test suite. Không giả định đã chạy.
 
 ## WP02 — Notebook, W&B, Molab và LaTeX setup (02–04/12)
 
@@ -124,7 +124,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 | Done | ID | Loại | Owner | Hạn | Depends on | Effort (h) | Công việc, đầu ra và điều kiện nghiệm thu |
 |---|---|---|---|---|---|---|---|
 | [ ] | 08-01 | P/H | T | 04/12 | 05-04, 05-05, 03-02 | T 0.5 | `configs/experiments.json`: ma trận cấu hình, seed 0–9, ACM/DBLP p=2, Wiki p=4, Cora p=2 k=7; k=số lớp benchmark, n_init=20, tham số SVD tường minh. |
-| [ ] | 08-02 | H | T | 04/12 | 06-05, 06-06, 06-08, 08-01, 08-03, 08-10 | T 1 | Hàm/runner dùng chung gọi loader, model/baseline, timer, metrics, lưu raw và W&B; notebook gọi được từng thực nghiệm, markdown từng bước. Không bắt buộc tạo framework riêng. Đặt runner dùng chung ở src/teamproject_clustering/ (ví dụ runner.py, hoặc hàm hiện có tương đương), không tạo framework; các notebook gọi runner, có hướng dẫn chế độ reproduce và đọc artifacts. |
+| [ ] | 08-02 | H | T | 04/12 | 06-05, 06-06, 06-08, 08-01, 08-03, 08-10 | T 1 | Hàm/runner dùng chung gọi loader, model/baseline, timer, metrics, lưu raw và W&B; notebook gọi được từng thực nghiệm, markdown từng bước. Không bắt buộc tạo framework riêng. Đặt runner dùng chung ở src/ (ví dụ runner.py, hoặc hàm hiện có tương đương), không tạo framework; các notebook gọi runner, có hướng dẫn chế độ reproduce và đọc artifacts. |
 | [ ] | 08-03 | B/H | T | 04/12 | 02-02, 08-10 | T 0.75 | `tracking.py`: run ID, stage, dataset/checksum, method, variant, seed, hyperparams, normalization, commit, environment, metrics, runtime, source ID; W&B finish và raw CSV/JSON. Bản ghi lỗi không được coi là run thành công; bảo đảm raw lưu trước upload, đồng bộ W&B sau khi lỗi mạng, không đếm run hai lần. |
 | [ ] | 08-04 | H | T | 05/12 | 08-02 | T 0.5 | Quy tắc run key, phát hiện duplicate/missing/failed run, resume/retry, giữ lịch sử; không đếm pilot/clean-run vào final. |
 | [ ] | 08-05 | P/H | T | 05/12 | 01-10, 08-02 | T 0.5 | Runtime protocol: máy, CPU/RAM/GPU nếu dùng, số luồng, phiên bản, warm-up; timer từ dữ liệu ở RAM đến nhãn, loại I/O/metric/upload; chạy tuần tự, không tranh chấp tài nguyên. Ghi tên máy/chủ máy hoặc instance cụ thể, hệ điều hành, BLAS/thread limit; 12 warm-up E1 (mỗi phương pháp/tập), không tính vào final. Nếu không giữ được cùng máy, đo lại các phép so runtime bị ảnh hưởng. |
