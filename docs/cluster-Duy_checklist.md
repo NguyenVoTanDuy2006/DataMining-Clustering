@@ -6,6 +6,14 @@
 
 Đánh dấu `[x]` khi đầu ra có thật và đạt tiêu chí nghiệm thu. Ghi link file, commit, test, W&B run hoặc biên bản làm bằng chứng.
 
+## Cập nhật 08/12 — Google Colab
+
+Các mục Marimo/Molab trong lịch cũ bên dưới là mốc lịch sử. Áp dụng lịch Colab trong [kế hoạch hiện hành](clustering_plan.md#chuyển-notebook-sang-colab--cập-nhật-0812) và Master Checklist cho phần notebook còn lại.
+
+- [ ] **08/12 — 02-01, 02-03:** Chuyển sáu notebook sang .ipynb. Chạy thử setup và import trên Colab CPU từ runtime mới với notebook E1; lưu commit và log.
+- [ ] **09/12 — 02-07:** Xác minh Colab tải được dữ liệu và kết quả thực nghiệm, gồm nguồn E1 cho E2 và đối chứng Full của E3.
+- [ ] **10/12 — 12-04, 12-05, 12-13:** Run all notebook 03/05 từ runtime sạch, hỗ trợ nghiệm thu sáu notebook và kiểm tra sáu link Open in Colab trong README.
+
 ## Việc theo deadline
 
 ### 09/11 — Dựng khung báo cáo và notebook
