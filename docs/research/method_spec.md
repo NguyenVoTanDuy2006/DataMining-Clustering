@@ -78,7 +78,7 @@ Vào: A, X, k, p, b = 1/√2, seed
 Ra: π, Z
 ```
 
-Dòng 2–8 ứng với Algorithm 1; dòng 6 gộp các bước tính $r=Q^\top\mathbf 1$ và $D=\mathrm{diag}(Qr)$.
+Dòng 2–8 ứng với Algorithm 1; dòng 6 gộp các bước tính $r=Q^\top\mathbf 1$ và $D=\mathrm{diag}(Qr)$. Implementation kiểm tra ngưỡng degree ở DL-11 trước khi chia. Bước spectral yêu cầu hạng số của đầu vào ít nhất $k+1$, dùng ngưỡng $\max(n,m)\varepsilon\sigma_{\max}$ để tránh lấy vector từ không gian ứng với singular value bằng 0.
 
 ## 4. Từng module
 
@@ -193,3 +193,5 @@ Khang duyệt ngày 2026-12-05; phần $\hat Q$ và degree affinity còn chờ D
 | Khang | Mục 1–5, DL-01 đến DL-05 | | |
 | Duy | `kernel`, `spectral`, DL-06 đến DL-12, `05-02` | | |
 | Trung | `data`, `baselines`, `metrics`, `tracking`, tham số K-Means, DL-01 (data), DL-13, DL-14 | 2026-12-07 | Đã xác nhận (trả `DatasetBundle`, giữ self-loop/trọng số nguồn ACM/DBLP/Wiki, bổ sung `run_key`/`timestamp_utc`/`error_message`, `n_init=20`) |
+
+Đối chiếu implementation cho DL-06 đến DL-12: [kernel](../../src/kernel.py), [spectral](../../src/spectral.py), [unit tests](../../tests/test_kernel_spectral.py) và [ví dụ tính tay](reading_Duy.md#affinity-và-spectral-embedding). Test so sánh $QQ^\top$ và degree với kernel tính trực tiếp, rồi so không gian con của embedding với eigendecomposition của affinity trên ma trận nhỏ cho cả hai bias và cả hai chế độ chuẩn hóa.

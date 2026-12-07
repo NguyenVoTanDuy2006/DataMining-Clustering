@@ -59,7 +59,7 @@ uv.lock
 Yêu cầu Python 3.12 và `uv`.
 
 ```bash
-uv sync
+uv sync --locked
 uv run pytest
 ```
 
@@ -78,6 +78,14 @@ uv run marimo edit notebooks/04_new_dataset.py
 ```
 
 Khi đã đăng nhập Weights & Biases (`wandb login`), dùng `--wandb-mode online` hoặc đồng bộ các run offline bằng `uv run wandb sync wandb/offline-run-*`.
+
+### Khung báo cáo và notebook E2
+
+Chạy `(cd report && bash build.sh)` từ root để biên dịch bản nháp IEEE. Mỗi chương có file riêng trong `report/sections/`.
+
+E2 cần mã nguồn và artifact của cùng commit. Từ root của checkout đã ghim commit, dùng `uv sync --locked` rồi `uv run marimo edit notebooks/02_runtime_comparison.py`. Notebook đọc các run E1 thành công từ `results/raw/` hoặc CSV `results/tables/runs_summary.csv`, và đọc số đối chiếu từ `results/tables/paper_reference.csv`. Các file CSV cho phép xem E2 mà không cần token W&B.
+
+Theo [kế hoạch chuyển sang Colab](docs/clustering_plan.md#chuyển-notebook-sang-colab--cập-nhật-0812), các file Marimo hiện có là nguồn để chuyển sang `.ipynb`. Các lần chạy notebook tiếp theo dùng Colab. Link Open in Colab sẽ được cập nhật sau khi có file `.ipynb` trên GitHub.
 
 ## Thực nghiệm và liên kết công khai
 
