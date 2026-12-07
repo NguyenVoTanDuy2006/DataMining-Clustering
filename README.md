@@ -63,19 +63,33 @@ uv sync
 uv run pytest
 ```
 
-Các lệnh thực nghiệm, dependencies và hướng dẫn tải dữ liệu sẽ được bổ sung cùng notebook tương ứng. Dataset lớn được tải từ nguồn công khai theo hướng dẫn trong notebook/README, không lưu trực tiếp trong Git.
+### Tải dữ liệu và chạy thực nghiệm
+
+Dữ liệu lớn không lưu trong Git; `src/data.py` tự động tải từ nguồn công khai đã ghim commit và xác minh SHA-256 theo [configs/datasets_manifest.json](configs/datasets_manifest.json) (ACM/DBLP/Wiki từ archive SAGSC; Cora từ mirror LINQS/pygcn).
+
+```bash
+# Chạy baseline của Trung trên DBLP (E1) và Cora (E4)
+uv run python src/runner.py --experiment E1 --datasets dblp --methods kmeans sgc_kmeans --stage final --wandb-mode offline
+uv run python src/runner.py --experiment E4 --datasets cora --methods kmeans sgc_kmeans --stage final --wandb-mode offline
+
+# Mở notebook Marimo
+uv run marimo edit notebooks/02_runtime_comparison.py
+uv run marimo edit notebooks/04_new_dataset.py
+```
+
+Khi đã đăng nhập Weights & Biases (`wandb login`), dùng `--wandb-mode online` hoặc đồng bộ các run offline bằng `uv run wandb sync wandb/offline-run-*`.
 
 ## Thực nghiệm và liên kết công khai
 
 | Thực nghiệm | Notebook | Molab | W&B run |
 | --- | --- | --- | --- |
-| E1 — Chất lượng trên ACM, DBLP, Wiki | `notebooks/01_main_quality.py` | Chưa publish | Chưa chạy |
-| E2 — So sánh thời gian | `notebooks/02_runtime_comparison.py` | Chưa publish | Chưa chạy |
+| E1 — Chất lượng trên ACM, DBLP, Wiki | `notebooks/01_main_quality.py` | Chưa publish | Đã chạy 20/40 run DBLP (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
+| E2 — So sánh thời gian | `notebooks/02_runtime_comparison.py` | Chưa publish | Tái dùng E1 (hiện có 20/120 run) |
 | E3 / AB1 — Bỏ bias kernel | `notebooks/03_kernel_ablation.py` | Chưa publish | Chưa chạy |
-| E4 — Đánh giá trên Cora | `notebooks/04_new_dataset.py` | Chưa publish | Chưa chạy |
+| E4 — Đánh giá trên Cora | `notebooks/04_new_dataset.py` | Chưa publish | Đã chạy 20/40 run Cora (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
 | E3 / AB2 — Bỏ chuẩn hóa degree affinity | `notebooks/05_affinity_normalization_ablation.py` | Chưa publish | Chưa chạy |
 | E3 / AB3 — Symmetric so với random-walk normalization | `notebooks/06_graph_normalization_ablation.py` | Chưa publish | Chưa chạy |
 
 Phạm vi kế hoạch cập nhật gồm sáu notebook. E3 chạy trên ACM/Wiki, 10 seed cho Full và từng biến thể; Full dùng chung cho ba phép đối chiếu. Tổng dự kiến **220 run riêng biệt** cho E1/E3/E4 nếu tái sử dụng hợp lệ 20 run Full E1, hoặc **240 run** nếu phải chạy lại đối chứng; E2 phân tích runtime từ E1. Pilot, warm-up và các lần kiểm tra chạy lại tính riêng. Trạng thái xác nhận của cả nhóm nằm trong hồ sơ đăng ký.
 
-**W&B project:** Chưa tạo.
+**W&B project:** `hcmus-dm-sagsc` (chưa đồng bộ online — cần `wandb login` và public project).

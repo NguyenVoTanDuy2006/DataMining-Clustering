@@ -115,21 +115,21 @@ Module đặt thẳng trong `src/`. Quy ước chung: hàng thứ $i$ của mọ
 
 | Module | Chữ ký | Vào → ra | Seed | Phụ trách | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| `data` | `load_dataset(name, *, root)` | → `adjacency` CSR đối xứng $n\times n$, `features` ndarray dense $n\times d$, `labels` $n$, `n_clusters`, `checksum` | không | T | Chờ T |
+| `data` | `load_dataset(name, *, root)` | → `DatasetBundle(name, adjacency, features, labels, n_clusters, checksum, metadata)` với `adjacency` CSR đối xứng $n\times n$ `float64`, `features` ndarray dense $n\times d$ `float64` | không | T | Trung xác nhận 2026-12-07 |
 | `graph` | `propagate_features(adjacency, features, *, p, normalization="symmetric")` | $A,X\to H$ | không | K | Đã chốt (K) |
 | `subspace` | `fit_subspace(propagated_features, *, k, seed=0)` | $H\to U$ | có | K | Đã chốt (K) |
 | `kernel` | `feature_map(u, *, bias)` và `affinity_degree(q)` | $U\to Q$; $Q\to d$ | không | D | Chờ D |
 | `spectral` | `spectral_embedding(q, *, k, normalize_affinity=True)` | $Q\to Z$ | không | D | Chờ D |
 | `model` | `fit_predict(adjacency, features, config)` | → `labels` $n$, `embedding` $n\times k$ | trong `config` | K | Khang duyệt 2026-12-05 |
-| `baselines` | `kmeans_features(features, *, k, seed)`; `spectral_graph(adjacency, *, k, seed)`; `sgc_kmeans(adjacency, features, *, p, k, seed)` | → `labels` $n$ | có | T, D | Chờ T, D |
-| `metrics` | `evaluate(y_true, y_pred)` | → `{"acc","nmi","ari"}`, thang 0–1 | không | T | Chờ T |
-| `tracking` | `save_run(record, *, out_dir)` | `dict` → đường dẫn file raw | không | T | Chờ T |
+| `baselines` | `kmeans_features(features, *, k, seed, n_init=20)`; `spectral_graph(adjacency, *, k, seed)`; `sgc_kmeans(adjacency, features, *, p, k, seed, n_init=20)` | → `labels` $n$ | có | T, D | Trung xác nhận 2026-12-07 (`kmeans_features`, `sgc_kmeans`); chờ D (`spectral_graph`) |
+| `metrics` | `evaluate(y_true, y_pred)` | → `{"acc","nmi","ari"}`, thang 0–1 | không | T | Trung xác nhận 2026-12-07 |
+| `tracking` | `save_run(record, *, out_dir)` | `dict` → đường dẫn file raw JSON (và tổng hợp CSV) | không | T | Trung xác nhận 2026-12-07 |
 
 Chi tiết lỗi của `graph` và `subspace`: [hợp đồng Python](../../specs/001-graph-propagation-svd/contracts/python-api.md).
 
 `config` của `model` gồm: `k`, `p`, `bias`, `graph_normalization`, `normalize_affinity`, `seed`, `n_init`. Giá trị mặc định là cấu hình Full; `k` và `p` bắt buộc truyền.
 
-Trường của `record` đề xuất cho `tracking` (chi tiết thuộc task `08-10`): dataset, checksum, method, variant, seed, p, k, b, graph_normalization, normalize_affinity, solver, n_init, stage, status, commit, environment, acc, nmi, ari, runtime_s, wandb_id, source_id.
+Trường của `record` cho `tracking` (task `08-10`, Trung xác nhận 2026-12-07): `run_key`, `timestamp_utc`, `dataset`, `checksum`, `method`, `variant`, `seed`, `p`, `k`, `b`, `graph_normalization`, `normalize_affinity`, `solver`, `n_init`, `stage`, `status`, `error_message`, `commit`, `environment` (gồm `hardware`, `blas_threads`, phiên bản Python/thư viện), `acc`, `nmi`, `ari`, `runtime_s`, `wandb_id`, `source_id`.
 
 ## 7. Cấu hình thí nghiệm và ablation (`05-04`)
 
@@ -148,11 +148,11 @@ Mỗi biến thể chỉ đổi ô in đậm. Giữ cố định dataset và che
 
 | Tham số | Giá trị | Nguồn | Trạng thái |
 | --- | --- | --- | --- |
-| $p$ | ACM 2, DBLP 2, Wiki 4, Cora 2 | Nhóm ([kế hoạch](../clustering_plan.md)); không chọn bằng nhãn | Khang duyệt; chờ D, T |
-| $k$ | số lớp benchmark; Cora 7 | Nhóm | Theo kế hoạch; chờ cả nhóm |
+| $p$ | ACM 2, DBLP 2, Wiki 4, Cora 2 | Nhóm ([kế hoạch](../clustering_plan.md)); không chọn bằng nhãn | Khang, Trung duyệt; chờ D |
+| $k$ | số lớp benchmark; Cora 7 | Nhóm | Khang, Trung duyệt; chờ D |
 | $b$ | $1/\sqrt2$ | Paper, tr. 7563 | Paper |
-| seed | 0–9, truyền vào mọi bước ngẫu nhiên | Nhóm | Khang duyệt; chờ D, T |
-| K-Means | `n_clusters=k`, `n_init=20`, `init="k-means++"`, `max_iter=300`, `tol=1e-4`, `algorithm="lloyd"`, `random_state=seed` | Nhóm; paper chỉ yêu cầu một thuật toán phân cụm | Chờ T |
+| seed | 0–9, truyền vào mọi bước ngẫu nhiên | Nhóm | Khang, Trung duyệt; chờ D |
+| K-Means | `n_clusters=k`, `n_init=20`, `init="k-means++"`, `max_iter=300`, `tol=1e-4`, `algorithm="lloyd"`, `random_state=seed` | Nhóm; paper chỉ yêu cầu một thuật toán phân cụm | Trung xác nhận 2026-12-07 |
 
 Paper báo cáo kết quả sau grid search theo accuracy (tr. 7563). Nhóm cố định $p$, nên khi so với Table 3 phải nêu khác biệt này. SGC + K-Means dùng cùng $p$ với SAGSC là lựa chọn của nhóm.
 
@@ -169,7 +169,7 @@ Khang duyệt ngày 2026-12-05; phần $\hat Q$ và degree affinity còn chờ D
 
 | ID | Vấn đề | Paper | Quyết định của nhóm | Lý do | Đối chứng | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
-| DL-01 | Self-loop | Eq. (1): $\hat A=A+I$ | Luôn cộng $I$, kể cả khi đường chéo đã khác 0. Loader trả $A$ theo quy ước của `03-05` | Theo đúng công thức; AB3 dùng cùng $\hat A$ | `test_existing_self_loop_is_incremented` | Đã chốt (K); chờ T về dữ liệu |
+| DL-01 | Self-loop | Eq. (1): $\hat A=A+I$ | Luôn cộng $I$, kể cả khi đường chéo đã khác 0. Loader giữ nguyên trọng số và self-loop nguồn của ACM/DBLP/Wiki (chỉ `eliminate_zeros()`); riêng Cora lấy hợp vô hướng cạnh trích dẫn (không có self-loop gốc) | Khớp dữ liệu chuẩn SAGSC (Wiki có trọng số > 1 và self-loop sẵn) và đúng công thức $\hat A=A+I$ | `test_existing_self_loop_is_incremented` | Đã chốt (K, T) |
 | DL-02 | Đối xứng của $A$ | $A$ đối xứng | Yêu cầu đối xứng tuyệt đối | Lỗi dữ liệu lộ ra sớm | `test_invalid_adjacency` | Đã chốt (K) |
 | DL-03 | Lan truyền | $H=S^pX$ | Nhân lặp trên CSR; $X$ dense | Không tạo $S^p$ | `test_two_hops_match_reference_operator` | Đã chốt (K) |
 | DL-04 | Solver của $U$ | Phân tích chi phí với randomized SVD | SVD của NumPy khi $\max(n,d)\le64$ hoặc $k=\min(n,d)$; còn lại PROPACK có seed | SciPy sẵn có, tái lập được. **Khác paper**, cần ghi khi so runtime | `test_partial_branch_matches_economy_svd` | Đã chốt (K) |
@@ -181,8 +181,8 @@ Khang duyệt ngày 2026-12-05; phần $\hat Q$ và degree affinity còn chờ D
 | DL-10 | Chuẩn hóa L2 từng hàng $Z$ | Viện dẫn NJW (có bước này) nhưng Algorithm 1 không ghi | **Không** chuẩn hóa hàng | Theo Algorithm 1. Đây là điểm paper chưa rõ; không khẳng định tác giả làm vậy | đối chiếu ở `09-11` | Chờ D |
 | DL-11 | Zero degree | Không nêu | Báo lỗi nếu $d_i\le n\,\varepsilon\,\max_j d_j$ | Chỉ xảy ra khi $b=0$ (P6, P7) | `test_zero_row_gives_zero_degree_without_bias` | Chờ D |
 | DL-12 | Dtype và dấu | Không nêu | `float64`; không cố định dấu singular vector; so sánh bằng không gian con hoặc metric | P8; K-Means bất biến với phép đổi dấu cột | `test_affinity_does_not_depend_on_basis_of_u` | Đã chốt (K) cho $U$; chờ D cho $Z$ |
-| DL-13 | K-Means | Không nêu cấu hình | Như bảng tham số ở mục 7 | Tái lập giữa các cấu hình | thuộc `07-05` | Chờ T |
-| DL-14 | Metrics | CA, NMI, ARI | ACC theo Hungarian; NMI `average_method="arithmetic"`; lưu thang 0–1, báo cáo dạng % | Thống nhất đơn vị | thuộc `07-03` | Chờ T |
+| DL-13 | K-Means | Không nêu cấu hình | Như bảng tham số ở mục 7 | Tái lập giữa các cấu hình | `test_baselines.py` | Đã chốt (T) |
+| DL-14 | Metrics | CA, NMI, ARI | ACC theo Hungarian; NMI `average_method="arithmetic"`; lưu thang 0–1, báo cáo dạng % | Thống nhất đơn vị | `test_metrics.py` | Đã chốt (T) |
 
 ## 9. Xác nhận
 
@@ -192,4 +192,4 @@ Khang duyệt ngày 2026-12-05; phần $\hat Q$ và degree affinity còn chờ D
 | Khang | Interface `model`; xử lý thiếu hạng và zero degree; $p$ và seed | 2026-12-05 | Đã xác nhận |
 | Khang | Mục 1–5, DL-01 đến DL-05 | | |
 | Duy | `kernel`, `spectral`, DL-06 đến DL-12, `05-02` | | |
-| Trung | `data`, `baselines`, `metrics`, `tracking`, tham số K-Means, DL-13, DL-14 | | |
+| Trung | `data`, `baselines`, `metrics`, `tracking`, tham số K-Means, DL-01 (data), DL-13, DL-14 | 2026-12-07 | Đã xác nhận (trả `DatasetBundle`, giữ self-loop/trọng số nguồn ACM/DBLP/Wiki, bổ sung `run_key`/`timestamp_utc`/`error_message`, `n_init=20`) |

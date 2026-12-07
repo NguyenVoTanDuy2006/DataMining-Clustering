@@ -1,0 +1,13 @@
+dataset,method,input_type,acc_mean_pct,acc_std_pct,nmi_mean_pct,nmi_std_pct,ari_mean_pct,ari_std_pct,runtime_mean_s,runtime_std_s,source
+acm,kmeans,X,87.8,0.9,61.7,1.5,67.4,2.1,4.29,0.70,Fettal et al. AAAI 2023 Table 3 & Table 5
+acm,sc,A,36.5,0.2,1.0,0.2,0.7,0.1,2.15,0.32,Fettal et al. AAAI 2023 Table 3 & Table 5
+acm,sgc_kmeans,"A, X",83.7,0.0,55.7,0.0,58.8,0.0,0.56,0.13,Fettal et al. AAAI 2023 Table 3 & Table 5
+acm,sagsc,"A, X",93.3,0.1,75.1,0.2,80.9,0.1,0.40,0.05,Fettal et al. AAAI 2023 Table 3 & Table 5
+dblp,kmeans,X,67.9,0.0,37.3,0.0,31.5,0.1,6.05,0.70,Fettal et al. AAAI 2023 Table 3 & Table 5
+dblp,sc,A,91.0,0.0,73.0,0.1,78.3,0.1,18.54,1.30,Fettal et al. AAAI 2023 Table 3 & Table 5
+dblp,sgc_kmeans,"A, X",88.8,0.0,69.5,0.0,73.2,0.0,0.19,0.04,Fettal et al. AAAI 2023 Table 3 & Table 5
+dblp,sagsc,"A, X",93.1,0.1,78.1,0.2,83.2,0.2,0.18,0.05,Fettal et al. AAAI 2023 Table 3 & Table 5
+wiki,kmeans,X,47.6,1.4,48.6,0.2,26.6,0.2,24.25,0.30,Fettal et al. AAAI 2023 Table 3 & Table 5
+wiki,sc,A,30.7,1.1,24.0,0.8,6.0,0.2,2.86,0.44,Fettal et al. AAAI 2023 Table 3 & Table 5
+wiki,sgc_kmeans,"A, X",51.9,0.8,49.6,0.2,28.6,0.1,1.68,0.14,Fettal et al. AAAI 2023 Table 3 & Table 5
+wiki,sagsc,"A, X",56.0,2.1,53.5,1.2,34.1,2.7,1.07,0.09,Fettal et al. AAAI 2023 Table 3 & Table 5

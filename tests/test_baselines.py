@@ -1,0 +1,95 @@
+"""Kiểm thử cho các baseline của Trung trong src/baselines.py."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+from scipy import sparse
+
+from baselines import kmeans_features, sgc_kmeans, spectral_graph
+from metrics import evaluate
+
+
+def _two_blob_graph():
+    rng = np.random.default_rng(42)
+    c0 = rng.normal(loc=-4.0, scale=0.3, size=(12, 4))
+    c1 = rng.normal(loc=4.0, scale=0.3, size=(12, 4))
+    features = np.vstack([c0, c1])
+    labels = np.array([0] * 12 + [1] * 12)
+
+    # Đồ thị hai thành phần liên thông theo đúng hai cụm
+    rows, cols = [], []
+    for offset in (0, 12):
+        for i in range(offset, offset + 12):
+            for j in range(i + 1, offset + 12):
+                rows.extend((i, j))
+                cols.extend((j, i))
+    adj = sparse.csr_array(
+        (np.ones(len(rows), dtype=np.float64), (rows, cols)), shape=(24, 24)
+    )
+    return adj, features, labels
+
+
+def test_kmeans_features_recovers_well_separated_clusters_and_is_deterministic():
+    _, features, y_true = _two_blob_graph()
+    orig = features.copy()
+
+    pred1 = kmeans_features(features, k=2, seed=0)
+    pred2 = kmeans_features(features, k=2, seed=0)
+
+    assert pred1.dtype == np.int64
+    assert pred1.shape == (24,)
+    np.testing.assert_array_equal(pred1, pred2)
+    np.testing.assert_array_equal(features, orig)
+    assert evaluate(y_true, pred1)["acc"] == pytest.approx(1.0)
+
+
+def test_sgc_kmeans_improves_noisy_features_via_graph_propagation():
+    adj, _, y_true = _two_blob_graph()
+    rng = np.random.default_rng(7)
+    # Đặc trưng nhiễu lớn nhưng trung bình theo cụm vẫn tách biệt nhẹ
+    noisy = np.vstack([
+        rng.normal(loc=-0.5, scale=1.2, size=(12, 6)),
+        rng.normal(loc=0.5, scale=1.2, size=(12, 6)),
+    ])
+    pred_sgc = sgc_kmeans(adj, noisy, p=2, k=2, seed=0)
+    assert pred_sgc.dtype == np.int64
+    assert pred_sgc.shape == (24,)
+    assert evaluate(y_true, pred_sgc)["acc"] == pytest.approx(1.0)
+
+
+def test_sgc_kmeans_p0_matches_kmeans_features():
+    adj, features, _ = _two_blob_graph()
+    pred_km = kmeans_features(features, k=2, seed=3, n_init=5)
+    pred_sgc0 = sgc_kmeans(adj, features, p=0, k=2, seed=3, n_init=5)
+    np.testing.assert_array_equal(pred_km, pred_sgc0)
+
+
+@pytest.mark.parametrize("bad_k", [0, -1, 25, True, 1.5])
+def test_kmeans_invalid_k_raises(bad_k):
+    _, features, _ = _two_blob_graph()
+    with pytest.raises(ValueError):
+        kmeans_features(features, k=bad_k, seed=0)
+
+
+@pytest.mark.parametrize("bad_seed", [-1, True, 0.5])
+def test_kmeans_invalid_seed_raises(bad_seed):
+    _, features, _ = _two_blob_graph()
+    with pytest.raises(ValueError):
+        kmeans_features(features, k=2, seed=bad_seed)
+
+
+def test_kmeans_rejects_sparse_or_nonfinite_features():
+    _, features, _ = _two_blob_graph()
+    with pytest.raises(ValueError):
+        kmeans_features(sparse.csr_array(features), k=2, seed=0)
+    bad = features.copy()
+    bad[0, 0] = np.nan
+    with pytest.raises(ValueError):
+        kmeans_features(bad, k=2, seed=0)
+
+
+def test_spectral_graph_placeholder_raises_not_implemented():
+    adj, _, _ = _two_blob_graph()
+    with pytest.raises(NotImplementedError):
+        spectral_graph(adj, k=2, seed=0)

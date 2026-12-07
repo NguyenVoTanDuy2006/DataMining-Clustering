@@ -229,4 +229,14 @@ SVD and is therefore not guaranteed for our implementation. Measured runtimes
 are needed to compare the methods in practice.
 
 \subsubsection{Space Complexity}
-% TODO: Explain memory use and how the implementation avoids dense n-by-n matrices.
+SAGSC avoids instantiating both the $n \times n$ self-expressive coefficient matrix $C = U U^\top$ and the $n \times n$ quadratic affinity matrix $M = Q Q^\top$. In our implementation, peak memory is governed by four components:
+\begin{enumerate}
+    \item \textbf{Sparse graph operator}: storing $A$, $\hat{A} = A + I$, and the normalized sparse operator $S$ in CSR format requires $O(|E| + n)$ memory. Repeated sparse--dense multiplication $H \leftarrow S H$ avoids forming dense powers $S^p$.
+    \item \textbf{Propagated features}: $X$ and $H \in \mathbb{R}^{n \times d}$ require $O(nd)$ memory.
+    \item \textbf{Low-rank subspace factor}: truncated SVD stores $U \in \mathbb{R}^{n \times k}$ in $O(nk)$ memory plus the Lanczos/Krylov workspace of the partial SVD solver.
+    \item \textbf{Implicit quadratic feature map and spectral embedding}: $Q, \hat{Q} \in \mathbb{R}^{n \times m}$ with $m = \binom{k+2}{2} = \frac{(k+2)(k+1)}{2}$, the degree vector $d_M = Q(Q^\top \mathbf{1}) \in \mathbb{R}^n$, and the spectral embedding $Z \in \mathbb{R}^{n \times k}$ require $O(n(m + k))$ memory (plus $O(m^2)$ for economy SVD of $\hat{Q}$ and $O(k^2)$ for K-Means centroids).
+\end{enumerate}
+Summing these terms yields $O(|E| + n(d + m + k))$ total memory, matching the $O(n(k + d + m))$ space complexity reported in Table~1 of the paper when the sparse edge term is omitted. Unlike classical subspace clustering methods (LSR, EnSC, SSC-OMP) whose $O(n^2)$ memory prohibits scaling to large graphs, SAGSC remains linear in $n$ whenever $k$ (and thus $m$) is small relative to $n$. However, because $m = O(k^2)$, memory grows quadratically in the number of clusters $k$ when $k$ becomes large.
+
+\paragraph{K-Means discretization convention.}
+Because Algorithm~1 of the paper leaves K-Means hyperparameters unspecified, our reproduction fixes \texttt{KMeans} with \texttt{n\_init=20}, \texttt{init="k-means++"}, \texttt{max\_iter=300}, \texttt{tol=1e-4}, \texttt{algorithm="lloyd"}, and explicit \texttt{random\_state=seed} across SAGSC and all K-Means-based baselines.

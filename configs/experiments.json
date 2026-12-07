@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "project": "hcmus-dm-sagsc",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "kmeans": {
+    "n_init": 20,
+    "init": "k-means++",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "algorithm": "lloyd"
+  },
+  "svd": {
+    "subspace_solver": "scipy_propack_or_numpy_dense_le_64",
+    "spectral_solver": "numpy_economy_svd",
+    "note": "Differs from randomized SVD used in paper complexity analysis; recorded for E2 runtime comparability."
+  },
+  "datasets": {
+    "acm": {
+      "k": 3,
+      "p": 2
+    },
+    "dblp": {
+      "k": 4,
+      "p": 2
+    },
+    "wiki": {
+      "k": 17,
+      "p": 4
+    },
+    "cora": {
+      "k": 7,
+      "p": 2
+    }
+  },
+  "variants": {
+    "full": {
+      "bias": 0.7071067811865475,
+      "normalize_affinity": true,
+      "graph_normalization": "symmetric"
+    },
+    "ab1_no_bias": {
+      "bias": 0.0,
+      "normalize_affinity": true,
+      "graph_normalization": "symmetric"
+    },
+    "ab2_no_affinity_norm": {
+      "bias": 0.7071067811865475,
+      "normalize_affinity": false,
+      "graph_normalization": "symmetric"
+    },
+    "ab3_random_walk": {
+      "bias": 0.7071067811865475,
+      "normalize_affinity": true,
+      "graph_normalization": "random_walk"
+    }
+  },
+  "experiments": {
+    "E1": {
+      "description": "Main clustering quality reproduction on ACM, DBLP, and Wiki",
+      "datasets": ["acm", "dblp", "wiki"],
+      "methods": ["kmeans", "sc", "sgc_kmeans", "sagsc"],
+      "variants": ["full"],
+      "expected_runs": 120,
+      "owners": {
+        "acm": "Khang",
+        "dblp": "Trung",
+        "wiki": "Khang"
+      }
+    },
+    "E2": {
+      "description": "Runtime comparison reusing valid E1 runs (no extra final runs)",
+      "reuse_from": "E1",
+      "expected_new_runs": 0,
+      "owner": "Trung"
+    },
+    "E3": {
+      "description": "Component ablations AB1 (NoBias), AB2 (NoAffinityNorm), AB3 (RandomWalk) on ACM and Wiki",
+      "datasets": ["acm", "wiki"],
+      "methods": ["sagsc"],
+      "variants": ["full", "ab1_no_bias", "ab2_no_affinity_norm", "ab3_random_walk"],
+      "expected_new_runs": 60,
+      "expected_total_with_reused_full": 80,
+      "owners": {
+        "ab1_no_bias": "Duy",
+        "ab2_no_affinity_norm": "Duy",
+        "ab3_random_walk": "Khang"
+      }
+    },
+    "E4": {
+      "description": "Generalization evaluation on new dataset Cora (p=2, k=7)",
+      "datasets": ["cora"],
+      "methods": ["kmeans", "sc", "sgc_kmeans", "sagsc"],
+      "variants": ["full"],
+      "expected_runs": 40,
+      "owner": "Trung"
+    }
+  }
+}
