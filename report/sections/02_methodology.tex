@@ -1,15 +1,165 @@
 \section{Methodology}
 \subsection{Notation and Problem Formulation}
-% TODO: Define the graph, features, labels, clustering objective, and notation.
+The input is an undirected attributed graph with $n$ nodes and edge set
+$\mathcal{E}$, a symmetric nonnegative adjacency matrix
+$A\in\mathbb{R}^{n\times n}$, a feature matrix $X\in\mathbb{R}^{n\times d}$
+whose $i$th row describes node $i$, and a number of clusters $k$. The output
+is a partition $\pi\in\{1,\dots,k\}^n$. Class labels are used only for
+evaluation. Table~\ref{tab:notation} lists the notation. We write $D_A$ for
+the degree matrix of the input graph and $D_M$ for that of the learned
+affinity, because the two are different objects.
+
+\begin{table}[htbp]
+\caption{Notation}
+\label{tab:notation}
+\centering
+\begin{tabular}{ll}
+\hline
+Symbol & Meaning \\
+\hline
+$n$, $d$, $k$ & numbers of nodes, features, clusters \\
+$p$ & number of propagation steps \\
+$\hat{A}=A+I_n$ & adjacency matrix with self-loops \\
+$S\in\mathbb{R}^{n\times n}$ & normalized propagation matrix \\
+$H=S^pX\in\mathbb{R}^{n\times d}$ & smoothed features \\
+$U\in\mathbb{R}^{n\times k}$ & orthonormal subspace factor \\
+$C=UU^\top$ & coefficient matrix (never formed) \\
+$\Phi$, $m$ & kernel feature map and its dimension \\
+$Q=\Phi(U)\in\mathbb{R}^{n\times m}$ & mapped factor \\
+$M=QQ^\top$ & affinity matrix (never formed) \\
+$Z\in\mathbb{R}^{n\times k}$ & spectral embedding \\
+\hline
+\end{tabular}
+\end{table}
+
+Self-expressive subspace clustering assumes that the samples lie near a union
+of low-dimensional subspaces, so that each sample can be reconstructed from
+other samples of its own subspace. With samples stored as rows, a general
+form is
+\begin{equation}
+\min_{C\in\mathbb{R}^{n\times n}}\ \|X-CX\|_F^2+\Omega(C),
+\label{eq:selfexpr}
+\end{equation}
+where row $i$ of $C$ holds the coefficients that reconstruct sample $i$ and
+$\Omega$ is a regularizer \cite{fettal2023sagsc}. A large coefficient
+suggests that two samples belong to the same subspace. The matrix $C$ has
+$n^2$ entries, which limits this formulation on large graphs.
 
 \subsection{SAGSC Pipeline}
-% TODO: Describe the stages from graph and feature inputs to cluster labels.
+SAGSC has four stages followed by $k$-means, as shown in
+Fig.~\ref{fig:pipeline}. Graph propagation mixes the features of neighboring
+nodes. A truncated singular value decomposition (SVD) then gives a factor $U$
+of the coefficient matrix. A kernel feature map turns $U$ into a factor $Q$ of
+a nonnegative affinity matrix. Finally, a spectral embedding $Z$ is computed
+from $Q$ and its rows are clustered. No stage forms an $n\times n$ dense
+matrix.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=4.5mm,
+  block/.style={draw, rounded corners=1pt, align=flush center,
+                text width=0.78\columnwidth, inner sep=3pt,
+                font=\footnotesize},
+  flow/.style={->, >=stealth}]
+\node[block] (in) {Input: $A\in\mathbb{R}^{n\times n}$,
+  $X\in\mathbb{R}^{n\times d}$, $k$};
+\node[block, below=of in] (gr) {Graph propagation: $H=S^pX\in\mathbb{R}^{n\times d}$};
+\node[block, below=of gr] (sv) {Subspace factor: $k$ leading left singular
+  vectors $U\in\mathbb{R}^{n\times k}$ of $H$};
+\node[block, below=of sv] (ke) {Kernel map: $Q=\Phi(U)\in\mathbb{R}^{n\times m}$};
+\node[block, below=of ke] (sp) {Implicit spectral step: embedding
+  $Z\in\mathbb{R}^{n\times k}$ from the degree-normalized $Q$};
+\node[block, below=of sp] (km) {$k$-means on the rows of $Z$: partition $\pi$};
+\foreach \a/\b in {in/gr, gr/sv, sv/ke, ke/sp, sp/km}
+  \draw[flow] (\a) -- (\b);
+\end{tikzpicture}
+\caption{The SAGSC pipeline and the shape of each intermediate result.}
+\label{fig:pipeline}
+\end{figure}
 
 \subsection{Graph Propagation}
-% TODO: Explain graph normalization and S^p X propagation.
+\textit{Purpose.} This stage replaces each node's features by a weighted
+average over its neighborhood. Linked nodes often share a cluster, so the
+average brings their representations closer before self-expression.
+
+\textit{Operator.} Self-loops are added so that a node keeps part of its own
+features and every degree is positive. With
+$D_A=\mathrm{diag}(\hat{A}\mathbf{1}_n)$, the symmetric normalization and the
+propagation are
+\begin{equation}
+S=D_A^{-1/2}\hat{A}D_A^{-1/2},\qquad H=S^pX,
+\label{eq:propagation}
+\end{equation}
+where $\mathbf{1}_n$ is the all-ones vector. This is the feature
+transformation of SGC \cite{wu2019sgc} without its trainable weights. One
+step computes
+\begin{equation}
+(SX)_{i,:}=\sum_{j\in\mathcal{N}(i)\cup\{i\}}
+\frac{\hat{A}_{ij}}{\sqrt{(D_A)_{ii}(D_A)_{jj}}}\,X_{j,:},
+\label{eq:onestep}
+\end{equation}
+where $\mathcal{N}(i)$ is the set of neighbors of node $i$. For a path of
+three nodes with one feature $x=(2,0,4)^\top$, the degrees after adding
+self-loops are $2,3,2$, and one step gives
+$Sx=(1,\ \sqrt{6},\ 2)^\top$. The middle node, which started at zero, now
+reflects both neighbors.
+
+\textit{Smoothing view.} Writing $S=I_n-\tilde{L}$, where $\tilde{L}$ is the
+normalized Laplacian of the graph with self-loops, each eigencomponent of a
+feature with eigenvalue $\lambda$ of $\tilde{L}$ is scaled by
+$(1-\lambda)^p$. Because of the self-loops, $0\le\lambda<2$. The components
+with $\lambda=0$ are preserved and all others decay as $p$ grows. A small $p$
+removes noise, whereas a very large $p$ leaves, on each connected component,
+little more than the direction determined by the node degrees
+(oversmoothing).
+
+\textit{Computation.} $S^p$ is never formed, since powers of a sparse matrix
+become dense. Instead, $H$ is initialized to $X$ and multiplied by the sparse
+matrix $S$ $p$ times. The random-walk operator $D_A^{-1}\hat{A}$ is used only
+in one of our ablations.
 
 \subsection{Subspace Clustering and Truncated SVD}
-% TODO: Explain the self-expressive objective, orthogonality, and low-rank solution.
+\textit{Purpose.} This stage finds a compact coefficient matrix for the
+smoothed features. SAGSC applies \eqref{eq:selfexpr} to $H$ and replaces the
+regularizer by the constraint $C=UU^\top$ with orthonormal columns in $U$
+\cite[Eq.~(5)]{fettal2023sagsc}:
+\begin{equation}
+\min_{U\in\mathbb{R}^{n\times k}}\ \|H-UU^\top H\|_F^2
+\quad\text{subject to}\quad U^\top U=I_k.
+\label{eq:objective}
+\end{equation}
+The paper does not name the norm; we read it as the Frobenius norm. The
+constraint makes $C$ a symmetric projector of rank $k$ and rules out the
+trivial solution $C=I_n$.
+
+\textit{Solution.} Since $UU^\top$ is an orthogonal projector,
+\begin{equation}
+\|H-UU^\top H\|_F^2=\|H\|_F^2-\mathrm{tr}\!\left(U^\top HH^\top U\right).
+\label{eq:trace}
+\end{equation}
+Minimizing the error therefore means maximizing the trace, which is achieved
+by eigenvectors of $HH^\top$ with the $k$ largest eigenvalues, that is, by
+the $k$ leading left singular vectors of $H$. If
+$\sigma_1\ge\sigma_2\ge\cdots$ are the singular values of $H$, the Eckart--Young
+theorem \cite{eckart1936approximation} gives the minimum
+\begin{equation}
+\min_{U^\top U=I_k}\|H-UU^\top H\|_F^2=\sum_{i>k}\sigma_i^2.
+\label{eq:eckartyoung}
+\end{equation}
+The paper contains no theorem of its own; this classical result is what
+justifies the SVD step.
+
+\textit{Uniqueness and rank.} For any orthogonal $R\in\mathbb{R}^{k\times k}$,
+$(UR)(UR)^\top=UU^\top$, so only the subspace is determined, not the basis.
+The subspace itself is unique when $\sigma_k>\sigma_{k+1}$. If the numerical
+rank of $H$ is below $k$, some of the requested directions carry no
+information; our implementation reports an error in that case instead of
+lowering $k$.
+
+\textit{Properties of $C$.} The matrix $C$ is symmetric but may contain
+negative entries, so it cannot serve directly as an affinity matrix. The next
+stage addresses this.
 
 \subsection{Quadratic Kernel and Implicit Affinity}
 % TODO: Derive the feature map and degree-affinity computation without forming M.
@@ -19,7 +169,64 @@
 
 \subsection{Complexity Analysis}
 \subsubsection{Time Complexity}
-% TODO: Analyze each stage and compare with the relevant prior methods.
+We assume a sparse adjacency matrix, dense $X$ and $H$, and
+$k\le\min(n,d)$. Table~\ref{tab:time} separates the costs reported by the
+authors \cite{fettal2023sagsc} from those of our implementation. Here
+$m=\binom{k+2}{2}$ for the quadratic kernel, $I$ is the number of Lloyd
+iterations, $R$ the number of $k$-means restarts, and $L\ge k$ the number of
+Lanczos steps.
+
+\begin{table}[htbp]
+\caption{Time complexity per stage}
+\label{tab:time}
+\centering
+\footnotesize
+\begin{tabular}{lll}
+\hline
+Stage & Paper & Ours \\
+\hline
+$H=S^pX$ & $O(p|\mathcal{E}|d)$ & $O(p(|\mathcal{E}|+n)d)$ \\
+SVD of $H$ & $O(nd\log k)$ & $O(Lnd+(n+d)L^2)$ \\
+Rank check & --- & $O(ndk+(n+d)k^2)$ \\
+$Q$ and degrees & $O(nm)$ & $O(nm)$ \\
+SVD of normalized $Q$ & $O(nm\log k)$ & $O(nm^2)$ (planned) \\
+$k$-means & $O(nk^2)$ & $O(RInk^2)$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\textit{Propagation.} Each of the $p$ steps multiplies $S$, which has at most
+$2|\mathcal{E}|+n$ nonzeros, by an $n\times d$ matrix.
+
+\textit{SVD of $H$.} The authors use randomized SVD
+\cite{halko2011randomness}. Our implementation instead uses a PROPACK
+Lanczos solver \cite{larsen1998lanczos}, and a full economy SVD, costing
+$O(nd\min(n,d))$, when $\max(n,d)\le 64$ or $k=\min(n,d)$. The number of
+Lanczos steps depends on the spectrum of $H$, so no $\log k$ bound applies.
+After the Lanczos solver we also verify the rank through $U^\top H$, because
+on rank-deficient input the solver can return spurious singular values. This
+check alone costs $O(ndk)$, so our implementation does not attain the bound
+reported in the paper.
+
+\textit{Later stages.} Row degrees are obtained as
+$Q(Q^\top\mathbf{1}_n)$ in $O(nm)$ time, instead of $O(n^2m)$ if $M$ were
+formed. A full economy SVD of the normalized factor costs $O(nm^2)$, that is,
+$O(nk^4)$ here; it is practical only for small $k$. The paper's $O(nk^2)$ for
+$k$-means corresponds to one iteration of one run.
+
+\textit{Total and comparison.} The authors report
+\begin{equation}
+O\!\left(p|\mathcal{E}|d+n(d+m)\log k+nk^2\right).
+\label{eq:total}
+\end{equation}
+It is linear in $n$ and $|\mathcal{E}|$ for fixed $d$, $k$, and $p$. For
+comparison, the paper lists $O(ndk)$ for $k$-means, $O(n^2k)$ for LSR
+\cite{lu2012lsr}, and $O(p|\mathcal{E}|d+ndk)$ for SGC followed by $k$-means
+\cite[Table~1]{fettal2023sagsc}. Relative to LSR, SAGSC avoids the quadratic
+dependence on $n$. Relative to SGC, it shares the propagation cost; its
+advantage in the remaining terms rests on the $\log k$ factor of randomized
+SVD and is therefore not guaranteed for our implementation. Measured runtimes
+are needed to compare the methods in practice.
 
 \subsubsection{Space Complexity}
 SAGSC avoids instantiating both the $n \times n$ self-expressive coefficient matrix $C = U U^\top$ and the $n \times n$ quadratic affinity matrix $M = Q Q^\top$. In our implementation, peak memory is governed by four components:
