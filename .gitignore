@@ -24,6 +24,16 @@ wheels/
 !.env.example
 template/
 /report/.output/
+/report/*.aux
+/report/*.bbl
+/report/*.blg
+/report/*.fdb_latexmk
+/report/*.fls
+/report/*.log
+/report/*.out
+/report/*.synctex.gz
+/report/*.toc
+/report/main.pdf
 /.omx
 /.specify
 /.agents
