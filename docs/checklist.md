@@ -17,7 +17,7 @@ Tổng số task: **114**, 13 Work Packages. Giờ công theo người: K 43.5h,
 
 **Cách đọc bảng:** Owner là người chịu trách nhiệm chính; cột Effort ghi số giờ dự kiến theo người, gồm cả hỗ trợ (K/T/D). Reviewer mặc định theo vòng T→review K, D→review T, K→review D; nếu reviewer cùng tham gia, thành viên còn lại kiểm tra độc lập, quyết định chung cả ba xác nhận. Deadline là hạn nghiệm thu, không phải ngày bắt đầu; các task cùng ngày thực hiện theo dependency. Dependency là các điều kiện cần trước khi nghiệm thu, không cấm chuẩn bị song song. Tick khi có deliverable, reviewer và link bằng chứng trong issue; blocker không tick. 00-05 thực hiện mỗi ngày. Mọi lần chạy máy tính riêng. Các task nghiên cứu có thể bắt đầu ngay sau 04-01; không đợi đến deadline mới thực hiện. Plan v2 có bảng phân bổ giờ bắt đầu sớm theo ngày, không đổi hạn nghiệm thu ở đây. Nếu đăng ký/phạm vi chưa được xác nhận, có thể chuẩn bị các phần không phụ thuộc phê duyệt nhưng giữ trạng thái pending, không coi gate phạm vi đã đạt.
 
-### Rà tiến độ ngày 08/12 (`010dcce`)
+### Rà tiến độ ngày 08/12 (`4b39961`)
 
 Đã tick `[x]` các task đã hoàn thành đầy đủ và có bằng chứng thật trên `master`. Các task còn thiếu một phần hoặc đang chờ thành viên khác giữ `[ ]` kèm ghi chú **Partial** / **Blocked**.
 
@@ -49,7 +49,7 @@ Tổng số task: **114**, 13 Work Packages. Giờ công theo người: K 43.5h,
 | [x] | 01-03 | H | T | 02/12 | 01-01 | T 0.5 | Khởi tạo/kiểm tra `src/`, `notebooks/`, `tests/`, `configs/`, `results/`, `report/`, `paper/`; cấu hình build Hatchling cho layout `src/` (`707b3f0`). |
 | [x] | 01-04 | P/H | T | 02/12 | 01-01 | T 0.5 | Kiểm tra Python 3.12.3, `uv` và môi trường `.venv` (`707b3f0`). |
 | [x] | 01-05 | H | T | 02/12 | 01-03, 01-04 | T 0.75 | Khai báo đầy đủ dependency trong [pyproject.toml](../pyproject.toml) và khóa [uv.lock](../uv.lock) (`707b3f0`). |
-| [ ] | 01-06 | H | T | 03/12 | 01-05 | T 0.75 | Cài từ lockfile (`uv sync --locked`); kiểm tra import, phiên bản, package local; **Partial:** cần thêm bằng chứng một người khác clone sạch và cài độc lập thành công. |
+| [x] | 01-06 | H | T | 03/12 | 01-05 | T 0.75 | Đã cài từ lockfile (`uv sync --locked`) và chạy `pytest` độc lập trên máy của Trung và Duy (PR #8, `4b39961`). |
 | [x] | 01-07 | H | T | 02/12 | 01-01 | T 0.25 | `.gitignore` đã loại `.venv`, cache, `/data/`, `/wandb/`, `/results/raw/*`, `.env`, `/sagsc/` (`707b3f0`). |
 | [x] | 01-08 | H | T | 02/12 | 01-03 | T 0.25 | Đường dẫn tương đối thống nhất trong `src/`, `configs/`, `notebooks/`, không hard-code đường dẫn cá nhân. |
 | [x] | 01-09 | B/H | T | 03/12 | 01-06, 01-08 | T 0.5 | [README](../README.md) có setup, lệnh test/runner/notebook và trạng thái thực nghiệm (`45a2f42`, `010dcce`; MSSV điền tiếp ở `12-07`). |
@@ -61,7 +61,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 
 | Done | ID | Loại | Owner | Hạn | Depends on | Effort (h) | Công việc, đầu ra và điều kiện nghiệm thu |
 |---|---|---|---|---|---|---|---|
-| [ ] | 02-01 | B/H | D | 08/12 | 01-05 | D 0.75 | Tạo mẫu E1 .ipynb với cell setup, phiên bản Python/dependency, Git commit và import từ src/. Sau smoke 02-03, tích hợp năm notebook còn lại trong 02-07. |
+| [x] | 02-01 | B/H | D | 08/12 | 01-05 | D 0.75 | Đã chuyển đủ 6 notebook sang `.ipynb` kèm cell setup, phiên bản Python/dependency, Git commit và import từ `src/` (`notebooks/01`–`06*.ipynb`, PR #8 `4b39961`). |
 | [ ] | 02-02 | H | T | 02/12 | 01-05, 01-07 | T 0.5 | Tạo/kiểm tra W&B entity/project, quyền thành viên, authentication và project public; chạy một smoke run có config/metric/ID, phân biệt stage smoke. **Partial:** Có tên project trong [README](../README.md) và mã tracking. README ghi chưa đồng bộ online. |
 | [ ] | 02-03 | H | D | 08/12 | 02-01 | D 0.75 | Run all mẫu E1 trên Colab CPU sạch; kiểm tra Python, dependency, import source ở commit cố định và một mẫu dữ liệu/kết quả; lưu log. |
 | [x] | 02-04 | H | D | 02/12 | 01-01 | D 0.75 | Chuẩn bị IEEE conference template, compiler LaTeX và bibliography; build thành công bản nháp PDF (`report/main.tex`, `report/build.sh`). |
@@ -78,7 +78,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 | [x] | 03-03 | B/H | T | 03/12 | 03-01, 01-08 | T 1.5 | [Loader](../src/data.py) tự tải, cache, kiểm tra SHA-256 và [test](../tests/test_data.py) (`9ad35f3`). |
 | [x] | 03-04 | H | T | 03/12 | 03-03 | T 0.5 | Chuẩn hóa `DatasetBundle` (`adjacency` CSR `float64`, `features` dense `float64`, `labels` `int64`) qua [src/data.py](../src/data.py) và [test](../tests/test_data.py). |
 | [x] | 03-05 | H | T | 03/12 | 03-04 | T 0.5 | Chốt quy ước self-loop/trọng số (DL-01), cạnh trùng, đối xứng, giữ sparse `A`, không dùng nhãn học representation (`07bff89`, `9ad35f3`). |
-| [ ] | 03-06 | H | T | 03/12 | 03-02, 03-05, 01-06 | T 0.75 | Test loader cả 4 dataset, người khác tải/đọc lại ít nhất ACM và Cora theo README; lưu thống kê để dùng trong báo cáo. **Partial:** Đã có [test dữ liệu](../tests/test_data.py). Còn cần bằng chứng tải/đọc độc lập ACM và Cora. |
+| [x] | 03-06 | H | T | 03/12 | 03-02, 03-05, 01-06 | T 0.75 | Đã test loader cả 4 dataset ([test_data.py](../tests/test_data.py)) và Duy đã tải/đọc độc lập thành công ACM, DBLP, Wiki, Cora theo README (PR #8, `4b39961`). |
 
 ## WP04 — Paper study & technical research (02–04/12)
 
@@ -155,12 +155,12 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 | [ ] | 09-02 | P | T | 06/12 | 08-07, 08-09 | T 1 | E1 DBLP: đủ 40 final run, đúng dataset checksum và giao thức timer. **Partial: 30/40 lượt DBLP.** Đủ seed 0–9 cho K-Means, SGC+K-Means và SAGSC (`010dcce`). Còn thiếu SC(A) và W&B ID. [CSV](../results/tables/runs_summary.csv). |
 | [ ] | 09-03 | P | D | 06/12 | 08-07, 08-09 | D 1 | E1 Wiki: đủ 40 final run, k=17, metric hợp lệ. |
 | [ ] | 09-04 | B/P | K | 07/12 | 09-01, 09-02, 09-03 | K 1 | `01_main_quality.ipynb`: tổng hợp E1, 120 run, mean±std, so Table 3 trong phạm vi chọn. Giữ E1 là notebook chính so quality; không trộn kết quả code gốc vào raw final nhóm; 09-13 thêm đối chiếu có nguồn riêng. |
-| [ ] | 09-05 | B/P | T | 07/12 | 09-04 | T 0.75 | `02_runtime_comparison.ipynb`: E2 đọc 120 run E1 theo cùng timer, tạo bảng/hình và so Table 5; ghi giới hạn khác máy/framework. **Partial:** [Notebook E2](../notebooks/02_runtime_comparison.py) đã có cột `rel_dev_pct` (`1ca8db0`); nguồn hiện có 30/120 lượt E1 (`010dcce`). |
+| [ ] | 09-05 | B/P | T | 07/12 | 09-04 | T 0.75 | `02_runtime_comparison.ipynb`: E2 đọc 120 run E1 theo cùng timer, tạo bảng/hình và so Table 5; ghi giới hạn khác máy/framework. **Partial:** [Notebook E2](../notebooks/02_runtime_comparison.ipynb) đã có bản Colab + cột `rel_dev_pct` (`4b39961`); nguồn hiện có 30/120 lượt E1 (`010dcce`). |
 | [ ] | 09-06 | B/P | D | 07/12 | 09-09 | D 1 | AB1 `03_kernel_ablation.ipynb`: NoBias b=0, 20 run mới; Full đối chứng đúng seed/dataset, câu hỏi và giả thuyết. |
 | [ ] | 09-07 | P | D | 07/12 | 09-09 | D 1 | AB2 `05_affinity_normalization_ablation.ipynb`: bỏ degree normalization, 20 run mới, giữ vector selection và các yếu tố còn lại. |
 | [ ] | 09-08 | P | K | 07/12 | 09-09 | K 1 | AB3 `06_graph_normalization_ablation.ipynb`: random-walk thay symmetric, 20 run mới, các tham số còn lại giữ cố định. **Chưa thấy kết quả:** Graph hỗ trợ RandomWalk. Notebook AB3 còn là khung và chưa có lượt AB3 trong CSV trên master. |
 | [ ] | 09-09 | H | D | 07/12 | 09-01, 09-03 | D 0.5 | Xác minh 20 Full đối chứng dùng chung của E3; nếu không khớp, chạy thêm 20 Full, cập nhật tổng và ID; không nhân bản quan sát. Thực hiện trước chạy ablation; Full phải khớp checksum, commit/config và seed; nếu thiếu, chạy bổ sung trước phân tích E3. |
-| [ ] | 09-10 | B/P | T | 07/12 | 08-07 | T 2 | `04_new_dataset.ipynb`: Cora × 4 method × 10 seed = 40 run; p=2 định trước, k=7, dùng toàn graph; nêu lý do chọn Cora. **Partial: 30/40 lượt Cora.** Đủ seed 0–9 cho K-Means, SGC+K-Means và SAGSC (`010dcce`). Còn thiếu SC(A) và W&B ID. [Notebook E4](../notebooks/04_new_dataset.py) · [CSV](../results/tables/runs_summary.csv). |
+| [ ] | 09-10 | B/P | T | 07/12 | 08-07 | T 2 | `04_new_dataset.ipynb`: Cora × 4 method × 10 seed = 40 run; p=2 định trước, k=7, dùng toàn graph; nêu lý do chọn Cora. **Partial: 30/40 lượt Cora.** Đủ seed 0–9 cho K-Means, SGC+K-Means và SAGSC (`010dcce`). Còn thiếu SC(A) và W&B ID. [Notebook E4](../notebooks/04_new_dataset.ipynb) · [CSV](../results/tables/runs_summary.csv). |
 | [ ] | 09-11 | B | K | 07/12 | 08-08 | K 2.5 | Đối chiếu code tác giả với code nhóm (dự kiến 10 seed × 3 tập), cùng input/cấu hình khi khả thi, lưu môi trường/commit riêng; nếu chưa chạy được, tiếp tục xử lý và báo cáo phần thiếu, không xem là đã đáp ứng. Yêu cầu đối chiếu là bắt buộc; nếu code tác giả không chạy, giữ Blocked, báo giảng viên và lưu bằng chứng, không coi log lỗi là hoàn thành. Chỉ chạy nguyên bản hoặc wrapper đối chiếu, không lấy làm nền cho code nhóm. **Chưa thấy bằng chứng chạy:** Chưa có kết quả đối chiếu code tác giả trên master. |
 | [ ] | 09-12 | B/H | T | 07/12 | 09-04, 09-05, 09-06, 09-07, 09-08, 09-10, 09-13 | T 0.75 | Audit 220/240 final run, mỗi cấu hình đủ seed và raw/W&B; phân biệt stage; không chọn seed đẹp. Audit cả code tác giả ở stage riêng và các run đối chứng; dùng một W&B project public, không tạo run E2 giả; link filter cho E2 tham chiếu run E1. |
 | [ ] | 09-13 | H | K | 07/12 | 09-11, 09-04 | K 0.75 | Tích hợp bảng đối chiếu code tác giả vào 01_main_quality.ipynb như một phần E1 (không mở thí nghiệm độc lập); link raw/W&B, input/config/commit/môi trường code gốc và lệnh tái tạo. Nếu chưa chạy được, task Blocked; không thay kết quả bằng số paper. |
