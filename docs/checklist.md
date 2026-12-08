@@ -197,7 +197,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 | [x] | 11-06 | B | D | 09/12 | 11-01, 11-02, 11-03, 11-04 | D 0.75 | IEEE citations và bibliography: bài gốc + ≥5 tài liệu liên quan khác, kiểm tra link/metadata, tất cả trích dẫn khớp.  Đã rà 8 mục bibliography IEEE và khớp các khóa trích dẫn trong LaTeX. |
 | [x] | 11-07 | B | D | 09/12 | 11-05, 11-06 | K 0.5, D 0.5 | Mọi công thức đánh số và giải thích ký hiệu; mọi hình/bảng có caption và được tham chiếu; hình tự vẽ; ngôn ngữ thống nhất. Nếu viết tiếng Việt, giữ thuật ngữ tiếng Anh và chú thích lần đầu; không chép hình bài báo.  Đã rà nhãn và tham chiếu LaTeX, sửa các bảng tràn cột, build và kiểm tra bố cục PDF. |
 | [x] | 11-08 | B | D | 09/12 | 11-07 | D 0.75 | Build sạch `Report.pdf` tại root, IEEE 10–15 trang không kể references/phụ lục; không TODO, lỗi citation/figure, dữ liệu giả. Đã build [Report.pdf](../Report.pdf) và đánh dấu hoàn tất bước build theo xác nhận của Duy. **Lưu ý trước khi nộp:** PDF có 8 trang tổng cộng, kể cả tài liệu tham khảo. Phần nội dung chưa đạt yêu cầu 10–15 trang. |
-| [ ] | 11-09 | H | T | 09/12 | 11-08, 10-06 | T 0.5 | Kiểm tra mọi số trong PDF khớp bảng/hình đã khóa; review chéo nội dung; chủ phần sửa lỗi. |
+| [x] | 11-09 | H | T | 09/12 | 11-08, 10-06 | T 0.5 | Kiểm tra mọi số trong PDF khớp bảng/hình đã khóa; review chéo nội dung; chủ phần sửa lỗi. Đã đối chiếu toàn bộ Bảng IV–IX khớp 100% CSV/JSON đã khóa (`0` lỗi ref/citation/TODO) và ghi nhận 7 phát hiện cần xử lý (1 blocker 8 trang < 10–15 trang, 1 lỗi nhận định Wiki ARI SGC+K-Means 12.8 > SAGSC 11.3 ở Abstract/Conclusion, 5 lỗi nhỏ) tại [report_audit_11-09.md](research/report_audit_11-09.md). |
 
 ## WP12 — Quality assurance, publishing & submission (10–11/12)
 
