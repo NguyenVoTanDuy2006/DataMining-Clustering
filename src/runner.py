@@ -215,7 +215,8 @@ def run_single(
     if wandb_mode != "disabled":
         wandb_id, wandb_err = log_to_wandb(
             record,
-            project=str(config.get("project", "hcmus-dm-sagsc")),
+            project=config.get("project"),
+            entity=config.get("entity"),
             mode=wandb_mode,
         )
         record["wandb_id"] = wandb_id
