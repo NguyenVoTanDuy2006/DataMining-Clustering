@@ -22,7 +22,16 @@ Cora (E4) & 2,708 & 5,278 & 1,433 & 7 & 4.54 \\
 \noindent$^\dagger$ACM and DBLP match Table~2 of the paper exactly. On Wiki, the pinned SAGSC archive matches $n = 2{,}405$, $d = 4{,}973$, $k = 17$, and class imbalance $45.1$, while the same upper-triangle count yields $12{,}761$ nonzeros (including $1{,}165$ self-loops and edge weights up to $16.0$) compared to $14{,}001$ printed in Table~2. Following DL-01, the loader preserves source weights and self-loops on ACM/DBLP/Wiki and passes a symmetric CSR \texttt{float64} adjacency matrix together with dense \texttt{float64} features to \texttt{graph.propagate\_features}.
 
 \subsubsection{Compared Methods}
-% TODO: Describe SAGSC and the three clustering baselines.
+Full SAGSC uses $A$ and $X$ with symmetric graph propagation, bias
+$1/\sqrt{2}$ and normalized affinity. The K-Means baseline clusters
+the rows of $X$. The SGC baseline applies the same propagation as SAGSC
+and clusters the rows of $S^pX$ with K-Means. SC(A) uses the original
+adjacency to construct a normalized Laplacian. It ignores the diagonal
+entries, takes the first $k$ directions with ARPACK (including the
+trivial direction), and applies K-Means to the resulting node
+embedding. The paper specifies the adjacency as the SC input
+\cite{fettal2023sagsc}. The eigensolver and K-Means settings are choices
+for this reproduction.
 
 \subsubsection{Metrics}
 Clustering quality is evaluated with three standard external metrics implemented in \texttt{src/metrics.py} (DL-14):

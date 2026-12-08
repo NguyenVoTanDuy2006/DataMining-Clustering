@@ -3,8 +3,7 @@
 Phân công theo kế hoạch nhóm và ``docs/research/method_spec.md``:
 - Trung phụ trách :func:`kmeans_features` (K-Means trên ``X``) và
   :func:`sgc_kmeans` (SGC lan truyền ``H = S^p X`` rồi K-Means).
-- Duy phụ trách :func:`spectral_graph` (Spectral Clustering trên ``A``), giữ
-  chữ ký chuẩn tại đây để tích hợp tuần tự sau khi merge.
+- Duy phụ trách :func:`spectral_graph` (Spectral Clustering trên ``A``).
 """
 
 from __future__ import annotations
@@ -12,9 +11,11 @@ from __future__ import annotations
 from numbers import Integral
 
 import numpy as np
+from scipy.sparse import csr_matrix
 from sklearn.cluster import KMeans
+from sklearn.manifold import spectral_embedding
 
-from graph import propagate_features
+from graph import _validated_adjacency, propagate_features
 
 DEFAULT_N_INIT = 20
 DEFAULT_MAX_ITER = 300
@@ -94,8 +95,9 @@ def sgc_kmeans(
 ) -> np.ndarray:
     """Baseline SGC + K-Means: lan truyền ``H = S^p X`` rồi chạy :func:`kmeans_features`.
 
-    Tái dùng trực tiếp :func:`graph.propagate_features` để đảm bảo cùng toán tử
-    lan truyền và quy ước self-loop với SAGSC.
+    Nhận ma trận kề và ma trận đặc trưng theo cùng thứ tự node.
+    p là số bước lan truyền; normalization chọn toán tử của SAGSC.
+    k, seed và n_init được truyền cho K-Means, trả về n nhãn int64.
     """
     propagated = propagate_features(
         adjacency, features, p=p, normalization=normalization
@@ -108,8 +110,26 @@ def spectral_graph(
     *,
     k: int,
     seed: int = 0,
+    n_init: int = DEFAULT_N_INIT,
 ) -> np.ndarray:
-    """Baseline Spectral Clustering trên đồ thị ``A`` (do Duy cài đặt ở task 06-08)."""
-    raise NotImplementedError(
-        "spectral_graph is owned by Duy (task 06-08) and not yet integrated on this branch."
+    """Phân cụm trên ma trận kề đối xứng, hữu hạn và không âm.
+
+    Dùng ARPACK trên Laplacian chuẩn hóa của đồ thị gốc. Laplacian bỏ
+    đường chéo của ma trận kề. Giữ k vector đầu, gồm hướng tầm thường,
+    rồi dùng K-Means với seed và n_init đã cho. Trả về n nhãn int64.
+    """
+    matrix = _validated_adjacency(adjacency)
+    n_nodes = matrix.shape[0]
+    k = _validate_positive_int(k, "k", maximum=n_nodes)
+    seed = _validate_positive_int(seed, "seed", minimum=0)
+    n_init = _validate_positive_int(n_init, "n_init")
+    if k == 1:
+        return np.zeros(n_nodes, dtype=np.int64)
+    if k == n_nodes:
+        return np.arange(n_nodes, dtype=np.int64)
+
+    embedding = spectral_embedding(
+        csr_matrix(matrix), n_components=k, eigen_solver="arpack", random_state=seed,
+        norm_laplacian=True, drop_first=False,
     )
+    return kmeans_features(embedding, k=k, seed=seed, n_init=n_init)

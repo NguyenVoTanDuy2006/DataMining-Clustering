@@ -33,7 +33,7 @@ from tracking import (
     utc_now_iso,
 )
 
-AVAILABLE_BASE_METHODS = ("kmeans", "sgc_kmeans")
+AVAILABLE_BASE_METHODS = ("kmeans", "sc", "sgc_kmeans")
 
 
 def load_experiments_config(
@@ -50,7 +50,7 @@ def _resolve_solver_name(method: str, config: Mapping[str, Any]) -> str:
     if method == "sgc_kmeans":
         return "graph_propagate_plus_sklearn_kmeans_lloyd"
     if method == "sc":
-        return "spectral_graph"
+        return "normalized_laplacian_arpack_plus_sklearn_kmeans_lloyd"
     if method == "sagsc":
         return str(config.get("svd", {}).get("subspace_solver", "propack"))
     return "unknown"
@@ -82,7 +82,7 @@ def _dispatch_method(
             normalization=graph_normalization,
         )
     if method == "sc":
-        return spectral_graph(bundle.adjacency, k=k, seed=seed)
+        return spectral_graph(bundle.adjacency, k=k, seed=seed, n_init=n_init)
     if method == "sagsc":
         try:
             model_mod = importlib.import_module("model")

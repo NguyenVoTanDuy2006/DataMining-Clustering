@@ -162,10 +162,52 @@ negative entries, so it cannot serve directly as an affinity matrix. The next
 stage addresses this.
 
 \subsection{Quadratic Kernel and Implicit Affinity}
-% TODO: Derive the feature map and degree-affinity computation without forming M.
+Let $u_i^\top$ be row $i$ of $U$. SAGSC converts the possibly signed
+coefficient $C_{ij}=u_i^\top u_j$ into the nonnegative affinity
+$M_{ij}=(u_i^\top u_j+b)^2$, with $b=1/\sqrt{2}$ in the full
+configuration \cite[Eqs.~(6)--(8)]{fettal2023sagsc}. For $b\geq 0$,
+the corresponding feature map is
+\begin{equation}
+  \Phi(u) =
+  \big[(u_a^2)_a,\;(\sqrt{2}u_a u_c)_{a<c},\;
+  (\sqrt{2b}\,u_a)_a,\; b\big]^\top .
+  \label{eq:quadratic-feature-map}
+\end{equation}
+The weights $\sqrt{2}$ and $\sqrt{2b}$ account for the cross terms in
+the square. The dot product of two mapped rows is
+$(u_i^\top u_j)^2+2b\,u_i^\top u_j+b^2$. Thus the matrix $Q$, with
+rows $\Phi(u_i)^\top$, satisfies $M=QQ^\top$. Its width is
+$m=\binom{k+2}{2}$. When $b=0$, the linear and constant columns
+are zero and the implementation retains the same width.
+
+\begin{equation}
+  d_M=M\mathbf{1}_n=Q(Q^\top\mathbf{1}_n),\qquad
+  D_M=\operatorname{diag}(d_M).
+  \label{eq:implicit-degree}
+\end{equation}
+The two products in \eqref{eq:implicit-degree} compute all affinity
+degrees in $O(nm)$ time from $Q$.
 
 \subsection{Implicit Spectral Clustering}
-% TODO: Explain degree normalization, SVD, eigenvector selection, and K-Means.
+The affinity degree belongs to each node, so the implementation scales
+the rows of $Q$:
+\begin{equation}
+  \widehat{Q}=D_M^{-1/2}Q,\qquad
+  \widehat{Q}\widehat{Q}^\top = D_M^{-1/2}MD_M^{-1/2}.
+  \label{eq:normalized-factor}
+\end{equation}
+The left multiplication in \eqref{eq:normalized-factor} applies the
+$n$-by-$n$ diagonal matrix to the node axis of $Q$. An economy SVD
+of $\widehat Q$ yields left singular vectors whose squared singular
+values are the corresponding eigenvalues of the normalized affinity.
+For positive degrees, $D_M^{1/2}\mathbf{1}_n$ is an eigenvector with
+eigenvalue one. Following Algorithm~1 of the paper
+\cite{fettal2023sagsc}, the implementation keeps the left singular
+vectors numbered $2$ through $k+1$ and applies K-Means directly to
+their rows. AB2 decomposes $Q$ directly and keeps the same vector
+selection rule. The implementation reports an error if normalization
+encounters a numerically zero degree or the factor has insufficient
+numerical rank for the requested embedding.
 
 \subsection{Complexity Analysis}
 \subsubsection{Time Complexity}

@@ -30,6 +30,13 @@ Tổng số task: **114**, 13 Work Packages. Giờ công theo người: K 43.5h,
 
 - Đã chuyển sáu file `.ipynb` và thêm cell setup. E2 đã đọc 20 run E1 trong lần kiểm tra local trước khi chuyển đổi. Mục `02-03` từng được tạm tick theo giả định của Duy. Checklist mới chờ log Run all trên Colab và xác nhận reviewer.
 
+### Kiểm tra các task của Duy có hạn 04–08/12
+
+- E1 pilot chạy đủ bốn phương pháp trên ACM và Wiki với seed 0. E3 pilot chạy Full, AB1 và AB2 trên hai tập. ACM thành công cả ba cấu hình. Wiki thành công với Full và AB2. Với AB1, một hàng của ma trận đặc trưng sau lan truyền bằng 0, cho degree affinity nhỏ nhất khoảng $8{,}26\times10^{-35}$, dưới ngưỡng DL-11. JSON cục bộ nằm trong `results/raw/pilot/`. Các lượt này chạy tuần tự, một luồng BLAS/OpenMP, bật warm-up và tắt W&B trên worktree có bản SC(A) mới. Bảng kết quả final dùng các lượt chính thức riêng.
+- Đã kiểm tra end-to-end cục bộ trên đồ thị tổng hợp và ACM. Cả bốn phương pháp cho đúng số nhãn và các metric hữu hạn. SAGSC cho embedding hữu hạn. `07-06` còn chờ nghiệm thu pilot chung, xử lý Wiki AB1 theo DL-11, tích hợp notebook và W&B online (`08-03`). `09-03` chờ khóa commit/cấu hình và máy benchmark theo `08-07`.
+- `09-09` chưa có 20 run Full chính thức của ACM và Wiki khớp cấu hình. CSV chung hiện có 30 lượt DBLP và 30 lượt Cora, chưa có W&B ID. `09-06` và `09-07` chờ đối chứng Full. `10-04` chờ kết quả ghép cặp AB1, AB2 và AB3. `10-07` và `11-03` chờ phân tích sai lệch, E3 và Cora đủ kết quả. `11-04` đã có mô tả baseline và còn chờ khóa số liệu và đối chiếu kết quả (`10-06`, `10-08`).
+- `02-03` chờ runtime Colab CPU sạch để chạy E1 và ghi log. Kiểm tra cục bộ ở trên dùng runner Python.
+
 ## WP00 — Project management & scope (02–11/12)
 
 | Done | ID | Loại | Owner | Hạn | Depends on | Effort (h) | Công việc, đầu ra và điều kiện nghiệm thu |
@@ -93,7 +100,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 | [x] | 04-07 | B | T | 03/12 | 04-01 | T 1 | K-Means, ACC/Hungarian, NMI, ARI trong [reading_Trung.md](research/reading_Trung.md) (`07bff89`). |
 | [x] | 04-08 | B | K | 04/12 | 04-03, 04-04, 04-05, 04-06 | K 1.5, T 1, D 0.5 | Khang hoàn thành time complexity ([complexity_Khang.md](research/complexity_Khang.md), `3063141`); Trung hoàn thành space complexity ([reading_Trung.md](research/reading_Trung.md), [02_methodology.tex](../report/sections/02_methodology.tex), `45a2f42`). |
 | [x] | 04-09 | P | T | 04/12 | 04-01 | T 1 | Phân tích Table 2–5 và Figure 2/4/5 trong [reading_Trung.md](research/reading_Trung.md) (`07bff89`). |
-| [ ] | 04-10 | B | D | 04/12 | 04-02, 04-08, 04-09 | D 1 | ≥3 điểm mạnh có căn cứ, ≥2 hạn chế, giả định, ≥2 hướng mở; cả nhóm phản biện; cập nhật sau thực nghiệm. |
+| [x] | 04-10 | B | D | 04/12 | 04-02, 04-08, 04-09 | D 1 | [Bản nháp Critical Analysis](../report/sections/03_critical_analysis.tex) có ba điểm mạnh, hai hạn chế, giả định và hai hướng phát triển. `10-07` bổ sung phân tích sau thực nghiệm. |
 
 ## WP05 — Technical specification (02–03/12)
 
@@ -116,8 +123,8 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 | [x] | 06-05 | B | K | 04/12 | 06-01, 06-02, 06-03, 06-04, 05-05 | K 1.5 | [src/model.py](../src/model.py) ghép đủ pipeline SAGSC + 3 ablation và [test_model.py](../tests/test_model.py) (`4c07816`). |
 | [x] | 06-06 | B | T | 03/12 | 04-07, 05-03 | T 0.75 | [src/metrics.py](../src/metrics.py) (Hungarian ACC, NMI `arithmetic`, ARI) và [test_metrics.py](../tests/test_metrics.py) (`d325199`). |
 | [x] | 06-07 | P | T | 04/12 | 06-01, 05-03 | T 1 | [src/baselines.py](../src/baselines.py) (K-Means(X) & SGC+K-Means(A,X)) và [test_baselines.py](../tests/test_baselines.py) (`b620456`). |
-| [ ] | 06-08 | P | D | 04/12 | 06-07 | D 0.75 | SC(A), tích hợp `baselines.py`, review cấu hình input từng baseline; ghi điểm không trùng thiết lập tối ưu của paper. |
-| [ ] | 06-09 | B | K | 04/12 | 06-05, 06-06, 06-08 | K 0.5, T 0.5, D 0.5 | Docstring hàm quan trọng nêu mục đích, tham số, giá trị trả về; tự viết SAGSC từ paper, không sao chép code tác giả. |
+| [x] | 06-08 | P | D | 04/12 | 06-07 | D 0.75 | [SC(A)](../src/baselines.py) dùng Laplacian chuẩn hóa, ARPACK và K-Means với seed/cấu hình của nhóm. Chạy qua [runner](../src/runner.py) trên ACM và Wiki. [Báo cáo](../report/sections/04_experimental_reproduction.tex) ghi rõ input và lựa chọn baseline. |
+| [ ] | 06-09 | B | K | 04/12 | 06-05, 06-06, 06-08 | K 0.5, T 0.5, D 0.5 | Docstring hàm quan trọng nêu mục đích, tham số, giá trị trả về; tự viết SAGSC từ paper, không sao chép code tác giả. **Partial:** Duy đã rà docstring các baseline, kernel và spectral embedding. Chủ task rà lại toàn pipeline trước khi khóa commit. |
 
 ## WP07 — Testing & integration (03–05/12)
 
@@ -129,7 +136,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 | [x] | 07-04 | H | K | 04/12 | 06-05, 07-01, 07-02 | K 0.5, D 0.5 | Test edge cases (isolated node, rank thiếu, k/seed sai, zero degree, NaN/Inf) trong `tests/` — **218/218 passed**. |
 | [ ] | 07-05 | H | K | 04/12 | 07-01, 07-02, 07-03, 07-04, 07-07, 08-02 | K 1 | End-to-end trên đồ thị nhỏ và ACM, Full + ba baseline; output đúng n nhãn, embedding hữu hạn, metric/runtime hợp lệ; chạy test suite. |
 | [ ] | 07-06 | H | K | 05/12 | 07-05, 08-01, 08-03, 08-10 | K 1.5, T 1.5, D 1.5 | Khang pilot E1 trên ba tập và AB3, Trung E4 Cora và E2 đọc artifacts E1, Duy AB1/AB2 ACM/Wiki seed 0; sáu notebook phải có cell thực thi runner/đọc kết quả và Markdown giải thích từng bước. Kiểm tra cả bốn phương pháp trong E1/E4, ba ablation và nguồn Full; kiểm tra tích hợp notebook với runner khi chạy pilot. Chỉ chạy final khi qua gate; ghi blocker nếu chưa đạt. |
-| [ ] | 07-07 | H | D | 04/12 | 06-08, 03-06 | D 0.5, T 0.5 | Test tích hợp từng baseline trên đồ thị nhỏ/ACM; K-Means chỉ X, SC chỉ A, SGC dùng A,X; kiểm tra k, shape, seed, input không đổi; Trung kiểm tra hai baseline mình viết. |
+| [x] | 07-07 | H | D | 04/12 | 06-08, 03-06 | D 0.5, T 0.5 | [Test baseline](../tests/test_baselines.py) trên đồ thị nhỏ và smoke seed 0 trên ACM kiểm tra đúng shape, ba cụm, cùng seed cho cùng nhãn và input không đổi. Suite `pytest -q` đạt 219 test với dữ liệu cache. |
 | [ ] | 07-08 | H | K | 05/12 | 07-05 | K 0.5 | Lặp Full và từng baseline cùng seed/config/máy trên mẫu nhỏ; kiểm tra nhãn bất biến theo hoán vị hoặc ACC/NMI/ARI trong tolerance đã công khai, embedding theo subspace/sign; ghi sai số và nguyên nhân nếu không lặp chính xác. |
 
 ## WP08 — Experiment infrastructure & protocol (04–05/12)
@@ -182,8 +189,8 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 
 | Done | ID | Loại | Owner | Hạn | Depends on | Effort (h) | Công việc, đầu ra và điều kiện nghiệm thu |
 |---|---|---|---|---|---|---|---|
-| [ ] | 11-01 | B | D | 04/12 | 04-02, 02-05 | D 1 | Introduction: vấn đề, ví dụ thực tế, ≥2 phương pháp tiền nhiệm và hạn chế, đóng góp. [Bản nháp trong báo cáo](../report/sections/01_introduction.tex). |
-| [ ] | 11-02 | B | K | 08/12 | 05-05, 04-08, 06-05, 02-05 | K 2.5, T 1, D 2 | Methodology: K graph/subspace/SVD/time; D kernel/affinity/spectral; T KMeans/space; toàn ký hiệu, objective, sơ đồ tự vẽ, lý thuyết, complexity và so tiền nhiệm. Draft 04/12, bản hoàn chỉnh 08/12; người viết module chịu trách nhiệm nội dung tương ứng; đối chiếu quyết định toán và test. **Partial:** [Bản nháp Methodology](../report/sections/02_methodology.tex) có graph, subspace/SVD và time complexity của Khang, cùng phần K-Means/space complexity của Trung. |
+| [x] | 11-01 | B | D | 04/12 | 04-02, 02-05 | D 1 | [Introduction](../report/sections/01_introduction.tex) có ví dụ mạng trích dẫn, động lực, LSR, SGC và các đóng góp. Đã đối chiếu paper và biên dịch bản nháp IEEE. |
+| [ ] | 11-02 | B | K | 08/12 | 05-05, 04-08, 06-05, 02-05 | K 2.5, T 1, D 2 | Methodology: K graph/subspace/SVD/time; D kernel/affinity/spectral; T KMeans/space; toàn ký hiệu, objective, sơ đồ tự vẽ, lý thuyết, complexity và so tiền nhiệm. Draft 04/12, bản hoàn chỉnh 08/12; người viết module chịu trách nhiệm nội dung tương ứng; đối chiếu quyết định toán và test. **Partial:** Duy đã hoàn thành phần quadratic kernel, affinity ngầm và spectral embedding trong [Methodology](../report/sections/02_methodology.tex), đối chiếu `kernel.py`, `spectral.py` và test. Khang phụ trách chốt chương chung. |
 | [ ] | 11-03 | B | D | 08/12 | 10-07 | D 1 | Critical Analysis đầy đủ theo WP04/10. Draft 04/12; hoàn thiện 08/12 sau E1–E4; giữ rõ nhận định paper và nhận định nhóm. |
 | [ ] | 11-04 | B | K | 08/12 | 10-06, 10-08 | K 1.5, T 1.5, D 1.5 | Experimental Reproduction: scope, datasets, baselines, metrics/protocol, E1/E2/E3/E4, code tác giả, relative deviation, phân tích sai lệch. K/T/D tự viết phần đã phân công. **Partial:** Trung bổ sung [bản nháp thực nghiệm](../report/sections/04_experimental_reproduction.tex) (`45a2f42`). Còn thiếu kết quả đầy đủ và đối chiếu code tác giả. |
 | [ ] | 11-05 | B | D | 09/12 | 11-01, 11-02, 11-03, 11-04 | D 0.75 | Abstract khoảng nửa trang, Conclusion: kết quả, điều học được, khó khăn, hướng phát triển; tổng hợp dữ liệu thật. |

@@ -89,7 +89,24 @@ def test_kmeans_rejects_sparse_or_nonfinite_features():
         kmeans_features(bad, k=2, seed=0)
 
 
-def test_spectral_graph_placeholder_raises_not_implemented():
-    adj, _, _ = _two_blob_graph()
-    with pytest.raises(NotImplementedError):
-        spectral_graph(adj, k=2, seed=0)
+def test_spectral_graph_uses_adjacency_and_preserves_input():
+    adjacency, _, labels = _two_blob_graph()
+    original = adjacency.copy()
+    with pytest.warns(UserWarning, match="not fully connected"):
+        predicted = spectral_graph(adjacency, k=2, seed=0)
+    with pytest.warns(UserWarning, match="not fully connected"):
+        repeated = spectral_graph(adjacency, k=2, seed=0)
+
+    assert predicted.shape == labels.shape
+    assert predicted.dtype == np.int64
+    assert evaluate(labels, predicted)["acc"] == pytest.approx(1.0)
+    np.testing.assert_array_equal(predicted, repeated)
+    assert (adjacency != original).nnz == 0
+
+
+def test_spectral_graph_handles_boundary_cluster_counts():
+    adjacency = sparse.csr_array((3, 3))
+    np.testing.assert_array_equal(spectral_graph(adjacency, k=1), [0, 0, 0])
+    np.testing.assert_array_equal(spectral_graph(adjacency, k=3), [0, 1, 2])
+    with pytest.raises(ValueError, match="k must be"):
+        spectral_graph(adjacency, k=4)

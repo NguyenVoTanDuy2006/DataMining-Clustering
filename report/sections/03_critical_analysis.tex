@@ -1,12 +1,52 @@
 \section{Critical Analysis}
 \subsection{Strengths}
-% TODO: Present at least three evidence-based strengths.
+First, SAGSC combines the graph and text before fitting the subspace.
+Citation links can bring together papers whose vocabularies differ, and
+the feature vectors still distinguish papers linked by a general-purpose
+citation. The paper reports higher mean accuracy for SAGSC than for
+adjacency-only spectral clustering on ACM, DBLP and Wiki
+\cite[Table~3]{fettal2023sagsc}. This benchmark comparison alone leaves
+the effect of each stage open.
+
+Second, the orthogonality constraint gives the reconstruction problem a
+closed-form solution in the leading left singular subspace of $H$
+\cite[Eq.~(5)]{fettal2023sagsc}. The optimum can be checked on small
+inputs by reconstructing $H$ with the corresponding orthogonal projector.
+
+Third, the quadratic Gram factor lets the method compute degree and obtain
+the spectral embedding without storing two dense $n$-by-$n$ matrices
+\cite[Algorithm~1]{fettal2023sagsc}. This reduces storage when the
+number of clusters is small relative to the number of nodes.
 
 \subsection{Limitations}
-% TODO: Present at least two limitations and their practical consequences.
+Propagation can wash out feature differences when many edges connect
+unrelated groups or when the power $p$ is too large. The paper's main
+tables use accuracy to choose $p$, and its Figure~4 shows that accuracy
+changes with $p$ \cite{fettal2023sagsc}. In unlabeled applications,
+the choice must use an unsupervised criterion or a prespecified value,
+which can change the resulting partition.
+
+The reported scaling also depends on the kernel width
+$m=\binom{k+2}{2}$ and on the SVD solver. Increasing $k$ makes the
+explicit $n$-by-$m$ factor more costly. The paper's time bound uses a
+randomized SVD, while this implementation uses an economy SVD for the
+spectral step. The bound alone cannot establish the runtime for this
+implementation or for a dataset with many clusters.
 
 \subsection{Assumptions}
-% TODO: Identify assumptions about graph structure, features, and the number of clusters.
+The implementation assumes a symmetric, nonnegative adjacency matrix,
+finite features aligned with its rows and a supplied cluster count $k$.
+Smoothing is useful when enough neighbors share relevant feature
+structure. The smoothed feature matrix must have rank at least $k$;
+the spectral factor must supply $k+1$ numerical directions. The
+normalized affinity step also requires positive numerical degrees.
 
 \subsection{Future Directions}
-% TODO: Propose at least two research directions.
+Test whether the Davies--Bouldin rule proposed by the authors selects a
+stable $p$ under edge perturbation and across datasets. Select $p$
+without labels, then use the labels once to evaluate the locked choice.
+
+For graphs with larger $k$, test a lower-dimensional approximation to the
+quadratic feature map. Measure peak memory and embedding error alongside
+clustering scores, using the exact feature map on the same graphs and
+seeds as the reference.
