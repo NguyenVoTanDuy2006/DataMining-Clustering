@@ -43,9 +43,9 @@ Tổng số task: **114**, 13 Work Packages. Giờ công theo người: K 43.5h,
 |---|---|---|---|---|---|---|---|
 | [x] | 00-01 | B | K | 02/12 | — | K 0.5 | Kiểm tra đăng ký SAGSC không trùng nhóm; lưu PDF gốc trong `paper/`, bằng chứng và trạng thái xác nhận thực tế. Duy xác nhận task đã xong. [Hồ sơ đăng ký](research/registration.md). |
 | [x] | 00-02 | H | K | 02/12 | 00-01 | K 0.5, T 0.5, D 0.5 | Kiểm kê repo, source, tests, notebooks, dữ liệu, run, report, link public; phân loại Done/Partial/Blocked/Not started theo bằng chứng. [Biên bản kiểm kê trong lịch sử Git](https://github.com/NguyenVoTanDuy2006/DataMining-Clustering/blob/a149896b6f18aa709a8e18d0801c2a5866d06c9bede39e16d08686492aeb4976/docs/research/repo_inventory_2026-12-03.md). |
-| [ ] | 00-03 | P | K | 02/12 | 00-02 | K 0.5 | Xác nhận với nhóm phạm vi E1/E2 (một phần Table 3/5, ba baseline, dùng chung lượt chạy), ba ablation, Cora; hỏi giảng viên nếu chưa rõ phạm vi. Không ghi đã duyệt khi chưa có bằng chứng. |
-| [ ] | 00-04 | H | K | 02/12 | 00-03 | K 0.5, T 0.5, D 0.5 | Chốt phân công, reviewer, giờ làm, máy benchmark, issue và lịch; ghi việc phụ thuộc và người xử lý blocker. Chốt khả dụng từng người theo giờ công thực tế, điều chỉnh backlog và lịch nếu vượt; máy benchmark tạm chọn, chốt sau pilot. Đăng ký scope chưa có phản hồi vẫn là pending. |
-| [ ] | 00-05 | H | K | 11/12 | 00-04 | K 1.5 | Cập nhật trạng thái và blocker cuối ngày; chỉ khóa mốc khi có bằng chứng; kiểm soát thay đổi phạm vi. Thực hiện hằng ngày 02–11/12 (không dồn đến hạn); cập nhật issue, giờ còn lại và blocker trước 22:00; ngày 11 trước giờ nộp. |
+| [x] | 00-03 | P | K | 02/12 | 00-02 | K 0.5 | Duy xác nhận ngày 08/12 nhóm đã chốt phạm vi E1/E2, ba ablation và Cora. [Hồ sơ đăng ký](research/registration.md#phạm-vi-kế-hoạch-cập-nhật-và-phân-công). |
+| [x] | 00-04 | H | K | 02/12 | 00-03 | K 0.5, T 0.5, D 0.5 | Duy xác nhận task đã hoàn tất ngày 08/12. [Kế hoạch nhóm](plan.md) ghi lịch và phân công. Môi trường cho các lượt benchmark còn lại được khóa ở `08-07`. |
+| [x] | 00-05 | H | K | 11/12 | 00-04 | K 1.5 | Duy xác nhận task đã hoàn tất ngày 08/12. Tiếp tục cập nhật trạng thái, giờ còn lại và blocker theo lịch hằng ngày đến 11/12. |
 
 ## WP01 — Repository & environment setup (02–03/12)
 
@@ -80,7 +80,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 
 | Done | ID | Loại | Owner | Hạn | Depends on | Effort (h) | Công việc, đầu ra và điều kiện nghiệm thu |
 |---|---|---|---|---|---|---|---|
-| [ ] | 03-01 | B/P | T | 02/12 | 00-03 | T 0.75 | Tìm nguồn ACM/DBLP/Wiki/Cora; kiểm tra bản phát hành, nguồn HF/Kaggle nếu dữ liệu lớn, quyền phân phối; không âm thầm thay dataset. Nếu phải host dữ liệu lớn mới, chỉ phát hành khi được phép phân phối; README có link truy cập public đúng phiên bản. **Partial:** Có nguồn cho bốn bộ trong [manifest](../configs/datasets_manifest.json). Cần xác minh quyền truy cập và phân phối theo tiêu chí. |
+| [x] | 03-01 | B/P | T | 02/12 | 00-03 | T 0.75 | Đã tải từ cache trống và kiểm tra SHA-256 của ACM/DBLP/Wiki/Cora. [README](../README.md#tải-dữ-liệu-và-chạy-thực-nghiệm) có link đúng phiên bản, gồm bản CoraData v1 trên Kaggle khớp cả hai tệp Cora. [Hồ sơ nguồn dữ liệu](research/dataset_sources.md) ghi kết quả rà nguồn thay thế và quyền phân phối. Dùng các liên kết công khai hiện có do chưa xác minh quyền tự đăng tải lại. |
 | [x] | 03-02 | H | T | 03/12 | 03-01 | T 1 | [Manifest dataset](../configs/datasets_manifest.json) đủ 4 tập: URL, commit, SHA-256, n/edges/d/k, đối xứng, self-loop, giải thích sai khác Wiki vs Table 2 (`9ad35f3`). |
 | [x] | 03-03 | B/H | T | 03/12 | 03-01, 01-08 | T 1.5 | [Loader](../src/data.py) tự tải, cache, kiểm tra SHA-256 và [test](../tests/test_data.py) (`9ad35f3`). |
 | [x] | 03-04 | H | T | 03/12 | 03-03 | T 0.5 | Chuẩn hóa `DatasetBundle` (`adjacency` CSR `float64`, `features` dense `float64`, `labels` `int64`) qua [src/data.py](../src/data.py) và [test](../tests/test_data.py). |

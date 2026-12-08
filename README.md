@@ -64,7 +64,14 @@ uv run pytest
 
 ### Tải dữ liệu và chạy thực nghiệm
 
-Dữ liệu lớn không lưu trong Git; `src/data.py` tự động tải từ nguồn công khai đã ghim commit và xác minh SHA-256 theo [configs/datasets_manifest.json](configs/datasets_manifest.json) (ACM/DBLP/Wiki từ archive SAGSC; Cora từ mirror LINQS/pygcn).
+`src/data.py` tải dữ liệu công khai vào `data/` và xác minh SHA-256 theo [manifest](configs/datasets_manifest.json).
+
+| Dataset | Nguồn của loader | Nguồn đối chiếu |
+| --- | --- | --- |
+| ACM, DBLP, Wiki | [Archive SAGSC tại commit `97a6e01`](https://raw.githubusercontent.com/chakib401/SAGSC/97a6e01f66086f1bae5f0dce107ee3c48a0d6fe8/data.zip) | [README của tác giả](https://github.com/chakib401/SAGSC/blob/97a6e01f66086f1bae5f0dce107ee3c48a0d6fe8/README.md) |
+| Cora | [Hai tệp Cora trong PyGCN tại commit `1600b5b`](https://github.com/tkipf/pygcn/tree/1600b5b748b3976413d1e307540ccc62605b4d6d/data/cora) | [CoraData v1 trên Kaggle](https://www.kaggle.com/datasets/czy521/coradata), khớp SHA-256 cả hai tệp |
+
+Xem [bằng chứng tải, phiên bản và điều khoản phân phối](docs/research/dataset_sources.md).
 
 ```bash
 # Chạy baseline của Trung trên DBLP (E1) và Cora (E4)
