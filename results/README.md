@@ -13,7 +13,7 @@ CSV có **230 lượt final thành công**. Đợt Colab CPU tại SHA `9baadcb`
 | E3 | 20 lượt mỗi biến thể AB1, AB2 và AB3, cùng 10 Full ACM bổ sung | Đủ 10 cặp với Full trên từng bộ cho cả ba biến thể |
 | E4 | 40 lượt Cora | Đã đủ bốn phương pháp, mỗi phương pháp 10 seed |
 
-CSV lưu `stage`, `run_key`, checksum dữ liệu, commit, cấu hình, seed và W&B ID theo từng lượt. Đợt 90 lượt mới ghi W&B offline. Các lượt ACM và AB3 từ đợt của Khang cũng có ID offline theo checklist. [CSV final](tables/runs_summary.csv) · [Ghi chú đồng bộ W&B](../docs/checklist_Khang.md)
+CSV lưu `stage`, `run_key`, checksum dữ liệu, commit, cấu hình, seed và W&B ID theo từng lượt. Đợt 90 lượt mới ghi W&B offline. Các lượt ACM và AB3 từ đợt của Khang cũng có ID offline. [CSV final](tables/runs_summary.csv)
 
 ## Kết quả ghép cặp E3
 

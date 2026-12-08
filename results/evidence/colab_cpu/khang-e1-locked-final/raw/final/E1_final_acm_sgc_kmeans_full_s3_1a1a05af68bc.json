@@ -1,0 +1,69 @@
+{
+  "acc": 0.7074380165289256,
+  "ari": 0.33155718806573287,
+  "b": null,
+  "checksum": "c87ee21d81218c41bdde1d66a10080835899a1f45d6d6cdefa11859148fba3b3",
+  "commit": "9baadcbc14bd3984dc92ded0f3a08198086045c912fa8d555fe15bccd833f5d5",
+  "dataset": "acm",
+  "environment": {
+    "blas_threads": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas"
+      }
+    ],
+    "commit": "9baadcbc14bd3984dc92ded0f3a08198086045c912fa8d555fe15bccd833f5d5",
+    "env_thread_vars": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "git_dirty": false,
+    "hardware": {
+      "cpu_count_logical": 2,
+      "cpu_count_physical": 1,
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "ram_total_gb": 12.67
+    },
+    "libraries": {
+      "numpy": "2.4.6",
+      "scikit_learn": "1.6.1",
+      "scipy": "1.16.3"
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "error_message": null,
+  "experiment": "E1",
+  "graph_normalization": "symmetric",
+  "k": 3,
+  "method": "sgc_kmeans",
+  "n_init": 20,
+  "nmi": 0.37149228017801195,
+  "normalize_affinity": null,
+  "p": 2,
+  "preprocessing_version": "1.0",
+  "run_key": "E1_final_acm_sgc_kmeans_full_s3_1a1a05af68bc",
+  "runtime_s": 5.5252305380000735,
+  "seed": 3,
+  "solver": "graph_propagate_plus_sklearn_kmeans_lloyd",
+  "source_id": "E1_final_acm_sgc_kmeans_full_s3_1a1a05af68bc",
+  "stage": "final",
+  "status": "succeeded",
+  "timestamp_utc": "2026-12-08T13:41:33.402581+00:00",
+  "variant": "full",
+  "wandb_error": null,
+  "wandb_id": "o6ip3ch0"
+}

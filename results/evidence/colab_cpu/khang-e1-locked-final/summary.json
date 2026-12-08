@@ -1,0 +1,233 @@
+{
+  "experiment": "E1",
+  "stage": "final",
+  "datasets": [
+    "acm",
+    "dblp"
+  ],
+  "methods": [
+    "kmeans",
+    "sc",
+    "sgc_kmeans",
+    "sagsc"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "commit": "9baadcbc14bd3984dc92ded0f3a08198086045c912fa8d555fe15bccd833f5d5",
+  "compute": "Google Colab CPU",
+  "rows": 80,
+  "status_counts": {
+    "succeeded": 80
+  },
+  "by_dataset_method": {
+    "acm/kmeans": 10,
+    "acm/sagsc": 10,
+    "acm/sc": 10,
+    "acm/sgc_kmeans": 10,
+    "dblp/kmeans": 10,
+    "dblp/sagsc": 10,
+    "dblp/sc": 10,
+    "dblp/sgc_kmeans": 10
+  },
+  "aggregates": {
+    "acm": {
+      "kmeans": {
+        "acc": {
+          "mean": 0.6690909090909092,
+          "sample_std": 0.007481760968272385
+        },
+        "nmi": {
+          "mean": 0.32357972083209585,
+          "sample_std": 0.003830016898906023
+        },
+        "ari": {
+          "mean": 0.30424427882393373,
+          "sample_std": 0.005430926505393978
+        },
+        "runtime_s": {
+          "mean": 5.971542427299982,
+          "sample_std": 0.9527355839062962
+        }
+      },
+      "sc": {
+        "acc": {
+          "mean": 0.34912396694214876,
+          "sample_std": 0.003642869211959131
+        },
+        "nmi": {
+          "mean": 0.002301887563526185,
+          "sample_std": 0.001014342058417318
+        },
+        "ari": {
+          "mean": 0.000004049749463423799,
+          "sample_std": 0.00035298858523921987
+        },
+        "runtime_s": {
+          "mean": 0.6739147816000013,
+          "sample_std": 0.25663104817606913
+        }
+      },
+      "sgc_kmeans": {
+        "acc": {
+          "mean": 0.7104793388429751,
+          "sample_std": 0.0069444222085263616
+        },
+        "nmi": {
+          "mean": 0.37410618772947957,
+          "sample_std": 0.00769098571873322
+        },
+        "ari": {
+          "mean": 0.3390557575791817,
+          "sample_std": 0.012254658775900339
+        },
+        "runtime_s": {
+          "mean": 5.6537471530000065,
+          "sample_std": 1.0224634715314298
+        }
+      },
+      "sagsc": {
+        "acc": {
+          "mean": 0.8313388429752064,
+          "sample_std": 0.0003037806887513109
+        },
+        "nmi": {
+          "mean": 0.5454741990330516,
+          "sample_std": 0.0005718018677249451
+        },
+        "ari": {
+          "mean": 0.5728820561245935,
+          "sample_std": 0.0007138517426531147
+        },
+        "runtime_s": {
+          "mean": 0.3633804629000338,
+          "sample_std": 0.02607320818579986
+        }
+      }
+    },
+    "dblp": {
+      "kmeans": {
+        "acc": {
+          "mean": 0.3868622134582203,
+          "sample_std": 0.0040339202264153455
+        },
+        "nmi": {
+          "mean": 0.11574417975896487,
+          "sample_std": 0.004047759416558597
+        },
+        "ari": {
+          "mean": 0.06966231215662458,
+          "sample_std": 0.0030996977417961946
+        },
+        "runtime_s": {
+          "mean": 2.001325456500001,
+          "sample_std": 0.46242206398170194
+        }
+      },
+      "sc": {
+        "acc": {
+          "mean": 0.8840029578506284,
+          "sample_std": 0.00020785655477238534
+        },
+        "nmi": {
+          "mean": 0.6911163689974955,
+          "sample_std": 0.0006640391548686697
+        },
+        "ari": {
+          "mean": 0.7254608021555153,
+          "sample_std": 0.0005335643931751829
+        },
+        "runtime_s": {
+          "mean": 7.928049257600003,
+          "sample_std": 0.5696329998206411
+        }
+      },
+      "sgc_kmeans": {
+        "acc": {
+          "mean": 0.7362583189548929,
+          "sample_std": 1.1702778228589004e-16
+        },
+        "nmi": {
+          "mean": 0.5531108867105513,
+          "sample_std": 1.6131166563777087e-16
+        },
+        "ari": {
+          "mean": 0.5498324642916682,
+          "sample_std": 1.1702778228589004e-16
+        },
+        "runtime_s": {
+          "mean": 3.5286917008000387,
+          "sample_std": 0.5822589942302059
+        }
+      },
+      "sagsc": {
+        "acc": {
+          "mean": 0.8952181414838553,
+          "sample_std": 0.00007794620803962694
+        },
+        "nmi": {
+          "mean": 0.7024745170972216,
+          "sample_std": 0.00004317953566869121
+        },
+        "ari": {
+          "mean": 0.7505927839972799,
+          "sample_std": 0.00015457694793503135
+        },
+        "runtime_s": {
+          "mean": 2.7693797822000534,
+          "sample_std": 0.6948597265271538
+        }
+      }
+    }
+  },
+  "environment": {
+    "blas_threads": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas"
+      }
+    ],
+    "commit": "9baadcbc14bd3984dc92ded0f3a08198086045c912fa8d555fe15bccd833f5d5",
+    "env_thread_vars": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "git_dirty": false,
+    "hardware": {
+      "cpu_count_logical": 2,
+      "cpu_count_physical": 1,
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "ram_total_gb": 12.67
+    },
+    "libraries": {
+      "numpy": "2.4.6",
+      "scikit_learn": "1.6.1",
+      "scipy": "1.16.3"
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "raw_record_count": 80
+}
