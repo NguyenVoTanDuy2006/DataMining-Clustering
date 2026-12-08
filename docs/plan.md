@@ -66,12 +66,12 @@ paper/paper.pdf
 src/                          # data, graph, subspace, kernel, spectral, model, baselines, metrics, tracking, runner
 configs/experiments.json
 tests/test_*.py
-notebooks/01_main_quality.ipynb
-notebooks/02_runtime_comparison.ipynb
-notebooks/03_kernel_ablation.ipynb
-notebooks/04_new_dataset.ipynb
-notebooks/05_affinity_normalization_ablation.ipynb
-notebooks/06_graph_normalization_ablation.ipynb
+notebooks/ipynb/01_main_quality.ipynb
+notebooks/ipynb/02_runtime_comparison.ipynb
+notebooks/ipynb/03_kernel_ablation.ipynb
+notebooks/ipynb/04_new_dataset.ipynb
+notebooks/ipynb/05_affinity_normalization_ablation.ipynb
+notebooks/ipynb/06_graph_normalization_ablation.ipynb
 results/raw/                 # raw + provenance; code tác giả phân biệt stage
 results/tables/              # paper_reference.csv và các bảng tổng hợp
 results/figures/

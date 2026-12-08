@@ -9,7 +9,7 @@ This is a Python 3.12 clustering research project. Reusable code belongs in flat
 - `uv sync` creates the environment and installs dependencies and local modules from `pyproject.toml`.
 - `uv run pytest` runs the test suite in `tests/`.
 - `uv build` creates distribution artifacts in `dist/` when packaging needs checking.
-- `uv run marimo edit notebooks/01_main_quality.py` opens a marimo experiment notebook.
+- `uv run marimo edit notebooks/py/01_main_quality.py` opens a marimo experiment notebook.
 
 There is no configured lint command or test suite yet. Add dependencies to `pyproject.toml` as the implementation requires them.
 

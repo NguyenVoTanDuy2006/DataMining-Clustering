@@ -57,7 +57,7 @@ All runs are orchestrated by \texttt{src/runner.py} using \texttt{configs/experi
 % [PENDING: ACM and Wiki E1 runs from Khang/Duy]
 
 \subsection{Runtime Comparison (E2)}
-E2 reuses the valid \texttt{final} runs of E1 without introducing separate benchmark runs (see \texttt{notebooks/02\_runtime\_comparison.ipynb}). Because Table~5 of the paper measures TensorFlow GPU execution whereas our implementation runs on CPU with SciPy/scikit-learn and PROPACK SVD, absolute seconds are not directly comparable; analysis focuses on within-machine relative speedups. Across all four methods on DBLP (10 seeds), CPU runtimes are $2.944 \pm 0.059$\,s for \texttt{kmeans}, $2.852 \pm 0.051$\,s for \texttt{sc}, $3.347 \pm 0.040$\,s for \texttt{sgc\_kmeans} ($p = 2$), and $0.971 \pm 0.055$\,s for \texttt{sagsc} ($p = 2$)---making \texttt{sagsc} $2.9\times$--$3.4\times$ faster than every baseline on DBLP.
+E2 reuses the valid \texttt{final} runs of E1 without introducing separate benchmark runs (see \texttt{notebooks/ipynb/02\_runtime\_comparison.ipynb}). Because Table~5 of the paper measures TensorFlow GPU execution whereas our implementation runs on CPU with SciPy/scikit-learn and PROPACK SVD, absolute seconds are not directly comparable; analysis focuses on within-machine relative speedups. Across all four methods on DBLP (10 seeds), CPU runtimes are $2.944 \pm 0.059$\,s for \texttt{kmeans}, $2.852 \pm 0.051$\,s for \texttt{sc}, $3.347 \pm 0.040$\,s for \texttt{sgc\_kmeans} ($p = 2$), and $0.971 \pm 0.055$\,s for \texttt{sagsc} ($p = 2$)---making \texttt{sagsc} $2.9\times$--$3.4\times$ faster than every baseline on DBLP.
 % [PENDING: Complete E2 table and speedup analysis once ACM and Wiki E1 runs (remaining 80/120) are merged.]
 
 \subsection{Ablation Study (E3)}
@@ -71,7 +71,7 @@ E2 reuses the valid \texttt{final} runs of E1 without introducing separate bench
 % TODO: Compare symmetric with random-walk normalization.
 
 \subsection{Evaluation on the New Dataset (E4)}
-Table~\ref{tab:e4-cora} reports the E4 evaluation on Cora ($p = 2$, $k = 7$, seeds $0$--$9$) from \texttt{notebooks/04\_new\_dataset.py}.
+Table~\ref{tab:e4-cora} reports the E4 evaluation on Cora ($p = 2$, $k = 7$, seeds $0$--$9$) from \texttt{notebooks/py/04\_new\_dataset.py}.
 
 \begin{table}[t]
 \centering
