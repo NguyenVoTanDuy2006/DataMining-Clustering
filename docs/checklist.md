@@ -21,6 +21,15 @@ Tổng số task: **114**, 13 Work Packages. Giờ công theo người: K 43.5h,
 
 Đã tick `[x]` các task đã hoàn thành đầy đủ và có bằng chứng thật trên `master`. Các task còn thiếu một phần hoặc đang chờ thành viên khác giữ `[ ]` kèm ghi chú **Partial** / **Blocked**.
 
+### Bằng chứng phần Duy ngày 03/12
+
+- `01-06`, `01-09`, `03-02`–`03-06`, `04-07`, `06-06`: cài môi trường bằng `uv sync --locked` và tải/đọc thành công ACM, DBLP, Wiki, Cora qua loader hiện có. Manifest và kiểm thử dữ liệu đã có. Còn xác nhận cài và tải độc lập từ thành viên khác.
+- `04-03`, `04-04`, `05-01`, `05-04`, `05-05`, `06-01`, `06-02`, `07-01`: repo đã có đặc tả, cấu hình, graph/subspace và kiểm thử. Đã đối chiếu mỗi ablation chỉ đổi một khóa cấu hình so với Full. Xác nhận từng thành viên theo [nhật ký quyết định](research/method_spec.md#8-nhật-ký-quyết-định-kỹ-thuật-05-05).
+- `02-05`: các mục IEEE trong `report/sections/` biên dịch thành bản nháp 5 trang.
+- `04-05`, `04-06`, `05-02`, `06-03`, `06-04`, `07-02`: đã có [diễn giải](research/reading_Duy.md#affinity-và-spectral-embedding), hai module và test đối chứng. `uv run --locked pytest -q` đạt 190 test sau khi tải dữ liệu. Smoke seed 0 tạo embedding Full trên cả bốn bộ và AB1–AB3 trên ACM, AB2–AB3 trên Wiki. Wiki AB1 có một hàng $H$ bằng 0 và $d_M\approx8.26\times10^{-35}$, dưới ngưỡng DL-11. Ghi lỗi này khi chạy pilot và thống nhất cách xử lý cùng nhóm trước khi chạy final E3.
+
+- Đã chuyển sáu file `.ipynb` và thêm cell setup. E2 đã đọc 20 run E1 trong lần kiểm tra local trước khi chuyển đổi. Mục `02-03` từng được tạm tick theo giả định của Duy. Checklist mới chờ log Run all trên Colab và xác nhận reviewer.
+
 ## WP00 — Project management & scope (02–11/12)
 
 | Done | ID | Loại | Owner | Hạn | Depends on | Effort (h) | Công việc, đầu ra và điều kiện nghiệm thu |
