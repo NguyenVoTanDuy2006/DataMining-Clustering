@@ -104,7 +104,7 @@ def _(e1_agg, mo, paper_df, pd, source_note):
             mo.md(
                 f"## Artifact Coverage\n\n{source_note}\n\n"
                 f"**E1 completion**: `{completed} / {expected_total}` runs "
-                f"(remaining cells stay `NaN` until ACM/Wiki, SC, and SAGSC runs are added)."
+                f"(ACM, DBLP, Wiki × 4 methods × 10 seeds, all synced to W&B)."
             ),
             mo.ui.table(merged),
         ]
