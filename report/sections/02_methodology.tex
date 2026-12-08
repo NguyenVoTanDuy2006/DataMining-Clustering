@@ -222,22 +222,23 @@ $k\le\min(n,d)$. Table~\ref{tab:time} separates the costs reported by the
 authors \cite{fettal2023sagsc} from those of our implementation. Here
 $m=\binom{k+2}{2}$ for the quadratic kernel, $I$ is the number of Lloyd
 iterations, $R$ the number of $k$-means restarts, and $L\ge k$ the number of
-Lanczos steps.
+Lanczos steps. Let $r=\min(n,m)$. An economy SVD of an $n\times m$ matrix
+uses $O(nmr)$ time and $O((n+m)r)$ output storage; when $n\ge m$, $r=m$.
 
 \begin{table}[htbp]
 \caption{Time complexity per stage}
 \label{tab:time}
 \centering
-\footnotesize
-\begin{tabular}{lll}
+\scriptsize
+\begin{tabular}{p{0.20\columnwidth}p{0.34\columnwidth}p{0.40\columnwidth}}
 \hline
-Stage & Paper & Ours \\
+Stage & Paper & Implementation \\
 \hline
 $H=S^pX$ & $O(p|\mathcal{E}|d)$ & $O(p(|\mathcal{E}|+n)d)$ \\
 SVD of $H$ & $O(nd\log k)$ & $O(Lnd+(n+d)L^2)$ \\
 Rank check & --- & $O(ndk+(n+d)k^2)$ \\
 $Q$ and degrees & $O(nm)$ & $O(nm)$ \\
-SVD of normalized $Q$ & $O(nm\log k)$ & $O(nm^2)$ (planned) \\
+SVD of normalized $Q$ & $O(nm\log k)$ & $O(nmr)$ \\
 $k$-means & $O(nk^2)$ & $O(RInk^2)$ \\
 \hline
 \end{tabular}
@@ -258,33 +259,83 @@ reported in the paper.
 
 \textit{Later stages.} Row degrees are obtained as
 $Q(Q^\top\mathbf{1}_n)$ in $O(nm)$ time, instead of $O(n^2m)$ if $M$ were
-formed. A full economy SVD of the normalized factor costs $O(nm^2)$, that is,
-$O(nk^4)$ here; it is practical only for small $k$. The paper's $O(nk^2)$ for
-$k$-means corresponds to one iteration of one run.
+formed. The implementation computes an economy SVD of the normalized factor,
+with cost $O(nmr)$ and output storage $O((n+m)r)$. For the evaluated datasets,
+$n\ge m$, so these terms reduce to $O(nm^2)$ time and
+$O(nm+m^2)$ storage. Since $m=\Theta(k^2)$, the time is $O(nk^4)$ in that
+regime and can dominate when $k$ grows. The paper's $O(nk^2)$ for $k$-means
+corresponds to one iteration of one run.
 
 \textit{Total and comparison.} The authors report
 \begin{equation}
 O\!\left(p|\mathcal{E}|d+n(d+m)\log k+nk^2\right).
 \label{eq:total}
 \end{equation}
-It is linear in $n$ and $|\mathcal{E}|$ for fixed $d$, $k$, and $p$. For
-comparison, the paper lists $O(ndk)$ for $k$-means, $O(n^2k)$ for LSR
-\cite{lu2012lsr}, and $O(p|\mathcal{E}|d+ndk)$ for SGC followed by $k$-means
-\cite[Table~1]{fettal2023sagsc}. Relative to LSR, SAGSC avoids the quadratic
-dependence on $n$. Relative to SGC, it shares the propagation cost; its
-advantage in the remaining terms rests on the $\log k$ factor of randomized
-SVD and is therefore not guaranteed for our implementation. Measured runtimes
-are needed to compare the methods in practice.
+For our implementation, a bound that includes the selected solvers, rank
+checks, and K-Means restarts is
+\begin{equation}
+\begin{aligned}
+O\!\bigl(&p(|\mathcal{E}|+n)d+Lnd+(n+d)L^2+ndk\\
+         &+(n+d)k^2+nm+nmr+RInk^2\bigr).
+\end{aligned}
+\label{eq:implementation-total}
+\end{equation}
+The paper's expression is linear in $n$ and $|\mathcal{E}|$ for fixed
+$d$, $k$, and $p$. The economy SVD and rank validation add terms absent from
+that bound, so it does not characterize the implementation's measured cost.
+
+\begin{table}[htbp]
+\caption{Complexity comparison reported in the SAGSC paper}
+\label{tab:predecessor-complexity}
+\centering
+\scriptsize
+\begin{tabular}{p{0.24\columnwidth}p{0.40\columnwidth}p{0.28\columnwidth}}
+\hline
+Method & Time & Space \\
+\hline
+K-Means & $O(ndk)$ & $O(n(k+d))$ \\
+LSR, EnSC, SSC-OMP & $O(n^2k)$ & $O(n^2)$ \\
+SGC, S$^2$GC, GCC & $O(p|\mathcal{E}|d+ndk)$ & $O(n(k+d))$ \\
+SAGSC & \shortstack[l]{$O(p|\mathcal{E}|d+$\\$n(d+m)\log k+$\\$nk^2)$} & $O(n(k+d+m))$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The comparison follows Table~1 of the paper \cite[Table~1]{fettal2023sagsc};
+its graph-baseline bounds assume an embedding dimension in $O(k)$. K-Means
+uses node features without graph propagation. LSR, EnSC, and SSC-OMP are
+classical subspace-clustering baselines whose reported space bound is
+quadratic in $n$. SGC, S$^2$GC, and GCC share graph propagation and have the
+same reported asymptotic bound under the stated embedding assumption. SAGSC
+also uses graph propagation, then replaces the feature-space clustering step
+with subspace and implicit-affinity computations. The paper's potential
+advantage when $m$ is small does not follow for our economy-SVD implementation,
+whose cost depends on $m^2$ when $n\ge m$. Runtime comparisons therefore rely
+on the measured results in E2.
 
 \subsubsection{Space Complexity}
-SAGSC avoids instantiating both the $n \times n$ self-expressive coefficient matrix $C = U U^\top$ and the $n \times n$ quadratic affinity matrix $M = Q Q^\top$. In our implementation, peak memory is governed by four components:
+SAGSC avoids instantiating both the $n\times n$ self-expressive coefficient
+matrix $C=UU^\top$ and the $n\times n$ quadratic affinity matrix $M=QQ^\top$.
+In our implementation, peak memory is governed by four components:
 \begin{enumerate}
-    \item \textbf{Sparse graph operator}: storing $A$, $\hat{A} = A + I$, and the normalized sparse operator $S$ in CSR format requires $O(|E| + n)$ memory. Repeated sparse--dense multiplication $H \leftarrow S H$ avoids forming dense powers $S^p$.
-    \item \textbf{Propagated features}: $X$ and $H \in \mathbb{R}^{n \times d}$ require $O(nd)$ memory.
-    \item \textbf{Low-rank subspace factor}: truncated SVD stores $U \in \mathbb{R}^{n \times k}$ in $O(nk)$ memory plus the Lanczos/Krylov workspace of the partial SVD solver.
-    \item \textbf{Implicit quadratic feature map and spectral embedding}: $Q, \hat{Q} \in \mathbb{R}^{n \times m}$ with $m = \binom{k+2}{2} = \frac{(k+2)(k+1)}{2}$, the degree vector $d_M = Q(Q^\top \mathbf{1}) \in \mathbb{R}^n$, and the spectral embedding $Z \in \mathbb{R}^{n \times k}$ require $O(n(m + k))$ memory (plus $O(m^2)$ for economy SVD of $\hat{Q}$ and $O(k^2)$ for K-Means centroids).
+    \item \textbf{Sparse graph operator}: storing $A$, $\hat{A}=A+I_n$, and the normalized sparse operator $S$ in CSR format requires $O(|\mathcal{E}|+n)$ memory. Repeated sparse--dense multiplication $H\leftarrow SH$ avoids forming dense powers $S^p$.
+    \item \textbf{Propagated features}: $X$ and $H\in\mathbb{R}^{n\times d}$ require $O(nd)$ memory.
+    \item \textbf{Low-rank subspace factor}: truncated SVD stores $U\in\mathbb{R}^{n\times k}$ in $O(nk)$ memory plus an implementation-dependent Lanczos workspace of order $O((n+d)L)$.
+    \item \textbf{Implicit quadratic feature map and spectral embedding}: $Q,\hat{Q}\in\mathbb{R}^{n\times m}$, where $m=\binom{k+2}{2}=\frac{(k+2)(k+1)}{2}$, require $O(nm)$ memory. The economy-SVD output factors require $O((n+m)r)$ storage. The degree vector $d_M=Q(Q^\top\mathbf{1}_n)\in\mathbb{R}^n$, embedding $Z\in\mathbb{R}^{n\times k}$, labels, and K-Means centroids require $O(nk+n+k^2)$ memory.
 \end{enumerate}
-Summing these terms yields $O(|E| + n(d + m + k))$ total memory, matching the $O(n(k + d + m))$ space complexity reported in Table~1 of the paper when the sparse edge term is omitted. Unlike classical subspace clustering methods (LSR, EnSC, SSC-OMP) whose $O(n^2)$ memory prohibits scaling to large graphs, SAGSC remains linear in $n$ whenever $k$ (and thus $m$) is small relative to $n$. However, because $m = O(k^2)$, memory grows quadratically in the number of clusters $k$ when $k$ becomes large.
+For the evaluated datasets $n\ge m$, so the economy-SVD output storage is
+$O(nm+m^2)$ and is bounded by $O(nm)$. Including the graph, features,
+Lanczos workspace, and clustering state gives
+\begin{equation}
+O\!\left(|\mathcal{E}|+nd+nk+nm+(n+d)L+k^2\right).
+\label{eq:implementation-space}
+\end{equation}
+The paper reports $O(n(k+d+m))$ space and abstracts away the sparse graph
+storage and solver workspace. For fixed $d$, $k$, $m$, and $L$, our bound is
+linear in $n$ and $|\mathcal{E}|$. LSR, EnSC, and SSC-OMP have the reported
+$O(n^2)$ space bound because their methods retain pairwise coefficient or
+affinity information. The quadratic feature dimension $m=\Theta(k^2)$ also
+means that SAGSC's storage grows quadratically in $k$.
 
 \paragraph{K-Means discretization convention.}
 Because Algorithm~1 of the paper leaves K-Means hyperparameters unspecified, our reproduction fixes \texttt{KMeans} with \texttt{n\_init=20}, \texttt{init="k-means++"}, \texttt{max\_iter=300}, \texttt{tol=1e-4}, \texttt{algorithm="lloyd"}, and explicit \texttt{random\_state=seed} across SAGSC and all K-Means-based baselines.
