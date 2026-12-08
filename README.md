@@ -89,13 +89,13 @@ Xem [kế hoạch chuyển sang Colab](docs/plan.md#chuyển-notebook-sang-colab
 
 | Thực nghiệm | Notebook | Colab | W&B run |
 | --- | --- | --- | --- |
-| E1 — Chất lượng trên ACM, DBLP, Wiki | [01_main_quality.ipynb](notebooks/ipynb/01_main_quality.ipynb) | Chưa có link | Đã hoàn tất 40/40 run DBLP (`kmeans`, `sc`, `sgc_kmeans`, `sagsc`) trên W&B; 40/40 run ACM đã chạy (offline, **chưa sync W&B**); chờ Wiki |
-| E2 — So sánh thời gian | [02_runtime_comparison.ipynb](notebooks/ipynb/02_runtime_comparison.ipynb) | Chưa có link | Tái dùng E1 (đã có 80/120 run; chờ Wiki) |
-| E3 / AB1 — Bỏ bias kernel | [03_kernel_ablation.ipynb](notebooks/ipynb/03_kernel_ablation.ipynb) | Chưa có link | Pilot ACM và Wiki thành công sau bản sửa DL-11, chờ chạy final |
-| E4 — Đánh giá trên Cora | [04_new_dataset.ipynb](notebooks/ipynb/04_new_dataset.ipynb) | Chưa có link | Đã hoàn tất 40/40 run Cora (`kmeans`, `sc`, `sgc_kmeans`, `sagsc`) trên W&B |
-| E3 / AB2 — Bỏ chuẩn hóa degree affinity | [05_affinity_normalization_ablation.ipynb](notebooks/ipynb/05_affinity_normalization_ablation.ipynb) | Chưa có link | Pilot ACM và Wiki thành công, chờ chạy final |
-| E3 / AB3 — Symmetric so với random-walk normalization | [06_graph_normalization_ablation.ipynb](notebooks/ipynb/06_graph_normalization_ablation.ipynb) | Chưa có link | 20/20 run AB3 đã chạy (ACM + Wiki, offline, **chưa sync W&B**); chỉ ghép cặp được trên ACM, chờ Full Wiki |
+| E1 — Chất lượng trên ACM, DBLP, Wiki | [01_main_quality.ipynb](notebooks/ipynb/01_main_quality.ipynb) | Chưa có link | Đủ **120/120 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E1`: `E1_acm`, `E1_dblp`, `E1_wiki`) |
+| E2 — So sánh thời gian | [02_runtime_comparison.ipynb](notebooks/ipynb/02_runtime_comparison.ipynb) | Chưa có link | Tái dùng **120/120 run E1** (không tạo run giả; lọc `experiment=E1` trên W&B) |
+| E3 / AB1 — Bỏ bias kernel | [03_kernel_ablation.ipynb](notebooks/ipynb/03_kernel_ablation.ipynb) | Chưa có link | Đủ **20/20 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E3`, `variant=ab1_no_bias`) |
+| E4 — Đánh giá trên Cora | [04_new_dataset.ipynb](notebooks/ipynb/04_new_dataset.ipynb) | Chưa có link | Đủ **40/40 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E4`, `E4_cora`) |
+| E3 / AB2 — Bỏ chuẩn hóa degree affinity | [05_affinity_normalization_ablation.ipynb](notebooks/ipynb/05_affinity_normalization_ablation.ipynb) | Chưa có link | Đủ **20/20 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E3`, `variant=ab2_no_affinity_norm`) |
+| E3 / AB3 — Symmetric so với random-walk normalization | [06_graph_normalization_ablation.ipynb](notebooks/ipynb/06_graph_normalization_ablation.ipynb) | Chưa có link | Đủ **20/20 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E3`, `variant=ab3_random_walk`) |
 
-Phạm vi kế hoạch cập nhật gồm sáu notebook. E3 chạy trên ACM/Wiki, 10 seed cho Full và từng biến thể; Full dùng chung cho ba phép đối chiếu. Tổng dự kiến **220 run riêng biệt** cho E1/E3/E4 nếu tái sử dụng hợp lệ 20 run Full E1, hoặc **240 run** nếu phải chạy lại đối chứng; E2 phân tích runtime từ E1. Pilot, warm-up và các lần kiểm tra chạy lại tính riêng. Trạng thái xác nhận của cả nhóm nằm trong hồ sơ đăng ký.
+Phạm vi kế hoạch cập nhật gồm sáu notebook. E3 chạy trên ACM/Wiki, 10 seed cho Full và từng biến thể; Full dùng chung cho ba phép đối chiếu. Audit ngày 08/12 xác nhận đủ **220/220 run final** (230 dòng kèm 10 run đối chứng `E3 acm full`, 0 thiếu, 0 trùng, 0 lỗi, 230/230 `wandb_id`, 0 sai SHA-256) trong [biên bản audit](docs/research/audit_220_runs.md).
 
-**W&B project:** [sagsc-clustering-reproduction](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`entity: lekhangphuc24127180-hcmus`).
+**W&B project (public):** [sagsc-clustering-reproduction](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`entity: lekhangphuc24127180-hcmus`, 230/230 final runs đã đồng bộ).
