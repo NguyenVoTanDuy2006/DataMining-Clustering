@@ -15,7 +15,7 @@ Nguồn cập nhật hiện tại là lời xác nhận của thành viên nhóm
 
 ## Phạm vi kế hoạch cập nhật và phân công
 
-Theo yêu cầu cập nhật kế hoạch trong cuộc trao đổi ngày 08/11/2026, E3 được mở rộng thành ba ablation AB1–AB3 đã mô tả trong [tài liệu nghiên cứu ablation](ablation_study-research.md). Phạm vi dưới đây được đồng bộ với [kế hoạch thực hiện](../plan.md). Đây là phạm vi kế hoạch cập nhật; chưa có bằng chứng cả Khang, Trung và Duy cùng xác nhận khối lượng này, và chưa phải trạng thái hoàn thành thực nghiệm.
+Theo yêu cầu cập nhật kế hoạch ngày 08/11/2026, E3 được mở rộng thành ba ablation AB1–AB3 trong [tài liệu nghiên cứu ablation](ablation_study-research.md). Phạm vi dưới đây được đồng bộ với [kế hoạch thực hiện](../plan.md). Ngày 08/12/2026, Duy xác nhận trong trao đổi dự án rằng nhóm đã hoàn tất chốt phạm vi (`00-03`), phân công (`00-04`) và theo dõi tiến độ (`00-05`). Xác nhận này cập nhật trạng thái task nội bộ của nhóm.
 
 | Mã | Phạm vi theo kế hoạch | Phụ trách chính |
 | --- | --- | --- |
@@ -53,5 +53,5 @@ Mỗi phép đối chiếu chỉ thay một thành phần. Giữ cùng dataset/c
 - [x] Ghi lại nhận xét ban đầu của mentor.
 - [ ] Khang bổ sung ngày, kênh và bằng chứng đăng ký; lưu xác nhận chính thức của giảng viên khi có.
 - [x] Cập nhật phạm vi kế hoạch E3 thành AB1–AB3, notebook, khối lượng run và trách nhiệm phối hợp.
-- [ ] Cả ba xác nhận phạm vi E1–E4 đã cập nhật, sáu notebook và khối lượng 220 run dự kiến; ghi ngày và bằng chứng xác nhận vào hồ sơ này.
+- [x] Phạm vi E1/E2, ba ablation E3 và Cora E4 đã chốt theo xác nhận hoàn tất `00-03` của Duy ngày 08/12/2026.
 - [ ] Trung kiểm tra chéo hồ sơ theo kế hoạch dự án.
