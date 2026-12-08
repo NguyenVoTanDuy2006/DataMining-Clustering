@@ -200,13 +200,19 @@ The left multiplication in \eqref{eq:normalized-factor} applies the
 $n$-by-$n$ diagonal matrix to the node axis of $Q$. An economy SVD
 of $\widehat Q$ yields left singular vectors whose squared singular
 values are the corresponding eigenvalues of the normalized affinity.
-For positive degrees, $D_M^{1/2}\mathbf{1}_n$ is an eigenvector with
+In the implementation, a degree at or below
+$\tau_d=n\varepsilon\max_j d_{M,j}$ is treated as zero when
+its absolute value is within $\tau_d$, where $\varepsilon$ is machine
+epsilon. The inverse square-root factor then assigns zero to that
+diagonal entry and the corresponding embedding row is zero.
+Every node remains in the final K-Means step. On an affinity with
+positive degrees, $D_M^{1/2}\mathbf{1}_n$ is an eigenvector with
 eigenvalue one. Following Algorithm~1 of the paper
 \cite{fettal2023sagsc}, the implementation keeps the left singular
 vectors numbered $2$ through $k+1$ and applies K-Means directly to
 their rows. AB2 decomposes $Q$ directly and keeps the same vector
-selection rule. The implementation reports an error if normalization
-encounters a numerically zero degree or the factor has insufficient
+selection rule. The implementation reports an error for a degree
+below $-\tau_d$ or if the factor has insufficient
 numerical rank for the requested embedding.
 
 \subsection{Complexity Analysis}

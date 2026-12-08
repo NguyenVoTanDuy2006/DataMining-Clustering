@@ -125,7 +125,18 @@ def run_single(
     environment: Mapping[str, Any] | None = None,
     method_fn: Callable[..., np.ndarray] | None = None,
 ) -> dict[str, Any]:
-    """Chạy một run đơn lẻ, đo runtime chuẩn, đánh giá metrics và lưu artifact."""
+    """Chạy một cấu hình trên bundle đã tải và trả về bản ghi thực nghiệm.
+
+    ``experiment``, ``stage``, ``method`` và ``variant`` định danh lượt chạy.
+    ``seed``, ``p``, ``k``, ``bias``, ``graph_normalization``,
+    ``normalize_affinity`` và ``n_init`` điều khiển thuật toán. ``config``
+    cung cấp thiết lập chung, còn ``environment`` ghi đè snapshot môi trường
+    nếu đã thu thập ở cấp grid. ``method_fn`` cho phép truyền hàm phân cụm
+    thay cho bộ định tuyến mặc định.
+
+    Lưu JSON vào ``out_dir`` và đồng bộ theo ``wandb_mode``. Nếu ``resume``
+    được bật, bản ghi thành công đã lưu có thể được trả về trực tiếp.
+    """
     preproc_version = str(bundle.metadata.get("preprocessing_version", "1.0"))
     run_key = make_run_key(
         experiment=experiment,
@@ -242,7 +253,17 @@ def run_experiment_grid(
     wandb_mode: str = "disabled",
     rebuild_csv_path: str | Path | None = "results/tables/runs_summary.csv",
 ) -> list[dict[str, Any]]:
-    """Chạy tuần tự một lưới thực nghiệm từ ``configs/experiments.json``."""
+    """Chạy tuần tự một lưới và trả về bản ghi theo thứ tự đã chạy.
+
+    ``experiment`` chọn lưới từ ``config_path``. ``datasets``, ``methods``,
+    ``variants`` và ``seeds`` ghi đè phạm vi mặc định. Tải dữ liệu vào
+    ``data_root`` và lưu JSON theo ``stage`` trong ``out_dir``. ``warmup``
+    bật lượt chạy trước khi đo, ``resume`` cho phép tái dùng lượt đã lưu và
+    ``wandb_mode`` chọn cách đồng bộ.
+
+    Với stage final, ``rebuild_csv_path`` chỉ định CSV dựng lại từ JSON
+    trong ``out_dir``. Truyền ``None`` để giữ nguyên các bảng hiện có.
+    """
     cfg = load_experiments_config(config_path)
     exp_cfg = cfg["experiments"][experiment]
     if "reuse_from" in exp_cfg:

@@ -27,11 +27,30 @@ def test_embedding_matches_dense_affinity(bias, normalize):
     np.testing.assert_allclose(actual @ actual.T, expected @ expected.T, atol=1e-12)
 
 
-def test_zero_degree_blocks_only_normalized_path():
-    q = feature_map(np.vstack([np.eye(2), [0.0, 0.0]]), bias=0)
-    with pytest.raises(ValueError, match="degree"):
+@pytest.mark.parametrize("isolated_row", [0.0, 1e-17])
+def test_zero_degree_embedding_matches_supported_subgraph(isolated_row):
+    u, _ = np.linalg.qr(np.random.default_rng(41).normal(size=(32, 3)))
+    q = feature_map(np.vstack([u, np.full(3, isolated_row)]), bias=0)
+    original = q.copy()
+    expected = spectral_embedding(q[:-1], k=3)
+
+    actual = spectral_embedding(q, k=3)
+
+    assert actual.shape == (33, 3)
+    np.testing.assert_array_equal(actual[-1], np.zeros(3))
+    np.testing.assert_allclose(actual[:-1] @ actual[:-1].T, expected @ expected.T, atol=1e-12)
+    np.testing.assert_array_equal(q, original)
+
+
+def test_negative_degree_is_rejected():
+    q = np.array([[1, 0], [-2, 0], [0, 1], [0, 2]])
+    with pytest.raises(ValueError, match="negative"):
         spectral_embedding(q, k=1)
-    assert spectral_embedding(q, k=1, normalize_affinity=False).shape == (3, 1)
+
+
+def test_all_zero_degrees_cannot_supply_required_rank():
+    with pytest.raises(ValueError, match="rank"):
+        spectral_embedding(np.zeros((3, 2)), k=1)
 
 
 def test_insufficient_rank_is_rejected():

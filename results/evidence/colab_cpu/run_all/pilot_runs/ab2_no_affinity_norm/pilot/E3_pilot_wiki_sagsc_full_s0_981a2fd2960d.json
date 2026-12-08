@@ -1,0 +1,69 @@
+{
+  "acc": 0.42411642411642414,
+  "ari": 0.10998816178466878,
+  "b": 0.7071067811865475,
+  "checksum": "1b59b0b19cbf398bbc5c1c940f3c262300bcd56dae04890094666f9d220533b3",
+  "commit": "unknown",
+  "dataset": "wiki",
+  "environment": {
+    "blas_threads": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp"
+      }
+    ],
+    "commit": "unknown",
+    "env_thread_vars": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "git_dirty": null,
+    "hardware": {
+      "cpu_count_logical": 2,
+      "cpu_count_physical": 1,
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "ram_total_gb": 12.67
+    },
+    "libraries": {
+      "numpy": "2.4.6",
+      "scikit_learn": "1.6.1",
+      "scipy": "1.16.3"
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "error_message": null,
+  "experiment": "E3",
+  "graph_normalization": "symmetric",
+  "k": 17,
+  "method": "sagsc",
+  "n_init": 20,
+  "nmi": 0.40910175138511246,
+  "normalize_affinity": true,
+  "p": 4,
+  "preprocessing_version": "1.0",
+  "run_key": "E3_pilot_wiki_sagsc_full_s0_981a2fd2960d",
+  "runtime_s": 2.6164255759999833,
+  "seed": 0,
+  "solver": "scipy_propack_or_numpy_dense_le_64",
+  "source_id": "E3_pilot_wiki_sagsc_full_s0_981a2fd2960d",
+  "stage": "pilot",
+  "status": "succeeded",
+  "timestamp_utc": "2026-12-08T10:41:45.096494+00:00",
+  "variant": "full",
+  "wandb_error": null,
+  "wandb_id": null
+}

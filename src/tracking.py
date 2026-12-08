@@ -176,7 +176,11 @@ def collect_environment() -> dict[str, Any]:
 
 
 def save_run(record: Mapping[str, Any], *, out_dir: str | Path = "results/raw") -> Path:
-    """Ghi một bản ghi thực nghiệm dạng JSON nguyên tử vào ``<out_dir>/<stage>/<run_key>.json``."""
+    """Ghi nguyên tử ``record`` và trả về đường dẫn JSON đã lưu.
+
+    Bản ghi cần đủ trường provenance, gồm ``stage`` và ``run_key`` để xác
+    định đường dẫn ``<out_dir>/<stage>/<run_key>.json``.
+    """
     missing = [field for field in REQUIRED_RECORD_FIELDS if field not in record]
     if missing:
         raise ValueError(f"Record is missing required fields: {missing}")
@@ -201,7 +205,11 @@ def load_runs(
     status: str | None = None,
     experiment: str | None = None,
 ) -> list[dict[str, Any]]:
-    """Đọc các bản ghi JSON đã lưu, có lọc tùy chọn theo ``stage``, ``status``, ``experiment``."""
+    """Trả về danh sách bản ghi JSON dưới ``out_dir``, theo thứ tự đường dẫn.
+
+    Có thể giới hạn theo ``stage``, ``status`` và ``experiment``. Trả về
+    danh sách rỗng nếu thư mục được chọn chưa có bản ghi.
+    """
     base = Path(out_dir)
     if not base.exists():
         return []
@@ -229,7 +237,11 @@ def rebuild_csv_summary(
     *,
     stage: str | None = "final",
 ) -> Path:
-    """Dựng lại tệp CSV tổng hợp từ các JSON nguyên tử (chống trùng khi retry)."""
+    """Dựng lại CSV từ JSON thuộc ``stage`` dưới ``out_dir``.
+
+    Thay thế nội dung ``csv_path`` bằng kết quả tổng hợp và trả về đường dẫn
+    đã ghi. Để xuất riêng một đợt, truyền đường dẫn CSV riêng cho đợt đó.
+    """
     records = load_runs(out_dir, stage=stage)
     target = Path(csv_path)
     target.parent.mkdir(parents=True, exist_ok=True)

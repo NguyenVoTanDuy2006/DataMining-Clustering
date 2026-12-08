@@ -1,0 +1,17 @@
+{
+  "runtime": "Colab CPU",
+  "python": "3.13.18",
+  "paired_seeds": {
+    "acm": 10,
+    "wiki": 0
+  },
+  "rejected_mismatches": [
+    "checksum",
+    "commit",
+    "p",
+    "b",
+    "normalize_affinity",
+    "solver"
+  ],
+  "final_csv_unchanged": true
+}

@@ -38,8 +38,9 @@ The implementation assumes a symmetric, nonnegative adjacency matrix,
 finite features aligned with its rows and a supplied cluster count $k$.
 Smoothing is useful when enough neighbors share relevant feature
 structure. The smoothed feature matrix must have rank at least $k$;
-the spectral factor must supply $k+1$ numerical directions. The
-normalized affinity step also requires positive numerical degrees.
+the spectral factor must supply $k+1$ numerical directions. A node with
+numerically zero affinity degree has a zero embedding. Its K-Means
+assignment follows from the centroids' distances to the origin.
 
 \subsection{Future Directions}
 Test whether the Davies--Bouldin rule proposed by the authors selects a

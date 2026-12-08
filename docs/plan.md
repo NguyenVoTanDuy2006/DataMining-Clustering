@@ -74,6 +74,7 @@ notebooks/ipynb/05_affinity_normalization_ablation.ipynb
 notebooks/ipynb/06_graph_normalization_ablation.ipynb
 results/raw/                 # raw + provenance; code tác giả phân biệt stage
 results/tables/              # paper_reference.csv và các bảng tổng hợp
+results/evidence/            # notebook có output và log kiểm chứng dùng chung
 results/figures/
 report/                      # LaTeX, references.bib, hình tự tạo
 Report.pdf

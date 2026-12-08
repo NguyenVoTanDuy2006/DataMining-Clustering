@@ -71,8 +71,8 @@ Vào: A, X, k, p, b = 1/√2, seed
 3  H ← X ; lặp p lần: H ← S·H
 4  U ← k left singular vectors dẫn đầu của H
 5  Q ← Φ_b(U)
-6  d ← Q·(Qᵀ·1) ; nếu có d_i không dương: báo lỗi
-7  Q̂ ← diag(d^-1/2)·Q
+6  d ← Q·(Qᵀ·1) ; nếu có d_i âm vượt ngưỡng DL-11: báo lỗi
+7  Q̂ ← diag(s)·Q ; s_i = 1/√d_i nếu d_i vượt ngưỡng, còn lại s_i = 0
 8  Z ← left singular vectors thứ 2..k+1 của Q̂
 9  π ← K-Means(Z, k)
 Ra: π, Z
@@ -162,7 +162,7 @@ Khang duyệt ngày 2026-12-05; phần $\hat Q$ và degree affinity còn chờ D
 
 - $k$ lớn hơn hạng số của $H$: `fit_subspace` báo lỗi. Không tự giảm $k$.
 - $Q$ không đủ $k+1$ hướng ($n<k+1$ hoặc hạng số của $\hat Q$ nhỏ hơn $k+1$): báo lỗi.
-- Degree affinity không dương: báo lỗi, không thêm epsilon, không bỏ node.
+- Với $\tau_d=n\varepsilon\max_j d_j$, degree $d_i<-\tau_d$ là lỗi số học. Nếu $|d_i|\le\tau_d$, hệ số chuẩn hóa và hàng embedding tương ứng bằng 0. Hàng này vẫn được gán nhãn bởi K-Means.
 - Run lỗi được lưu với `status` thất bại và nguyên nhân. Không thay seed để né lỗi.
 
 ## 8. Nhật ký quyết định kỹ thuật (`05-05`)
@@ -179,7 +179,7 @@ Khang duyệt ngày 2026-12-05; phần $\hat Q$ và degree affinity còn chờ D
 | DL-08 | SVD của $\hat Q$ | Phân tích chi phí với truncated SVD | Economy SVD của NumPy ($O(nm^2)$) | $m$ nhỏ (10 khi $k=3$, 171 khi $k=17$); kết quả không phụ thuộc seed. **Khác paper** | thuộc `07-02` | Chờ D |
 | DL-09 | Chọn vector | Thứ 2 đến $k+1$ | Giữ như paper, cả ở AB2 | P5; AB2 chỉ đổi bước chuẩn hóa | `test_left_normalization_of_q` | Chờ D |
 | DL-10 | Chuẩn hóa L2 từng hàng $Z$ | Viện dẫn NJW (có bước này) nhưng Algorithm 1 không ghi | **Không** chuẩn hóa hàng | Theo Algorithm 1. Đây là điểm paper chưa rõ; không khẳng định tác giả làm vậy | đối chiếu ở `09-11` | Chờ D |
-| DL-11 | Zero degree | Không nêu | Báo lỗi nếu $d_i\le n\,\varepsilon\,\max_j d_j$ | Chỉ xảy ra khi $b=0$ (P6, P7) | `test_zero_row_gives_zero_degree_without_bias` | Chờ D |
+| DL-11 | Zero degree | Không nêu | $\tau_d=n\varepsilon\max_j d_j$. Với $d_i>\tau_d$, chia hàng của $Q$ cho $\sqrt{d_i}$. Với $|d_i|\le\tau_d$, giữ node với hàng embedding 0. Báo lỗi nếu $d_i<-\tau_d$ hoặc thiếu hạng. | Chuẩn hóa bằng giả nghịch đảo đường chéo giữ node cô lập, tránh khuếch đại nhiễu số học và dùng cùng quy tắc cho các cấu hình có chuẩn hóa. | `test_zero_degree_embedding_matches_supported_subgraph`, `test_no_bias_keeps_isolated_node_with_zero_affinity` | Đã triển khai, chờ chốt giao thức final |
 | DL-12 | Dtype và dấu | Không nêu | `float64`; không cố định dấu singular vector; so sánh bằng không gian con hoặc metric | P8; K-Means bất biến với phép đổi dấu cột | `test_affinity_does_not_depend_on_basis_of_u` | Đã chốt (K) cho $U$; chờ D cho $Z$ |
 | DL-13 | K-Means | Không nêu cấu hình | Như bảng tham số ở mục 7 | Tái lập giữa các cấu hình | `test_baselines.py` | Đã chốt (T) |
 | DL-14 | Metrics | CA, NMI, ARI | ACC theo Hungarian; NMI `average_method="arithmetic"`; lưu thang 0–1, báo cáo dạng % | Thống nhất đơn vị | `test_metrics.py` | Đã chốt (T) |

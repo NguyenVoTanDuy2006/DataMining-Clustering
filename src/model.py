@@ -62,8 +62,8 @@ def fit_predict(adjacency, features, config):
 
     Lỗi:
         ValueError: Cấu hình hoặc đầu vào không hợp lệ; ``k`` lớn hơn hạng số của
-            ``H``; bậc affinity bằng 0 (chỉ có thể xảy ra khi ``bias = 0``); ``Q``
-            không đủ ``k + 1`` hướng. Không tự giảm ``k`` hay thêm epsilon.
+            ``H``; bậc affinity âm vượt sai số; ``Q`` không đủ ``k + 1`` hướng.
+            Node có bậc bằng 0 về mặt số học giữ một hàng embedding bằng 0.
         RuntimeError: Bước SVD hoặc lan truyền không cho kết quả dùng được.
     """
     settings = _validated_config(config)

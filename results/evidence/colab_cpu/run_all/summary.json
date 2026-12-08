@@ -1,0 +1,139 @@
+{
+  "python": "3.13.18",
+  "source_base": "61ad6a353ed8b53203747c1c5e91b61f648c8aa55d990295b03cdc703fb9aa6d",
+  "cpu_logical_count": 2,
+  "final_csv_unchanged": true,
+  "final_rows": 140,
+  "notebooks": [
+    {
+      "notebook": "01_main_quality.ipynb",
+      "mode": "read",
+      "executed_code_cells": 7,
+      "total_code_cells": 7,
+      "status": "succeeded",
+      "seconds": 117.13,
+      "output": "01_main_quality.read.ipynb"
+    },
+    {
+      "notebook": "02_runtime_comparison.ipynb",
+      "mode": "read",
+      "executed_code_cells": 5,
+      "total_code_cells": 5,
+      "status": "succeeded",
+      "seconds": 6.7,
+      "output": "02_runtime_comparison.read.ipynb"
+    },
+    {
+      "notebook": "03_kernel_ablation.ipynb",
+      "mode": "read",
+      "executed_code_cells": 4,
+      "total_code_cells": 4,
+      "status": "succeeded",
+      "seconds": 9.54,
+      "output": "03_kernel_ablation.read.ipynb"
+    },
+    {
+      "notebook": "04_new_dataset.ipynb",
+      "mode": "read",
+      "executed_code_cells": 5,
+      "total_code_cells": 5,
+      "status": "succeeded",
+      "seconds": 13.03,
+      "output": "04_new_dataset.read.ipynb"
+    },
+    {
+      "notebook": "05_affinity_normalization_ablation.ipynb",
+      "mode": "read",
+      "executed_code_cells": 4,
+      "total_code_cells": 4,
+      "status": "succeeded",
+      "seconds": 5.68,
+      "output": "05_affinity_normalization_ablation.read.ipynb"
+    },
+    {
+      "notebook": "06_graph_normalization_ablation.ipynb",
+      "mode": "read",
+      "executed_code_cells": 5,
+      "total_code_cells": 5,
+      "status": "succeeded",
+      "seconds": 9.8,
+      "output": "06_graph_normalization_ablation.read.ipynb"
+    },
+    {
+      "notebook": "03_kernel_ablation.ipynb",
+      "mode": "pilot",
+      "executed_code_cells": 4,
+      "total_code_cells": 4,
+      "status": "succeeded",
+      "seconds": 25.07,
+      "output": "03_kernel_ablation.pilot.ipynb"
+    },
+    {
+      "notebook": "05_affinity_normalization_ablation.ipynb",
+      "mode": "pilot",
+      "executed_code_cells": 4,
+      "total_code_cells": 4,
+      "status": "succeeded",
+      "seconds": 19.53,
+      "output": "05_affinity_normalization_ablation.pilot.ipynb"
+    }
+  ],
+  "pilot_runs": [
+    {
+      "dataset": "acm",
+      "variant": "ab1_no_bias",
+      "seed": 0,
+      "status": "succeeded",
+      "error_message": null
+    },
+    {
+      "dataset": "acm",
+      "variant": "full",
+      "seed": 0,
+      "status": "succeeded",
+      "error_message": null
+    },
+    {
+      "dataset": "wiki",
+      "variant": "ab1_no_bias",
+      "seed": 0,
+      "status": "failed",
+      "error_message": "ValueError: affinity degree is nonpositive or numerically zero"
+    },
+    {
+      "dataset": "wiki",
+      "variant": "full",
+      "seed": 0,
+      "status": "succeeded",
+      "error_message": null
+    },
+    {
+      "dataset": "acm",
+      "variant": "ab2_no_affinity_norm",
+      "seed": 0,
+      "status": "succeeded",
+      "error_message": null
+    },
+    {
+      "dataset": "acm",
+      "variant": "full",
+      "seed": 0,
+      "status": "succeeded",
+      "error_message": null
+    },
+    {
+      "dataset": "wiki",
+      "variant": "ab2_no_affinity_norm",
+      "seed": 0,
+      "status": "succeeded",
+      "error_message": null
+    },
+    {
+      "dataset": "wiki",
+      "variant": "full",
+      "seed": 0,
+      "status": "succeeded",
+      "error_message": null
+    }
+  ]
+}

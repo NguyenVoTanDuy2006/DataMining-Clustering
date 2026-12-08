@@ -122,17 +122,17 @@ def test_k_larger_than_numerical_rank_is_an_error():
         fit_predict(adjacency, constant_rows, {"k": 3, "p": 2})
 
 
-def test_zero_degree_affinity_is_an_error_only_without_bias():
+def test_no_bias_keeps_isolated_node_with_zero_affinity():
     adjacency, features, _ = planted_graph()
     n = len(adjacency)
     # Thêm một node cô lập có đặc trưng 0: hàng tương ứng của H và U bằng 0.
     padded = np.zeros((n + 1, n + 1))
     padded[:n, :n] = adjacency
     padded_features = np.vstack([features, np.zeros(features.shape[1])])
-    with pytest.raises(ValueError, match="degree"):
-        fit_predict(padded, padded_features, {"k": 3, "p": 2, "bias": 0.0})
-    labels, _ = fit_predict(padded, padded_features, {"k": 3, "p": 2})
+    labels, embedding = fit_predict(padded, padded_features, {"k": 3, "p": 2, "bias": 0.0})
     assert labels.shape == (n + 1,)
+    assert np.isfinite(embedding).all()
+    np.testing.assert_array_equal(embedding[-1], np.zeros(3))
 
 
 def test_invalid_graph_input_is_reported():

@@ -63,7 +63,7 @@ $D_A$ là degree của đồ thị đầu vào; $D_M$ là degree của affinity 
 
 Không tự thêm chuẩn hóa hàng $Z$, đổi quy tắc bỏ vector kỳ dị đầu tiên hoặc thay các bước khác ở riêng một biến thể. Mọi sai khác của bản tự cài đặt so với đặc tả phải được ghi trước khi chạy final.
 
-Nếu degree bằng 0, xuất hiện NaN/Inf hoặc SVD không đủ chiều, phải lưu lỗi và kiểm tra nguyên nhân. Không âm thầm bỏ node, bỏ seed hoặc thêm epsilon riêng cho một biến thể. Nếu cần quy tắc xử lý số học, phải ghi trước và áp dụng nhất quán ở các cấu hình liên quan.
+Áp dụng [DL-11](method_spec.md#8-nhật-ký-quyết-định-kỹ-thuật-05-05) cho mọi cấu hình có chuẩn hóa affinity. Node có degree bằng 0 về mặt số học có embedding 0 và vẫn được tính trong K-Means và các metric. Ghi lỗi nếu degree âm vượt ngưỡng, xuất hiện NaN/Inf hoặc SVD thiếu hạng.
 
 ## 3. AB1 — Bỏ bias trong quadratic kernel
 

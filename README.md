@@ -14,7 +14,7 @@
 
 ## Cấu trúc repo theo kế hoạch
 
-Cây dưới là cấu trúc mục tiêu theo plan. Notebook Colab nằm trong `notebooks/ipynb/`. Bản Marimo nằm trong `notebooks/py/`. E2 và E4 đọc kết quả hiện có. E1 và ba ablation giữ khung từ bản nguồn.
+Cây dưới là cấu trúc mục tiêu theo plan. Notebook Colab nằm trong `notebooks/ipynb/`. Bản Marimo nằm trong `notebooks/py/`. Bảng final, notebook đã chạy và log Colab có trong [mục lục kết quả](results/README.md).
 
 ```text
 paper/paper.pdf
@@ -26,7 +26,9 @@ notebooks/
 ├── ipynb/                        # 6 notebook Jupyter/Colab
 └── py/                           # 6 notebook Marimo
 results/
-├── raw/                           # kết quả từng run và provenance; không commit output lớn
+├── README.md                      # mục lục kết quả và bằng chứng
+├── evidence/                      # notebook đã chạy và log kiểm chứng dùng chung
+├── raw/                           # kết quả từng run lưu cục bộ
 ├── tables/                        # paper_reference.csv và bảng tổng hợp
 └── figures/                       # hình do nhóm tạo
 report/                            # LaTeX, references.bib và hình tự vẽ
@@ -82,9 +84,9 @@ Xem [kế hoạch chuyển sang Colab](docs/plan.md#chuyển-notebook-sang-colab
 | --- | --- | --- | --- |
 | E1 — Chất lượng trên ACM, DBLP, Wiki | [01_main_quality.ipynb](notebooks/ipynb/01_main_quality.ipynb) | Chưa có link | Đã hoàn tất 40/40 run DBLP (`kmeans`, `sc`, `sgc_kmeans`, `sagsc`) trên W&B; 40/40 run ACM đã chạy (offline, **chưa sync W&B**); chờ Wiki |
 | E2 — So sánh thời gian | [02_runtime_comparison.ipynb](notebooks/ipynb/02_runtime_comparison.ipynb) | Chưa có link | Tái dùng E1 (đã có 80/120 run; chờ Wiki) |
-| E3 / AB1 — Bỏ bias kernel | [03_kernel_ablation.ipynb](notebooks/ipynb/03_kernel_ablation.ipynb) | Chưa có link | Chưa chạy |
+| E3 / AB1 — Bỏ bias kernel | [03_kernel_ablation.ipynb](notebooks/ipynb/03_kernel_ablation.ipynb) | Chưa có link | Pilot ACM và Wiki thành công sau bản sửa DL-11, chờ chạy final |
 | E4 — Đánh giá trên Cora | [04_new_dataset.ipynb](notebooks/ipynb/04_new_dataset.ipynb) | Chưa có link | Đã hoàn tất 40/40 run Cora (`kmeans`, `sc`, `sgc_kmeans`, `sagsc`) trên W&B |
-| E3 / AB2 — Bỏ chuẩn hóa degree affinity | [05_affinity_normalization_ablation.ipynb](notebooks/ipynb/05_affinity_normalization_ablation.ipynb) | Chưa có link | Chưa chạy |
+| E3 / AB2 — Bỏ chuẩn hóa degree affinity | [05_affinity_normalization_ablation.ipynb](notebooks/ipynb/05_affinity_normalization_ablation.ipynb) | Chưa có link | Pilot ACM và Wiki thành công, chờ chạy final |
 | E3 / AB3 — Symmetric so với random-walk normalization | [06_graph_normalization_ablation.ipynb](notebooks/ipynb/06_graph_normalization_ablation.ipynb) | Chưa có link | 20/20 run AB3 đã chạy (ACM + Wiki, offline, **chưa sync W&B**); chỉ ghép cặp được trên ACM, chờ Full Wiki |
 
 Phạm vi kế hoạch cập nhật gồm sáu notebook. E3 chạy trên ACM/Wiki, 10 seed cho Full và từng biến thể; Full dùng chung cho ba phép đối chiếu. Tổng dự kiến **220 run riêng biệt** cho E1/E3/E4 nếu tái sử dụng hợp lệ 20 run Full E1, hoặc **240 run** nếu phải chạy lại đối chứng; E2 phân tích runtime từ E1. Pilot, warm-up và các lần kiểm tra chạy lại tính riêng. Trạng thái xác nhận của cả nhóm nằm trong hồ sơ đăng ký.
