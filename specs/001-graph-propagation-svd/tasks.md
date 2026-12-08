@@ -2,7 +2,7 @@
 
 **Đầu vào** [Spec](spec.md), [plan](plan.md), [research](research.md), [data model](data-model.md), [hợp đồng Python](contracts/python-api.md) và [quickstart](quickstart.md).
 
-**Phạm vi** Hai bước đầu SAGSC, theo các task nhóm `06-01`, `06-02` và `07-01`. Khang phụ trách, Trung review. [Master Checklist v2](../../docs/clustering_master_checklist_02-12_to_11-12_v2.md)
+**Phạm vi** Hai bước đầu SAGSC, theo các task nhóm `06-01`, `06-02` và `07-01`. Khang phụ trách, Trung review. [Master Checklist v2](../../docs/checklist.md)
 
 **Cách đọc** `[P]` đánh dấu task có thể chạy song song khi các điều kiện trước
 đó đã xong. Các đường dẫn mã nguồn và test tính từ thư mục gốc.

@@ -10,7 +10,7 @@
 | Trung | Chưa điền | Dữ liệu, metrics, tracking, runtime và dataset mới |
 | Duy | Chưa điền | Kernel, spectral embedding, baselines, ablation và tích hợp báo cáo |
 
-Điền MSSV thật cho Khang, Trung và Duy trước khi public repository. Chi tiết task, người kiểm tra và hạn nằm trong [kế hoạch thực hiện](docs/clustering_plan.md).
+Điền MSSV thật cho Khang, Trung và Duy trước khi public repository. Chi tiết task, người kiểm tra và hạn nằm trong [kế hoạch thực hiện](docs/plan.md).
 
 ## Cấu trúc repo theo kế hoạch
 
@@ -46,8 +46,9 @@ uv.lock
 
 ## Tài liệu dự án
 
-- [Đề bài và rubric](docs/clustering-paper.md)
-- [Kế hoạch ba thành viên](docs/clustering_plan.md)
+- [Đề bài và rubric](docs/requirement.md)
+- [Kế hoạch ba thành viên](docs/plan.md)
+- [Master Checklist và tiến độ](docs/checklist.md)
 - [Trạng thái đăng ký và phạm vi thực nghiệm](docs/research/registration.md)
 - [Thiết kế ba ablation E3: bias, affinity normalization, graph normalization](docs/research/ablation_study-research.md)
 - [Tóm tắt SAGSC, ký hiệu và phương pháp](docs/T%C3%B3m%20t%E1%BA%AFt%20b%C3%A0i%20b%C3%A1o%20SAGSC.md)

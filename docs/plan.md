@@ -7,9 +7,9 @@
 
 ## 1. Cơ sở và nguyên tắc
 
-Phiên bản đồng bộ v2 (02/12): kế hoạch này xác định lịch và phân công cho giai đoạn 02–11/12 dựa trên yêu cầu chính thức `clustering-paper.md` và `paper.pdf`. Phạm vi Core Reproduction, bốn dataset, ba baseline và ba ablation được giữ nguyên. Các mốc, giờ công và điều chỉnh người phụ trách dưới đây là đề xuất, không phải xác nhận của nhóm hay giảng viên.
+Phiên bản đồng bộ v2 (02/12): kế hoạch này xác định lịch và phân công cho giai đoạn 02–11/12 dựa trên yêu cầu chính thức `requirement.md` và `paper.pdf`. Phạm vi Core Reproduction, bốn dataset, ba baseline và ba ablation được giữ nguyên. Các mốc, giờ công và điều chỉnh người phụ trách dưới đây là đề xuất, không phải xác nhận của nhóm hay giảng viên.
 
-Master Checklist (`clustering_master_checklist_02-12_to_11-12_v2.md`) là nguồn chính về task, deadline, owner, effort và dependency. Plan v2 dùng đúng các ID đó; mọi thay đổi cần cập nhật cả hai. Chưa có bằng chứng tiến độ repository tại thời điểm lập kế hoạch. Ngày đầu phải kiểm kê task theo trạng thái `Done / Partial / Not started / Blocked`; task Done có đường dẫn commit, kết quả hoặc sản phẩm và người kiểm tra. Không làm lại sản phẩm đạt yêu cầu. Nếu một công việc đã xong, chuyển thời gian sang công việc còn thiếu trên đường găng. Nếu phạm vi rút gọn và ba ablation chưa được xác nhận, lưu trạng thái xác nhận trong `docs/research/registration.md`, không ghi đã duyệt khi chưa có bằng chứng.
+Master Checklist (`checklist.md`) là nguồn chính về task, deadline, owner, effort và dependency. Plan v2 dùng đúng các ID đó; mọi thay đổi cần cập nhật cả hai. Chưa có bằng chứng tiến độ repository tại thời điểm lập kế hoạch. Ngày đầu phải kiểm kê task theo trạng thái `Done / Partial / Not started / Blocked`; task Done có đường dẫn commit, kết quả hoặc sản phẩm và người kiểm tra. Không làm lại sản phẩm đạt yêu cầu. Nếu một công việc đã xong, chuyển thời gian sang công việc còn thiếu trên đường găng. Nếu phạm vi rút gọn và ba ablation chưa được xác nhận, lưu trạng thái xác nhận trong `docs/research/registration.md`, không ghi đã duyệt khi chưa có bằng chứng.
 
 ### Phạm vi thực nghiệm
 
@@ -59,7 +59,7 @@ Mỗi phần nghiên cứu ghi trang/công thức nguồn, trả lời làm gì/
 
 ### Sản phẩm kỹ thuật và cấu trúc repo
 
-Giữ package hiện có, không tạo lại thư mục nếu đã có sản phẩm đạt. Cấu trúc chi tiết kế thừa `clustering_plan.md`; bổ sung runner dùng chung vào package hoặc tái sử dụng hàm tương đương.
+Giữ package hiện có, không tạo lại thư mục nếu đã có sản phẩm đạt. Bổ sung runner dùng chung trong `src/` hoặc tái sử dụng hàm tương đương.
 
 ```text
 paper/paper.pdf

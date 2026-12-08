@@ -15,7 +15,7 @@ Nguồn cập nhật hiện tại là lời xác nhận của thành viên nhóm
 
 ## Phạm vi kế hoạch cập nhật và phân công
 
-Theo yêu cầu cập nhật kế hoạch trong cuộc trao đổi ngày 08/11/2026, E3 được mở rộng thành ba ablation AB1–AB3 đã mô tả trong [tài liệu nghiên cứu ablation](ablation_study-research.md). Phạm vi dưới đây được đồng bộ với [kế hoạch thực hiện](../clustering_plan.md). Đây là phạm vi kế hoạch cập nhật; chưa có bằng chứng cả Khang, Trung và Duy cùng xác nhận khối lượng này, và chưa phải trạng thái hoàn thành thực nghiệm.
+Theo yêu cầu cập nhật kế hoạch trong cuộc trao đổi ngày 08/11/2026, E3 được mở rộng thành ba ablation AB1–AB3 đã mô tả trong [tài liệu nghiên cứu ablation](ablation_study-research.md). Phạm vi dưới đây được đồng bộ với [kế hoạch thực hiện](../plan.md). Đây là phạm vi kế hoạch cập nhật; chưa có bằng chứng cả Khang, Trung và Duy cùng xác nhận khối lượng này, và chưa phải trạng thái hoàn thành thực nghiệm.
 
 | Mã | Phạm vi theo kế hoạch | Phụ trách chính |
 | --- | --- | --- |

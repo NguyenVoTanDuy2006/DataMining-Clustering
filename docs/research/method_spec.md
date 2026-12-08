@@ -148,7 +148,7 @@ Mỗi biến thể chỉ đổi ô in đậm. Giữ cố định dataset và che
 
 | Tham số | Giá trị | Nguồn | Trạng thái |
 | --- | --- | --- | --- |
-| $p$ | ACM 2, DBLP 2, Wiki 4, Cora 2 | Nhóm ([kế hoạch](../clustering_plan.md)); không chọn bằng nhãn | Khang, Trung duyệt; chờ D |
+| $p$ | ACM 2, DBLP 2, Wiki 4, Cora 2 | Nhóm ([kế hoạch](../plan.md)); không chọn bằng nhãn | Khang, Trung duyệt; chờ D |
 | $k$ | số lớp benchmark; Cora 7 | Nhóm | Khang, Trung duyệt; chờ D |
 | $b$ | $1/\sqrt2$ | Paper, tr. 7563 | Paper |
 | seed | 0–9, truyền vào mọi bước ngẫu nhiên | Nhóm | Khang, Trung duyệt; chờ D |

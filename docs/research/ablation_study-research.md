@@ -23,8 +23,8 @@ E3 trong kế hoạch cập nhật gồm cả AB1, AB2 và AB3. Mỗi ablation c
 
 Nguồn đối chiếu:
 
-- [Đề bài, mục nội dung thực nghiệm bắt buộc](../clustering-paper.md).
-- [Kế hoạch nhóm, phạm vi E1–E4 và giao thức dùng chung](../clustering_plan.md).
+- [Đề bài, mục nội dung thực nghiệm bắt buộc](../requirement.md).
+- [Kế hoạch nhóm, phạm vi E1–E4 và giao thức dùng chung](../plan.md).
 - [PDF SAGSC](../../paper/paper.pdf): phương pháp ở trang 7561–7562, Algorithm 1 ở trang 7562, cấu hình kernel thực nghiệm ở trang 7563.
 - [Thông tin xuất bản chính thức của SAGSC](https://ojs.aaai.org/index.php/AAAI/article/view/25918).
 
@@ -207,4 +207,4 @@ Runtime là thông tin phụ để mô tả đánh đổi; ba câu hỏi chính 
 
 Nếu 20 run Full SAGSC của E1 khớp hoàn toàn cấu hình, dữ liệu và giao thức cần dùng, có thể tái sử dụng và cần chạy thêm 60 run. Giữ nguyên ID nguồn; cùng một run Full được dùng cho nhiều phép đối chiếu không trở thành các quan sát độc lập mới. Toàn dự án dự kiến có E1 120 + E3 thêm 60 + E4 40 = **220 run riêng biệt**; nếu phải chạy mới 20 đối chứng Full thì tăng lên **240 run**. Pilot, warm-up, clean run kiểm tra và code gốc đối chiếu tính riêng.
 
-Theo [kế hoạch cập nhật](../clustering_plan.md), Duy chuẩn bị và chạy pilot cả ba ablation trước 20/11, hoàn thành run/phân tích trước 25/11 và khóa số liệu trước 27/11. Khang hỗ trợ graph/model, đối chứng Full và review; Trung phối hợp dữ liệu, metric, cấu hình và tracking. Thứ tự thực hiện AB1 → AB2 → AB3 giúp phát hiện lỗi theo từng thành phần, không phải lý do tự bỏ AB2/AB3. Nếu cần giảm phạm vi do nguồn lực, nhóm phải ghi quyết định và cập nhật đồng bộ kế hoạch, hồ sơ, checklist; không tự đánh dấu phần thiếu là hoàn thành.
+Theo [kế hoạch cập nhật](../plan.md), Duy chuẩn bị và chạy pilot cả ba ablation trước 20/11, hoàn thành run/phân tích trước 25/11 và khóa số liệu trước 27/11. Khang hỗ trợ graph/model, đối chứng Full và review; Trung phối hợp dữ liệu, metric, cấu hình và tracking. Thứ tự thực hiện AB1 → AB2 → AB3 giúp phát hiện lỗi theo từng thành phần, không phải lý do tự bỏ AB2/AB3. Nếu cần giảm phạm vi do nguồn lực, nhóm phải ghi quyết định và cập nhật đồng bộ kế hoạch, hồ sơ, checklist; không tự đánh dấu phần thiếu là hoàn thành.
