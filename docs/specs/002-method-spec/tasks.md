@@ -1,6 +1,6 @@
 # Tasks: Đặc tả phương pháp
 
-**Đầu vào** [Spec](spec.md), [plan](plan.md). Đầu ra [method_spec.md](../../docs/research/method_spec.md).
+**Đầu vào** [Spec](spec.md), [plan](plan.md). Đầu ra [method_spec.md](../../research/method_spec.md).
 
 - [X] T001 [US1] Viết kiểm chứng công thức trong `tests/test_method_checks.py`.
 - [X] T002 [US1] Viết ký hiệu, objective, pipeline, pseudo-code, module và tính chất (mục 1–5 của `docs/research/method_spec.md`).

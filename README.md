@@ -10,7 +10,7 @@
 | Trung | Chưa điền | Dữ liệu, metrics, tracking, runtime và dataset mới |
 | Duy | Chưa điền | Kernel, spectral embedding, baselines, ablation và tích hợp báo cáo |
 
-Điền MSSV thật cho Khang, Trung và Duy trước khi public repository. Chi tiết task, người kiểm tra và hạn nằm trong [kế hoạch thực hiện](docs/clustering_plan.md).
+Điền MSSV thật cho Khang, Trung và Duy trước khi public repository. Chi tiết task, người kiểm tra và hạn nằm trong [kế hoạch thực hiện](docs/plan.md).
 
 ## Cấu trúc repo theo kế hoạch
 
@@ -46,8 +46,9 @@ uv.lock
 
 ## Tài liệu dự án
 
-- [Đề bài và rubric](docs/clustering-paper.md)
-- [Kế hoạch ba thành viên](docs/clustering_plan.md)
+- [Đề bài và rubric](docs/requirement.md)
+- [Kế hoạch ba thành viên](docs/plan.md)
+- [Master Checklist và tiến độ](docs/checklist.md)
 - [Trạng thái đăng ký và phạm vi thực nghiệm](docs/research/registration.md)
 - [Thiết kế ba ablation E3: bias, affinity normalization, graph normalization](docs/research/ablation_study-research.md)
 - [Tóm tắt SAGSC, ký hiệu và phương pháp](docs/T%C3%B3m%20t%E1%BA%AFt%20b%C3%A0i%20b%C3%A1o%20SAGSC.md)
@@ -59,7 +60,7 @@ uv.lock
 Yêu cầu Python 3.12 và `uv`.
 
 ```bash
-uv sync --locked
+uv sync
 uv run pytest
 ```
 
@@ -79,24 +80,18 @@ uv run marimo edit notebooks/04_new_dataset.py
 
 Khi đã đăng nhập Weights & Biases (`wandb login`), dùng `--wandb-mode online` hoặc đồng bộ các run offline bằng `uv run wandb sync wandb/offline-run-*`.
 
-### Khung báo cáo và notebook E2
-
-Chạy `(cd report && bash build.sh)` từ root để biên dịch bản nháp IEEE. Mỗi chương có file riêng trong `report/sections/`.
-
-E2 cần mã nguồn và artifact của cùng commit. Từ root của checkout đã ghim commit, dùng `uv sync --locked` rồi `uv run marimo edit notebooks/02_runtime_comparison.py`. Notebook đọc các run E1 thành công từ `results/raw/` hoặc CSV `results/tables/runs_summary.csv`, và đọc số đối chiếu từ `results/tables/paper_reference.csv`. Các file CSV cho phép xem E2 mà không cần token W&B.
-
-Theo [kế hoạch chuyển sang Colab](docs/clustering_plan.md#chuyển-notebook-sang-colab--cập-nhật-0812), các file Marimo hiện có là nguồn để chuyển sang `.ipynb`. Các lần chạy notebook tiếp theo dùng Colab. Link Open in Colab sẽ được cập nhật sau khi có file `.ipynb` trên GitHub.
-
 ## Thực nghiệm và liên kết công khai
 
-| Thực nghiệm | Notebook | Molab | W&B run |
+Xem [kế hoạch chuyển sang Colab](docs/plan.md#chuyển-notebook-sang-colab--cập-nhật-0812) để biết cách tái tạo môi trường và nghiệm thu. Các file .py bên dưới là mã nguồn hiện có để chuyển đổi.
+
+| Thực nghiệm | Notebook | Colab | W&B run |
 | --- | --- | --- | --- |
-| E1 — Chất lượng trên ACM, DBLP, Wiki | `notebooks/01_main_quality.py` | Chưa publish | Đã chạy 20/40 run DBLP (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
-| E2 — So sánh thời gian | `notebooks/02_runtime_comparison.py` | Chưa publish | Tái dùng E1 (hiện có 20/120 run) |
-| E3 / AB1 — Bỏ bias kernel | `notebooks/03_kernel_ablation.py` | Chưa publish | Chưa chạy |
-| E4 — Đánh giá trên Cora | `notebooks/04_new_dataset.py` | Chưa publish | Đã chạy 20/40 run Cora (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
-| E3 / AB2 — Bỏ chuẩn hóa degree affinity | `notebooks/05_affinity_normalization_ablation.py` | Chưa publish | Chưa chạy |
-| E3 / AB3 — Symmetric so với random-walk normalization | `notebooks/06_graph_normalization_ablation.py` | Chưa publish | Chưa chạy |
+| E1 — Chất lượng trên ACM, DBLP, Wiki | `notebooks/01_main_quality.py` | Chưa có .ipynb | Đã chạy 20/40 run DBLP (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
+| E2 — So sánh thời gian | `notebooks/02_runtime_comparison.py` | Chưa có .ipynb | Tái dùng E1 (hiện có 20/120 run) |
+| E3 / AB1 — Bỏ bias kernel | `notebooks/03_kernel_ablation.py` | Chưa có .ipynb | Chưa chạy |
+| E4 — Đánh giá trên Cora | `notebooks/04_new_dataset.py` | Chưa có .ipynb | Đã chạy 20/40 run Cora (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
+| E3 / AB2 — Bỏ chuẩn hóa degree affinity | `notebooks/05_affinity_normalization_ablation.py` | Chưa có .ipynb | Chưa chạy |
+| E3 / AB3 — Symmetric so với random-walk normalization | `notebooks/06_graph_normalization_ablation.py` | Chưa có .ipynb | Chưa chạy |
 
 Phạm vi kế hoạch cập nhật gồm sáu notebook. E3 chạy trên ACM/Wiki, 10 seed cho Full và từng biến thể; Full dùng chung cho ba phép đối chiếu. Tổng dự kiến **220 run riêng biệt** cho E1/E3/E4 nếu tái sử dụng hợp lệ 20 run Full E1, hoặc **240 run** nếu phải chạy lại đối chứng; E2 phân tích runtime từ E1. Pilot, warm-up và các lần kiểm tra chạy lại tính riêng. Trạng thái xác nhận của cả nhóm nằm trong hồ sơ đăng ký.
 

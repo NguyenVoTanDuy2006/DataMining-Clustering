@@ -7,9 +7,9 @@
 
 ## 1. Cơ sở và nguyên tắc
 
-Phiên bản đồng bộ v2 (02/12): kế hoạch này xác định lịch và phân công cho giai đoạn 02–11/12 dựa trên yêu cầu chính thức `clustering-paper.md` và `paper.pdf`. Phạm vi Core Reproduction, bốn dataset, ba baseline và ba ablation được giữ nguyên. Các mốc, giờ công và điều chỉnh người phụ trách dưới đây là đề xuất, không phải xác nhận của nhóm hay giảng viên.
+Phiên bản đồng bộ v2 (02/12): kế hoạch này xác định lịch và phân công cho giai đoạn 02–11/12 dựa trên yêu cầu chính thức `requirement.md` và `paper.pdf`. Phạm vi Core Reproduction, bốn dataset, ba baseline và ba ablation được giữ nguyên. Các mốc, giờ công và điều chỉnh người phụ trách dưới đây là đề xuất, không phải xác nhận của nhóm hay giảng viên.
 
-Master Checklist (`clustering_master_checklist_02-12_to_11-12_v2.md`) là nguồn chính về task, deadline, owner, effort và dependency. Plan v2 dùng đúng các ID đó; mọi thay đổi cần cập nhật cả hai. Chưa có bằng chứng tiến độ repository tại thời điểm lập kế hoạch. Ngày đầu phải kiểm kê task theo trạng thái `Done / Partial / Not started / Blocked`; task Done có đường dẫn commit, kết quả hoặc sản phẩm và người kiểm tra. Không làm lại sản phẩm đạt yêu cầu. Nếu một công việc đã xong, chuyển thời gian sang công việc còn thiếu trên đường găng. Nếu phạm vi rút gọn và ba ablation chưa được xác nhận, lưu trạng thái xác nhận trong `docs/research/registration.md`, không ghi đã duyệt khi chưa có bằng chứng.
+Master Checklist (`checklist.md`) là nguồn chính về task, deadline, owner, effort và dependency. Plan v2 dùng đúng các ID đó; mọi thay đổi cần cập nhật cả hai. Chưa có bằng chứng tiến độ repository tại thời điểm lập kế hoạch. Ngày đầu phải kiểm kê task theo trạng thái `Done / Partial / Not started / Blocked`; task Done có đường dẫn commit, kết quả hoặc sản phẩm và người kiểm tra. Không làm lại sản phẩm đạt yêu cầu. Nếu một công việc đã xong, chuyển thời gian sang công việc còn thiếu trên đường găng. Nếu phạm vi rút gọn và ba ablation chưa được xác nhận, lưu trạng thái xác nhận trong `docs/research/registration.md`, không ghi đã duyệt khi chưa có bằng chứng.
 
 ### Phạm vi thực nghiệm
 
@@ -59,7 +59,7 @@ Mỗi phần nghiên cứu ghi trang/công thức nguồn, trả lời làm gì/
 
 ### Sản phẩm kỹ thuật và cấu trúc repo
 
-Giữ package hiện có, không tạo lại thư mục nếu đã có sản phẩm đạt. Cấu trúc chi tiết kế thừa `clustering_plan.md`; bổ sung runner dùng chung vào package hoặc tái sử dụng hàm tương đương.
+Giữ package hiện có, không tạo lại thư mục nếu đã có sản phẩm đạt. Bổ sung runner dùng chung trong `src/` hoặc tái sử dụng hàm tương đương.
 
 ```text
 paper/paper.pdf
@@ -164,15 +164,17 @@ Các bảng 02–07/12 lưu lịch gốc. Lịch mới của 02-01, 02-03 và 02
 
 #### Chuyển notebook sang Colab — cập nhật 08/12
 
-Nhóm chuyển sáu notebook thực nghiệm sang Google Colab theo cập nhật ngày 08/12. Lưu thông báo xác nhận cùng hồ sơ phạm vi khi có. Giữ bản đề gốc để đối chiếu. Các mốc dưới đây bổ sung cho công việc phân tích và báo cáo ở trên. Ước lượng giờ công trong bảng chưa tính phần chuyển đổi.
+Nhóm chuyển sáu notebook thực nghiệm sang Google Colab theo cập nhật ngày 08/12. GitHub lưu bản .ipynb chuẩn. Mỗi notebook có chế độ đọc kết quả để dựng lại bảng/hình và hướng dẫn chạy lại phần thực nghiệm liên quan. Lưu thông báo xác nhận cùng hồ sơ phạm vi khi có. Giữ [bản đề gốc](requirement.md), vốn ghi Marimo/Molab, để đối chiếu. Các mốc dưới đây bổ sung cho công việc phân tích và báo cáo ở trên. Ước lượng giờ công trong bảng chưa tính phần chuyển đổi.
 
 | Mốc | Phụ trách | Công việc và bằng chứng |
 |---|---|---|
-| **08/12** | Duy, Trung hỗ trợ môi trường | Rà sáu notebook hiện tại, tạo sáu file .ipynb cùng tên theo 02-01. Dùng E1 làm mẫu cho 02-03. Trên runtime CPU mới, xác nhận Python tương thích với pyproject.toml, cài dependency, lấy source theo commit cố định, import module thật từ src/ và chạy thử từ đầu. Ghi commit, phiên bản và log. |
+| **08/12** | Duy, Trung hỗ trợ môi trường | Rà sáu notebook hiện tại và tạo mẫu E1 .ipynb (02-01). Chạy smoke với mẫu E1 (02-03). Trên runtime CPU mới, xác nhận Python tương thích với pyproject.toml, cài dependency, lấy source theo commit cố định, import module thật từ src/ và chạy thử từ đầu. Ghi commit, phiên bản và log. |
 | **08–09/12** | Duy điều phối, Khang và Trung phụ trách notebook tương ứng | Áp dụng setup cho sáu notebook. Tái sử dụng logic đọc kết quả/bảng đang có ở E2 và E4. E1 và các ablation gọi runner khi có đủ module; E2 đọc kết quả E1, AB1–AB3 ghép Full đúng dataset/config/seed, E4 tự chuẩn bị Cora khi chạy lại. Hoàn tất 02-07 bằng cách thử tải dữ liệu và artifact mẫu từ nguồn có thể chia sẻ. |
 | **09–10/12** | Duy tổng hợp link, Khang và Trung review theo 12-02–12-07 | Commit sáu notebook và gắn Open in Colab cùng link W&B trong README. Chạy Run all từng notebook từ runtime sạch theo 12-13. Một thành viên khác kiểm tra quyền xem qua link và đối chiếu kết quả, commit, dữ liệu và báo cáo. Ghi rõ notebook còn thiếu run hoặc artifact. |
 
 Cell setup kiểm tra phiên bản Python và dùng đường dẫn tương đối từ root repo. Dữ liệu lấy từ nguồn trong manifest. Lưu CSV, hình và log ở nơi có thể tải lại sau khi kết thúc phiên Colab. Khi cần ghi W&B, dùng secret của người chạy. Chỉ gỡ dependency Marimo và cập nhật lockfile sau khi toàn bộ notebook đã chuyển và repo không còn dùng Marimo.
+
+Ưu tiên kiểm tra setup E1 trước khi chuyển năm notebook còn lại. Khi đọc kết quả, kiểm tra schema, seed, checksum và nguồn run trước khi tổng hợp. Nếu thiếu kết quả thật, ghi rõ tổ hợp thiếu. Smoke và clean run lưu riêng, không tính vào số lượt final.
 
 E2 có thể dùng lại số đo E1 hợp lệ trên máy benchmark đã chốt. Nếu cần đo lại trên Colab, đo tất cả phương pháp đem so sánh trong cùng điều kiện CPU, số luồng, warm-up và timer. Lưu thông tin môi trường từng run.
 

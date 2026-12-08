@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This is a Python 3.12 clustering research project. Reusable code belongs in flat modules under `src/` (e.g., `src/data.py`, `src/graph.py`, `src/subspace.py`, `src/metrics.py`, `src/baselines.py`, `src/tracking.py`, `src/runner.py`) imported directly via `import graph`, `import data`, etc. `docs/clustering-paper.md` is the project brief and defines the paper analysis, experiments, and submission requirements. `docs/clustering_plan.md` is the task-by-task plan for the three-person SAGSC project. Keep the original paper at `paper/paper.pdf`, one marimo experiment per file in `notebooks/`, and the final `Report.pdf` at the repository root. Keep large datasets on Hugging Face or Kaggle and link them from the README.
+This is a Python 3.12 clustering research project. Reusable code belongs in flat modules under `src/` (e.g., `src/data.py`, `src/graph.py`, `src/subspace.py`, `src/metrics.py`, `src/baselines.py`, `src/tracking.py`, `src/runner.py`) imported directly via `import graph`, `import data`, etc. `docs/requirement.md` is the project brief and defines the paper analysis, experiments, and submission requirements. `docs/plan.md` is the task-by-task plan for the three-person SAGSC project. Keep the original paper at `paper/paper.pdf`, one marimo experiment per file in `notebooks/`, and the final `Report.pdf` at the repository root. Keep large datasets on Hugging Face or Kaggle and link them from the README.
 
 ## Build, Test, and Development Commands
 

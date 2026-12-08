@@ -2,7 +2,7 @@
 
 **Created** 2026-12-04  
 **Status** Draft  
-**Input** Hai bước đầu SAGSC do Khang phụ trách, theo task `06-01`, `06-02` và `07-01` trong [Master Checklist v2](../../docs/clustering_master_checklist_02-12_to_11-12_v2.md).
+**Input** Hai bước đầu SAGSC do Khang phụ trách, theo task `06-01`, `06-02` và `07-01` trong [Master Checklist v2](../../checklist.md).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -91,4 +91,4 @@ hạng dữ liệu trong các lần kiểm tra độc lập.
 - Kernel, spectral embedding, K-Means, tích hợp `model.py` và benchmark thuộc
   các task tiếp theo.
 - Công thức gốc nằm ở Eq. (1), (4), (5) và Algorithm 1 trong
-  [paper.pdf](../../paper/paper.pdf).
+  [paper.pdf](../../../paper/paper.pdf).

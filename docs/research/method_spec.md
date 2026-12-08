@@ -125,7 +125,7 @@ Module đặt thẳng trong `src/`. Quy ước chung: hàng thứ $i$ của mọ
 | `metrics` | `evaluate(y_true, y_pred)` | → `{"acc","nmi","ari"}`, thang 0–1 | không | T | Trung xác nhận 2026-12-07 |
 | `tracking` | `save_run(record, *, out_dir)` | `dict` → đường dẫn file raw JSON (và tổng hợp CSV) | không | T | Trung xác nhận 2026-12-07 |
 
-Chi tiết lỗi của `graph` và `subspace`: [hợp đồng Python](../../specs/001-graph-propagation-svd/contracts/python-api.md).
+Chi tiết lỗi của `graph` và `subspace`: [hợp đồng Python](../specs/001-graph-propagation-svd/contracts/python-api.md).
 
 `config` của `model` gồm: `k`, `p`, `bias`, `graph_normalization`, `normalize_affinity`, `seed`, `n_init`. Giá trị mặc định là cấu hình Full; `k` và `p` bắt buộc truyền.
 
@@ -148,7 +148,7 @@ Mỗi biến thể chỉ đổi ô in đậm. Giữ cố định dataset và che
 
 | Tham số | Giá trị | Nguồn | Trạng thái |
 | --- | --- | --- | --- |
-| $p$ | ACM 2, DBLP 2, Wiki 4, Cora 2 | Nhóm ([kế hoạch](../clustering_plan.md)); không chọn bằng nhãn | Khang, Trung duyệt; chờ D |
+| $p$ | ACM 2, DBLP 2, Wiki 4, Cora 2 | Nhóm ([kế hoạch](../plan.md)); không chọn bằng nhãn | Khang, Trung duyệt; chờ D |
 | $k$ | số lớp benchmark; Cora 7 | Nhóm | Khang, Trung duyệt; chờ D |
 | $b$ | $1/\sqrt2$ | Paper, tr. 7563 | Paper |
 | seed | 0–9, truyền vào mọi bước ngẫu nhiên | Nhóm | Khang, Trung duyệt; chờ D |
