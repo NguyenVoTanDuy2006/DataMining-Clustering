@@ -88,7 +88,7 @@ def _(Path, aggregate_runs, load_runs, mo, pd):
             mo.md(
                 f"## E4 Clustering Quality & Runtime\n\n{src_note}\n\n"
                 f"**E4 completion**: `{completed} / 40` runs "
-                f"(`kmeans`, `sgc_kmeans`, and `sagsc` completed; `sc` pending Duy's `spectral_graph`)."
+                f"(all 4 methods × 10 seeds completed and synced to W&B)."
             ),
             mo.ui.table(e4_agg) if not e4_agg.empty else mo.md("_No results yet._"),
         ]
@@ -132,22 +132,26 @@ def _(mo):
         r"""
         ## Observations & Generalization Limits
 
-        1. **SAGSC outperforms both feature-only and SGC baselines on Cora while running ~15× faster**:
+        1. **SAGSC wins across all three quality metrics while running ~14–15× faster than K-Means/SGC**:
            With fixed `p = 2` and `k = 7`, `sagsc` achieves **64.9 ± 0.0% ACC**,
            **49.3 ± 0.0% NMI**, and **39.8 ± 0.1% ARI** in **0.312 ± 0.046 s**,
-           improving over `sgc_kmeans` (58.0% / 48.1% / 35.5% in 4.692 s) and
-           `kmeans` (34.7% / 16.7% / 9.5% in 4.248 s) because K-Means runs in
-           the 7-dimensional spectral embedding $Z$ rather than 1,433 raw/smoothed features.
-        2. **Dramatically lower seed variance from subspace + implicit spectral projection**:
-           Whereas `sgc_kmeans` exhibits high initialization variance on Cora
-           (`±4.3%` ACC, `±4.0%` ARI), `sagsc` is nearly deterministic across all
-           10 seeds (`±0.0%` ACC/NMI, `±0.1%` ARI), showing that the quadratic
-           kernel spectral embedding produces much cleaner cluster geometry.
-        3. **Limits on generalization**: Cora is still a homophilic citation network
+           outperforming `sgc_kmeans` (58.0% / 48.1% / 35.5% in 4.692 s),
+           `kmeans` (34.7% / 16.7% / 9.5% in 4.248 s), and `sc` (30.8% / 3.8% / 0.3%
+           in 0.076 s).
+        2. **Graph-only `SC(A)` collapses on disconnected Cora, whereas SAGSC stays robust**:
+           Cora is not fully connected (multiple disconnected components), so pure
+           spectral clustering on `A` degenerates into separating small disconnected
+           components (`3.8%` NMI, `0.3%` ARI). SAGSC avoids this failure because its
+           quadratic kernel affinity $(UU^\top + b)^{\circ 2}$ with $b = 1/\sqrt{2} > 0$
+           creates a strictly positive, connected implicit affinity graph from smoothed
+           node features.
+        3. **Dramatically lower seed variance**: Whereas `sgc_kmeans` exhibits high
+           initialization variance on Cora (`±4.3%` ACC, `±4.0%` ARI), `sagsc` is nearly
+           deterministic across all 10 seeds (`±0.0%` ACC/NMI, `±0.1%` ARI).
+        4. **Limits on generalization**: Cora is still a homophilic citation network
            similar in domain to ACM and DBLP; strong performance here does not guarantee
            similar gains on heterophilic graphs, heavily weighted graphs, or graphs with
            very large `k` where quadratic kernel dimension $m = \binom{k+2}{2}$ grows fast.
-           Final 4-way comparison awaits the remaining 10 `sc` runs.
         """
     )
     return
