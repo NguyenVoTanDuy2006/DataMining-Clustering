@@ -75,3 +75,10 @@
 - **Where**: `Report.pdf` currently includes only 1 figure (`Fig. 1`, TikZ pipeline) and no empirical result plots.
 - **Owner**: Duy (`D`) / Khang (`K`) / Trung (`T`).
 - **Recommended fix**: Include self-generated matplotlib figures (starting with `results/figures/e2_runtime_comparison.png` and E1/E3/E4 charts), which also addresses F1.
+
+## Follow-up verification (12-09)
+
+- Rebuilt the root `Report.pdf` from the IEEEtran sources. The PDF has 11 pages. Pages 1–10 are main content and the conclusion continues on page 11 before References. The 10–15 page requirement is satisfied. F1 is resolved.
+- Added a worked example of the implicit affinity and its zero-bias case, and illustrated the runtime and paired-seed results using the group's existing E2 and E3 figures. F7 is addressed. The original LaTeX tables and archived experimental records match the previous version byte-for-byte. The rebuilt PDF retains the same representative Wiki ARI, AB3 gains and Cora ACC values. The final LaTeX log has no unresolved references, overfull boxes or build errors.
+- From an unauthenticated HTTP client, the public GitHub repository and all six Colab paths returned HTTP 200. The six Colab files and their pinned checkout dependencies were checked in Git. The W&B project page and CoraData metadata endpoint returned HTTP 200. The prior W&B audit remains the evidence for run visibility and counts.
+- README links and E1→E2 instructions were checked against the runner and experiment configuration. The ACM/DBLP/Wiki and Cora sources are pinned and documented with prior clean-download and checksum evidence in [the dataset source audit](dataset_sources.md). The archived run table still contains 230 successful final records, including 10 supplemental controls, with 60 matched E3 pairs.

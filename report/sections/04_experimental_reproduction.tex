@@ -214,7 +214,7 @@ The largest gaps appear for K-Means($X$), a method that uses no SAGSC component,
 
 \emph{Feature scaling.} L2 row-normalizing $X$ before K-Means raises ACC from $66.5\%$ to $71.7\%$ on ACM and from $38.7\%$ to $56.4\%$ on DBLP (3 seeds), still $16.1$ and $11.5$ points below the paper's $87.8\%$ and $67.9\%$. Scaling can be part of the explanation at most.
 
-\emph{Grid search over $p$.} The paper reports the best $p$, whereas we fix it. Choosing $p\in\{1,\dots,10\}$ with the labels (an oracle, seed $0$) gives at most $83.1\%$ ACC on ACM and $89.5\%$ on DBLP, identical to our fixed $p=2$ results and far from $93.3\%$ and $93.1\%$. The $p$ protocol therefore does \emph{not} explain the gap.
+\emph{Grid search over $p$.} The paper reports the best $p$, whereas we fix it. Choosing $p\in\{1,2,3,4,5,6,8,10\}$ with the labels (an oracle, seed $0$) gives at most $83.1\%$ ACC on ACM and $89.5\%$ on DBLP, identical to our fixed $p=2$ results and far from $93.3\%$ and $93.1\%$. The $p$ protocol therefore does \emph{not} explain the gap.
 
 Table~\ref{tab:author-code} narrows the remaining gap for Full SAGSC to
 choices that differ between the executable pipelines, including feature
@@ -222,3 +222,176 @@ preprocessing, propagation, SVD, and K-Means restarts. Which choices
 account for how much of the gap would require changing them individually.
 Both the partial SVD and K-Means in our pipeline receive the experiment
 seed. The observed variation is small on ACM and DBLP and higher on Wiki.
+
+\subsection{Reading the Runtime and Ablation Profiles}
+\label{sec:experiment-audit}
+Figure~\ref{fig:runtime-profile} displays the E1 wall-clock
+measurements grouped by dataset. The vertical scales differ because
+the three datasets have substantially different time ranges.
+Within ACM, SAGSC has both the lowest mean runtime and the strongest
+quality according to Table~\ref{tab:e1-quality}. Within DBLP,
+feature-only K-Means has the lowest mean runtime, while SAGSC has
+higher ACC, NMI, and ARI. Within Wiki, graph-only SC is fastest
+and SAGSC has the best ACC and NMI. The SGC baseline has the best
+ARI on Wiki while taking longer than SAGSC. These distinctions
+would be obscured by pooling either the runtimes or the quality
+scores over datasets.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/figures/e2_runtime_comparison.png}
+\caption{Within-dataset mean wall-clock runtime on the 120 recorded E1 runs.
+The bars use the same measurements as Table~\ref{tab:e2-runtime}, and
+the error bars show population standard deviation over ten seeds.
+Each panel uses a separate vertical scale.}
+\label{fig:runtime-profile}
+\end{figure*}
+
+Timing and ranking answer different questions. The speed ratio in
+Table~\ref{tab:e2-runtime} expresses how much time another method
+takes relative to SAGSC on the same dataset and machine. A ratio
+below one establishes a faster baseline for that comparison.
+Absolute seconds also depend on graph density, input width and the
+compute environment. In particular, the cost of processing DBLP's
+dense edge set matters for methods that repeatedly access the
+adjacency, while the low feature dimension makes K-Means on the
+raw features relatively inexpensive. On Wiki, the large difference
+between the raw feature width and the cluster count makes the
+feature-space baseline comparison more informative. We retain the
+same measurement interval for the four methods on a dataset and
+avoid combining ratios across machines.
+
+Figure~\ref{fig:paired-profile} makes variation within each E3
+comparison explicit. ACM AB2 draws attention to a small deviation
+on seed 2, with all other plotted seeds at zero. On Wiki AB2,
+the mean ACC change is only $-0.23$ points even though individual
+seeds change in both directions and the sample standard deviation
+is $1.67$ points. A near-zero mean can therefore reflect either
+agreement at nearly every seed or cancellation between larger
+positive and negative differences. The two panels illustrate
+these separate situations. For AB3 on Wiki, all ten plotted pairs
+improve across the three metrics, while ACM AB3 crosses zero.
+The sign pattern is useful descriptive evidence at fixed graph
+and configuration. Seeds condition the stochastic part of a
+pipeline on the same graph and do not represent independent
+samples of graphs.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/figures/e3_paired_deltas.png}
+\caption{Paired quality differences by seed, reconstructed from the 60 records
+in the E3 pair table. Positive values favor the variant over Full.
+Each panel has its own vertical scale.}
+\label{fig:paired-profile}
+\end{figure*}
+
+The metric disagreements are also meaningful. ACC aligns predicted
+labels with reference labels before counting correct assignments.
+It weights nodes equally, so a large class can dominate the
+overall accuracy on an imbalanced graph. ARI compares which pairs
+of nodes fall together and corrects for chance under its reference
+model. NMI evaluates information shared by the two partitions.
+The observed ordering of SAGSC and SGC on Wiki demonstrates that
+these scores can favor different partitions. The aggregate table
+does not localize the errors to particular classes. A class-level
+confusion matrix after alignment, together with a comparison of
+cluster sizes, would be needed to test whether small classes are
+particularly affected.
+
+\subsection{Provenance and Reproduction Limits}
+There are distinct sources for paper values, group benchmarks
+and the author-code comparison. The paper columns reproduce the
+published tables. The group E1 results come from 120 records with
+four methods, three datasets and ten seeds. The executable
+comparison uses 30 separately paired records, including the
+authors' implementation and the corresponding independent runs.
+The versions in that comparison are identified by source commit
+and dataset checksum. A reader can reproduce either comparison
+by selecting the corresponding records rather than combining
+rows from different stages. The close agreement between the
+authors' executable output and the paper on ACM and DBLP supports
+the executable settings as a useful reproduction reference.
+On Wiki the author-code result is itself below the published
+reference, leaving room for differences between the executable
+release and the original experimental setting.
+
+The three E3 variants contribute 60 final runs. Within each variant,
+the reference Full run must agree on seed, checksum and settings
+held fixed in that comparison. Two Full runs can share a displayed
+dataset and seed and still correspond to distinct commits. For
+AB3 on ACM, the final pair map identifies the original Full
+controls. These records remain available in the evidence archive,
+separate from the supplemental controls used in the other ACM
+comparisons. On Wiki the matched Full records are the E1 controls.
+The run key plus source commit identifies each arm. Publishing
+the pair map makes it possible to check the variance of the
+within-seed difference directly, without estimating it from
+unpaired marginal standard deviations.
+
+The E4 evaluation adds 40 final runs on Cora. It keeps the evaluation
+protocol fixed and chooses the cluster count from the number of
+reference classes, as in E1. This is a class-count-informed
+evaluation of the quality of a partition, rather than a test of
+automatic cluster-count selection. The result extends the
+comparison to another citation graph. Similar label semantics
+and structural assumptions across citation benchmarks limit the
+strength of an extrapolation to graphs with different relations
+between neighborhoods and classes. Testing that extrapolation
+would require additional graphs and a prespecified selection rule
+for $k$ and $p$.
+
+The course repository exposes the configuration and recorded
+results separately from the source datasets. The data loader
+checks file hashes before analysis. The notebooks then read
+recorded final tables and keep diagnostic computations outside
+the benchmark count. This design permits readers to regenerate
+tables without re-running every job or supplying a tracking
+account. A new end-to-end benchmark can produce different timing
+or seed-sensitive values if the software stack changes. In
+particular, matching the checksum fixes the data and node ordering,
+while matching the seed does not guarantee identical initializations
+across solver implementations or numerical libraries.
+
+\subsection{Checks on the Locked Reproduction}
+The archived rows support checks at both the run level and the
+aggregate level. For E1 the expected record key consists of a
+dataset, a method and a seed, with one final result for each of
+the $3\times 4\times 10$ combinations. The first check counts
+records with successful completion and verifies that each
+combination is represented. The second groups those results by
+dataset and method. It computes the metric mean and population
+standard deviation over the ten seeds. The time values are grouped
+in the same way for E2. It follows that a missing E1 record would
+affect both the quality and time tables, even if the two tables
+were generated by separate notebooks.
+
+For a metric score $s$, write $s_{V,i}$ and $s_{F,i}$ for the
+variant and Full values at seed $i$. The paired differences
+reported in E3 are $d_i=100(s_{V,i}-s_{F,i})$. For $r$ eligible
+pairs, the reported dispersion is
+\begin{equation}
+s_d=\left(\frac{\sum_{i=1}^{r}(d_i-\bar d)^2}{r-1}\right)^{1/2},
+\qquad
+\bar d=\frac{1}{r}\sum_{i=1}^{r} d_i .
+\label{eq:pair-dispersion}
+\end{equation}
+The denominator in \eqref{eq:pair-dispersion} differs from the
+one used for the descriptive population standard deviations in E1
+and E2. The check joins the recorded controls by source and run
+key before computing $d_i$. Using the scores from a different
+Full record with the same seed would generally change both the
+point estimate and the dispersion.
+
+The combined archive contains 230 successful final rows.
+It contains the 220 benchmark runs described above and ten
+supplemental ACM Full records. The supplemental records support
+paired controls and do not create a fifth method in E1 or a
+separate experiment in E2. Reproduction checks read these
+archived records, verify the pairing and compare the rounded
+tables. A clean rerun of a notebook that reads tables validates
+this reading and analysis path. Independently repeating all
+benchmark runs would be a larger exercise, particularly for
+comparisons of runtime on a different environment. The distinction
+allows a reader to identify which parts of the experiment can
+be verified by inspecting artifacts and which require a new
+measurement.

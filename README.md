@@ -6,7 +6,7 @@
 
 | Thành viên | MSSV | Phần việc chính |
 | --- | --- | --- |
-| Khang | 24127180  | Graph smoothing, SVD, model và chất lượng phân cụm |
+| Le Phuc Khang | 24127180 | Graph smoothing, SVD, model và chất lượng phân cụm |
 | Nguyen Thanh Trung | 24127257 | Dữ liệu, metrics, tracking, runtime và dataset mới |
 | Nguyen Vo Tan Duy | 24127159 | Kernel, spectral embedding, baselines, ablation và tích hợp báo cáo |
 
@@ -58,8 +58,8 @@ uv.lock
 Yêu cầu Python 3.12 và `uv`.
 
 ```bash
-uv sync
-uv run pytest
+uv sync --locked
+uv run --locked pytest
 ```
 
 ### Tải dữ liệu và chạy thực nghiệm
@@ -71,13 +71,18 @@ uv run pytest
 | ACM, DBLP, Wiki | [Archive SAGSC tại commit `97a6e01`](https://raw.githubusercontent.com/chakib401/SAGSC/97a6e01f66086f1bae5f0dce107ee3c48a0d6fe8/data.zip) | [README của tác giả](https://github.com/chakib401/SAGSC/blob/97a6e01f66086f1bae5f0dce107ee3c48a0d6fe8/README.md) |
 | Cora | [Hai tệp Cora trong PyGCN tại commit `1600b5b`](https://github.com/tkipf/pygcn/tree/1600b5b748b3976413d1e307540ccc62605b4d6d/data/cora) | [CoraData v1 trên Kaggle](https://www.kaggle.com/datasets/czy521/coradata), khớp SHA-256 cả hai tệp |
 
-Xem [bằng chứng tải, phiên bản và điều khoản phân phối](docs/research/dataset_sources.md).
+Archive ACM/DBLP/Wiki do tác giả cung cấp có dung lượng khoảng 22 MB. Nhóm dùng bản gốc đã ghim commit vì chưa xác minh được bản khớp checksum trên Hugging Face hoặc Kaggle. Xem [bằng chứng tải, phiên bản và điều khoản phân phối](docs/research/dataset_sources.md).
 
-```bash
-# Chạy baseline của Trung trên DBLP (E1) và Cora (E4)
-uv run python src/runner.py --experiment E1 --datasets dblp --methods kmeans sgc_kmeans --stage final --wandb-mode offline
-uv run python src/runner.py --experiment E4 --datasets cora --methods kmeans sgc_kmeans --stage final --wandb-mode offline
-```
+### Tái tạo E1 và E2
+
+1. Để xem kết quả đã công bố, chạy notebook **01** rồi **02** bằng link **Open in Colab** bên dưới. Hai notebook đọc kết quả E1 từ [bảng run đã lưu](results/tables/runs_summary.csv). E2 tổng hợp thời gian từ 120 lượt E1.
+2. Để đo lại E1, chạy lệnh sau trong một checkout riêng từ thư mục gốc của repo. Runner ghi kết quả JSON vào `results/raw/final/` và cập nhật bảng tổng hợp của checkout đó.
+
+   ```bash
+   uv run --locked python src/runner.py --experiment E1 --stage final --wandb-mode disabled
+   ```
+
+3. Mở notebook **02** với `repo_root` trỏ tới checkout vừa chạy E1. Notebook ưu tiên các JSON E1 có sẵn trong `results/raw/final/`. So sánh thời gian giữa các phương pháp trên cùng một máy và theo [giao thức đo runtime](docs/research/runtime_protocol.md).
 
 Khi đã đăng nhập Weights & Biases (`wandb login`), dùng `--wandb-mode online` hoặc đồng bộ các run offline bằng `uv run wandb sync wandb/offline-run-*`.
 

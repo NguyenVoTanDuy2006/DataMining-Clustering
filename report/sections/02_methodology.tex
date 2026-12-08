@@ -223,6 +223,73 @@ selection rule. The implementation reports an error for a degree
 below $-\tau_d$ or if the $(k+1)$-th singular value of the factor is at
 most $\max(n,m)\varepsilon$ times its largest singular value.
 
+\subsection{Worked Example of the Implicit Affinity}
+\label{sec:worked-affinity}
+Consider three nodes and one retained subspace direction. Take the unit
+column $U=(1/\sqrt{2},-1/\sqrt{2},0)^\top$ and the full configuration
+$b=1/\sqrt{2}$. This example starts at the output of the first SVD and
+isolates the subsequent affinity computation. The first two nodes
+have a negative subspace similarity of $-1/2$ and the third node has
+a zero subspace row. The kernel produces the matrix
+\begin{equation}
+M=\begin{bmatrix}
+a & c & 1/2\\
+c & a & 1/2\\
+1/2 & 1/2 & 1/2
+\end{bmatrix},\quad
+\begin{aligned}
+a&=(b+1/2)^2,\\
+c&=(b-1/2)^2.
+\end{aligned}
+\label{eq:worked-affinity}
+\end{equation}
+The entries $a$ and $c$ are the self-affinity and mutual affinity of
+the two nonzero rows. Since $a+c=3/2$, the degrees obtained by summing
+the rows of \eqref{eq:worked-affinity} are $2$, $2$, and $3/2$.
+The implementation obtains the same values without constructing
+$M$. For a scalar row $u_i$, the three coordinates of the feature
+map are $u_i^2$, $\sqrt{2b}\,u_i$, and $b$. Summing these features
+over the three nodes gives $(1,0,3b)^\top$. Multiplying each row
+of $Q$ by this vector gives $u_i^2+3b^2$, exactly the three degrees
+above. For normalization, the first two rows of $Q$ are then
+multiplied by $1/\sqrt{2}$ and the third by $\sqrt{2/3}$.
+
+The same example clarifies the effect of eliminating the bias.
+With $b=0$ the linear and constant features vanish and the degrees
+become $(1/2,1/2,0)^\top$. The opposite signs of the first two
+subspace rows now give identical kernel features. The third
+normalized factor row is zero under the degree rule in
+\eqref{eq:normalized-factor}. This tiny example also has only one
+nonzero singular value in the no-bias factor. Requesting two singular
+directions would therefore trigger the rank check described above.
+A zero row alone does not imply rank failure on a real dataset.
+The rank depends on the remaining rows and on the requested
+embedding dimension. These are distinct checks and the implementation
+retains the original node indexing through both.
+
+\subsection{Cost Implications of the Factor Width}
+The shape of the affinity factor exposes the roles of $n$ and $k$
+separately. With $k=3$ on ACM, $m=10$, so the $3{,}025$ rows of $Q$
+contain $30{,}250$ elements. With $k=17$ on Wiki, $m=171$, so
+$2{,}405$ rows contain $411{,}255$ elements even though there are
+fewer nodes. A single dense double-precision array would occupy
+about $0.23$ MiB for ACM and $3.14$ MiB for Wiki at these factor
+shapes. The corresponding $n$-by-$n$ affinity arrays alone would
+occupy $69.81$ MiB and $44.13$ MiB respectively. These are array
+sizes derived from the dataset dimensions, not measurements of
+peak memory. The implementation also needs input storage and
+intermediate solver buffers.
+
+This comparison explains why increasing the requested number of
+clusters can move the bottleneck to the spectral stage even on a
+smaller graph. The feature map width rises quadratically with $k$.
+At the same time, the first SVD operates on the propagated feature
+matrix and therefore sees its own input width $d$. A useful timing
+diagnosis would record propagation, the two decompositions and the
+final K-Means call separately. The end-to-end times in
+Section~\ref{sec:experiment-audit} support comparisons of complete
+methods but cannot apportion their times among these stages.
+
 \subsection{Clustering the Spectral Embedding}
 The embedding gives each node a point $z_i$ in $\mathbb{R}^k$. K-Means
 turns these continuous points into a partition by minimizing
