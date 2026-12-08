@@ -100,7 +100,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 | [x] | 04-07 | B | T | 03/12 | 04-01 | T 1 | K-Means, ACC/Hungarian, NMI, ARI trong [reading_Trung.md](research/reading_Trung.md) (`07bff89`). |
 | [x] | 04-08 | B | K | 04/12 | 04-03, 04-04, 04-05, 04-06 | K 1.5, T 1, D 0.5 | Khang hoàn thành time complexity ([complexity_Khang.md](research/complexity_Khang.md), `3063141`); Trung hoàn thành space complexity ([reading_Trung.md](research/reading_Trung.md), [02_methodology.tex](../report/sections/02_methodology.tex), `45a2f42`). |
 | [x] | 04-09 | P | T | 04/12 | 04-01 | T 1 | Phân tích Table 2–5 và Figure 2/4/5 trong [reading_Trung.md](research/reading_Trung.md) (`07bff89`). |
-| [x] | 04-10 | B | D | 04/12 | 04-02, 04-08, 04-09 | D 1 | [Bản nháp Critical Analysis](../report/sections/03_critical_analysis.tex) có ba điểm mạnh, hai hạn chế, giả định và hai hướng phát triển. `10-07` bổ sung phân tích sau thực nghiệm. |
+| [x] | 04-10 | B | D | 04/12 | 04-02, 04-08, 04-09 | D 1 | [Bản nháp Critical Analysis](../report/sections/03_critical_analysis.tex) có ba điểm mạnh, hai hạn chế, giả định và hai hướng phát triển. Còn chờ phản biện cả nhóm. `10-07` bổ sung phân tích sau thực nghiệm. |
 
 ## WP05 — Technical specification (02–03/12)
 
@@ -123,7 +123,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 | [x] | 06-05 | B | K | 04/12 | 06-01, 06-02, 06-03, 06-04, 05-05 | K 1.5 | [src/model.py](../src/model.py) ghép đủ pipeline SAGSC + 3 ablation và [test_model.py](../tests/test_model.py) (`4c07816`). |
 | [x] | 06-06 | B | T | 03/12 | 04-07, 05-03 | T 0.75 | [src/metrics.py](../src/metrics.py) (Hungarian ACC, NMI `arithmetic`, ARI) và [test_metrics.py](../tests/test_metrics.py) (`d325199`). |
 | [x] | 06-07 | P | T | 04/12 | 06-01, 05-03 | T 1 | [src/baselines.py](../src/baselines.py) (K-Means(X) & SGC+K-Means(A,X)) và [test_baselines.py](../tests/test_baselines.py) (`b620456`). |
-| [x] | 06-08 | P | D | 04/12 | 06-07 | D 0.75 | [SC(A)](../src/baselines.py) dùng Laplacian chuẩn hóa, ARPACK và K-Means với seed/cấu hình của nhóm. Chạy qua [runner](../src/runner.py) trên ACM và Wiki. [Báo cáo](../report/sections/04_experimental_reproduction.tex) ghi rõ input và lựa chọn baseline. |
+| [x] | 06-08 | P | D | 04/12 | 06-07 | D 0.75 | [SC(A)](../src/baselines.py) dùng Laplacian chuẩn hóa, ARPACK và K-Means với seed/cấu hình của nhóm. Đã kiểm thử lỗi tràn số degree và xác nhận kết quả seed 0 trên ACM/Wiki khớp pilot trước đó. [Báo cáo](../report/sections/04_experimental_reproduction.tex) ghi rõ phép chia theo căn bậc trước K-Means. |
 | [ ] | 06-09 | B | K | 04/12 | 06-05, 06-06, 06-08 | K 0.5, T 0.5, D 0.5 | Docstring hàm quan trọng nêu mục đích, tham số, giá trị trả về; tự viết SAGSC từ paper, không sao chép code tác giả. **Partial:** Duy đã rà docstring các baseline, kernel và spectral embedding. Chủ task rà lại toàn pipeline trước khi khóa commit. |
 
 ## WP07 — Testing & integration (03–05/12)
@@ -136,7 +136,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 | [x] | 07-04 | H | K | 04/12 | 06-05, 07-01, 07-02 | K 0.5, D 0.5 | Test edge cases (isolated node, rank thiếu, k/seed sai, zero degree, NaN/Inf) trong `tests/` — **218/218 passed**. |
 | [ ] | 07-05 | H | K | 04/12 | 07-01, 07-02, 07-03, 07-04, 07-07, 08-02 | K 1 | End-to-end trên đồ thị nhỏ và ACM, Full + ba baseline; output đúng n nhãn, embedding hữu hạn, metric/runtime hợp lệ; chạy test suite. |
 | [ ] | 07-06 | H | K | 05/12 | 07-05, 08-01, 08-03, 08-10 | K 1.5, T 1.5, D 1.5 | Khang pilot E1 trên ba tập và AB3, Trung E4 Cora và E2 đọc artifacts E1, Duy AB1/AB2 ACM/Wiki seed 0; sáu notebook phải có cell thực thi runner/đọc kết quả và Markdown giải thích từng bước. Kiểm tra cả bốn phương pháp trong E1/E4, ba ablation và nguồn Full; kiểm tra tích hợp notebook với runner khi chạy pilot. Chỉ chạy final khi qua gate; ghi blocker nếu chưa đạt. |
-| [x] | 07-07 | H | D | 04/12 | 06-08, 03-06 | D 0.5, T 0.5 | [Test baseline](../tests/test_baselines.py) trên đồ thị nhỏ và smoke seed 0 trên ACM kiểm tra đúng shape, ba cụm, cùng seed cho cùng nhãn và input không đổi. Suite `pytest -q` đạt 219 test với dữ liệu cache. |
+| [x] | 07-07 | H | D | 04/12 | 06-08, 03-06 | D 0.5, T 0.5 | [Test baseline](../tests/test_baselines.py) kiểm tra tính lặp lại và giữ nguyên đầu vào, gồm cả adjacency và features cho SGC. Smoke seed 0 trên ACM kiểm tra đúng shape và ba cụm. Chạy `.venv/bin/python -m pytest -q` với dữ liệu cache đạt 221 test. Còn chờ Trung xác nhận hai baseline do Trung viết. |
 | [ ] | 07-08 | H | K | 05/12 | 07-05 | K 0.5 | Lặp Full và từng baseline cùng seed/config/máy trên mẫu nhỏ; kiểm tra nhãn bất biến theo hoán vị hoặc ACC/NMI/ARI trong tolerance đã công khai, embedding theo subspace/sign; ghi sai số và nguyên nhân nếu không lặp chính xác. |
 
 ## WP08 — Experiment infrastructure & protocol (04–05/12)

@@ -1,4 +1,4 @@
-"""Kiểm thử cho các baseline của Trung trong src/baselines.py."""
+"""Kiểm thử các baseline trong src/baselines.py."""
 
 from __future__ import annotations
 
@@ -52,9 +52,16 @@ def test_sgc_kmeans_improves_noisy_features_via_graph_propagation():
         rng.normal(loc=-0.5, scale=1.2, size=(12, 6)),
         rng.normal(loc=0.5, scale=1.2, size=(12, 6)),
     ])
+    original_adjacency = adj.copy()
+    original_features = noisy.copy()
     pred_sgc = sgc_kmeans(adj, noisy, p=2, k=2, seed=0)
+    repeated = sgc_kmeans(adj, noisy, p=2, k=2, seed=0)
+
     assert pred_sgc.dtype == np.int64
     assert pred_sgc.shape == (24,)
+    np.testing.assert_array_equal(pred_sgc, repeated)
+    np.testing.assert_array_equal(noisy, original_features)
+    assert (adj != original_adjacency).nnz == 0
     assert evaluate(y_true, pred_sgc)["acc"] == pytest.approx(1.0)
 
 
@@ -110,3 +117,23 @@ def test_spectral_graph_handles_boundary_cluster_counts():
     np.testing.assert_array_equal(spectral_graph(adjacency, k=3), [0, 1, 2])
     with pytest.raises(ValueError, match="k must be"):
         spectral_graph(adjacency, k=4)
+
+
+def test_spectral_graph_rejects_off_diagonal_degree_overflow():
+    adjacency = np.full((4, 4), 1e308)
+    np.fill_diagonal(adjacency, 0.0)
+
+    with pytest.raises(RuntimeError, match="degree must be finite"):
+        spectral_graph(adjacency, k=2)
+
+
+def test_spectral_graph_ignores_large_self_loops():
+    adjacency, _, labels = _two_blob_graph()
+    weighted = adjacency.copy()
+    weighted.setdiag(1e308)
+
+    with pytest.warns(UserWarning, match="not fully connected"):
+        predicted = spectral_graph(weighted, k=2, seed=0)
+
+    assert evaluate(labels, predicted)["acc"] == pytest.approx(1.0)
+    np.testing.assert_array_equal(weighted.diagonal(), np.full(labels.shape, 1e308))

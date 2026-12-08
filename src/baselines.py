@@ -116,7 +116,9 @@ def spectral_graph(
 
     Dùng ARPACK trên Laplacian chuẩn hóa của đồ thị gốc. Laplacian bỏ
     đường chéo của ma trận kề. Giữ k vector đầu, gồm hướng tầm thường,
-    rồi dùng K-Means với seed và n_init đã cho. Trả về n nhãn int64.
+    và chia từng hàng cho căn bậc của node (dùng 1 cho node cô lập).
+    K-Means dùng seed và n_init đã cho để trả về n nhãn int64.
+    Báo RuntimeError nếu tổng bậc tràn số.
     """
     matrix = _validated_adjacency(adjacency)
     n_nodes = matrix.shape[0]
@@ -127,6 +129,14 @@ def spectral_graph(
         return np.zeros(n_nodes, dtype=np.int64)
     if k == n_nodes:
         return np.arange(n_nodes, dtype=np.int64)
+
+    # Tính degree theo cùng quy ước với Laplacian của SciPy.
+    matrix.setdiag(0.0)
+    matrix.eliminate_zeros()
+    with np.errstate(over="ignore"):
+        degree = matrix.sum(axis=1)
+    if not np.isfinite(degree).all():
+        raise RuntimeError("spectral graph degree must be finite")
 
     embedding = spectral_embedding(
         csr_matrix(matrix), n_components=k, eigen_solver="arpack", random_state=seed,

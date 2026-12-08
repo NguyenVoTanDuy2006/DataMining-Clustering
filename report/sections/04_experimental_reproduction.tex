@@ -27,9 +27,11 @@ $1/\sqrt{2}$ and normalized affinity. The K-Means baseline clusters
 the rows of $X$. The SGC baseline applies the same propagation as SAGSC
 and clusters the rows of $S^pX$ with K-Means. SC(A) uses the original
 adjacency to construct a normalized Laplacian. It ignores the diagonal
-entries, takes the first $k$ directions with ARPACK (including the
-trivial direction), and applies K-Means to the resulting node
-embedding. The paper specifies the adjacency as the SC input
+entries and uses ARPACK to obtain the $k$ eigenvectors with the smallest
+eigenvalues, including the trivial direction. Scikit-learn divides each
+row of these eigenvectors by the square root of the node's off-diagonal
+degree, using a divisor of one for isolated nodes. K-Means clusters the
+rows of that embedding. The paper specifies the adjacency as the SC input
 \cite{fettal2023sagsc}. The eigensolver and K-Means settings are choices
 for this reproduction.
 
