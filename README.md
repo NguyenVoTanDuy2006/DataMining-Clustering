@@ -87,13 +87,9 @@ Build bản nháp IEEE từ root bằng `(cd report && bash build.sh)`.
 
 Cột **Drive** mở bản notebook đã lưu kết quả. Cột **Colab** mở notebook từ GitHub.
 
-Để chạy lại, mở notebook trong Colab và chọn runtime CPU với Python 3.12 trở lên. Thêm một cell trước cell setup và clone repo vào đúng thư mục mà notebook sử dụng.
+Để chạy lại, chọn **Open in Colab**, kết nối runtime CPU với Python 3.12 trở lên rồi chọn **Runtime → Run all**. Cell đầu tiên tự clone phiên bản dự án đã kiểm chứng vào `/content/DataMining-Clustering` nếu runtime chưa có sẵn checkout. E2 đọc kết quả E1 đã lưu trong repo.
 
-```python
-!git clone https://github.com/NguyenVoTanDuy2006/DataMining-Clustering.git /content/DataMining-Clustering
-```
-
-Nếu đang kiểm tra một bản nộp đã chốt, checkout đúng commit hoặc tag của bản đó trong thư mục clone. Sau đó chọn **Runtime → Run all**. E2 đọc kết quả E1 đã lưu trong repo.
+Bản Drive đã chia sẻ lưu đầu ra từ lần chạy kiểm chứng. Để chạy lại từ runtime mới, dùng link **Open in Colab** trong cùng dòng.
 
 | Thực nghiệm | Notebook | Drive | Colab | W&B run |
 | --- | --- | --- | --- | --- |
