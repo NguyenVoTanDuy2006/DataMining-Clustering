@@ -86,10 +86,10 @@ Xem [kế hoạch chuyển sang Colab](docs/plan.md#chuyển-notebook-sang-colab
 
 | Thực nghiệm | Notebook | Colab | W&B run |
 | --- | --- | --- | --- |
-| E1 — Chất lượng trên ACM, DBLP, Wiki | `notebooks/01_main_quality.py` | Chưa có .ipynb | Đã chạy 20/40 run DBLP (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
-| E2 — So sánh thời gian | `notebooks/02_runtime_comparison.py` | Chưa có .ipynb | Tái dùng E1 (hiện có 20/120 run) |
+| E1 — Chất lượng trên ACM, DBLP, Wiki | `notebooks/01_main_quality.py` | Chưa có .ipynb | Đã chạy 30/40 run DBLP (`kmeans`, `sgc_kmeans`, `sagsc`); chờ đồng bộ W&B |
+| E2 — So sánh thời gian | `notebooks/02_runtime_comparison.py` | Chưa có .ipynb | Tái dùng E1 (hiện có 30/120 run) |
 | E3 / AB1 — Bỏ bias kernel | `notebooks/03_kernel_ablation.py` | Chưa có .ipynb | Chưa chạy |
-| E4 — Đánh giá trên Cora | `notebooks/04_new_dataset.py` | Chưa có .ipynb | Đã chạy 20/40 run Cora (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
+| E4 — Đánh giá trên Cora | `notebooks/04_new_dataset.py` | Chưa có .ipynb | Đã chạy 30/40 run Cora (`kmeans`, `sgc_kmeans`, `sagsc`); chờ đồng bộ W&B |
 | E3 / AB2 — Bỏ chuẩn hóa degree affinity | `notebooks/05_affinity_normalization_ablation.py` | Chưa có .ipynb | Chưa chạy |
 | E3 / AB3 — Symmetric so với random-walk normalization | `notebooks/06_graph_normalization_ablation.py` | Chưa có .ipynb | Chưa chạy |
 
