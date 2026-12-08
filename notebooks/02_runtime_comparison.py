@@ -91,6 +91,11 @@ def _(e1_agg, mo, paper_df, pd, source_note):
             on=["dataset", "method"],
             how="left",
         )
+        merged["rel_dev_pct"] = (
+            (merged["group_time_s"] - merged["paper_time_s"])
+            / merged["paper_time_s"]
+            * 100.0
+        ).round(1)
     else:
         merged = paper_df[["dataset", "method", "runtime_mean_s", "runtime_std_s"]].copy()
 
