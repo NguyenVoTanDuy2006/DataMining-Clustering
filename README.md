@@ -7,10 +7,10 @@
 | Thành viên | MSSV | Phần việc chính |
 | --- | --- | --- |
 | Khang | 24127180  | Graph smoothing, SVD, model và chất lượng phân cụm |
-| Trung | Chưa điền | Dữ liệu, metrics, tracking, runtime và dataset mới |
-| Duy | Chưa điền | Kernel, spectral embedding, baselines, ablation và tích hợp báo cáo |
+| Nguyen Thanh Trung | 24127257 | Dữ liệu, metrics, tracking, runtime và dataset mới |
+| Nguyen Vo Tan Duy | 24127159 | Kernel, spectral embedding, baselines, ablation và tích hợp báo cáo |
 
-Điền MSSV thật cho Khang, Trung và Duy trước khi public repository. Chi tiết task, người kiểm tra và hạn nằm trong [kế hoạch thực hiện](docs/plan.md).
+Chi tiết task, người kiểm tra và hạn nằm trong [kế hoạch thực hiện](docs/plan.md).
 
 ## Cấu trúc repo theo kế hoạch
 

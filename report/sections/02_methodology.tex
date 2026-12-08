@@ -94,7 +94,7 @@ S=D_A^{-1/2}\hat{A}D_A^{-1/2},\qquad H=S^pX,
 \end{equation}
 where $\mathbf{1}_n$ is the all-ones vector. This is the feature
 transformation of SGC \cite{wu2019sgc} without its trainable weights. One
-step computes
+step is given by Eq.~\eqref{eq:onestep}
 \begin{equation}
 (SX)_{i,:}=\sum_{j\in\mathcal{N}(i)\cup\{i\}}
 \frac{\hat{A}_{ij}}{\sqrt{(D_A)_{ii}(D_A)_{jj}}}\,X_{j,:},
@@ -140,7 +140,7 @@ solution $C=I_n$ whenever $k<n$, as required by the spectral step.
 \|H-UU^\top H\|_F^2=\|H\|_F^2-\mathrm{tr}\!\left(U^\top HH^\top U\right).
 \label{eq:trace}
 \end{equation}
-Minimizing the error therefore means maximizing the trace, which is achieved
+Minimizing Eq.~\eqref{eq:objective} therefore means maximizing the trace in Eq.~\eqref{eq:trace}, which is achieved
 by eigenvectors of $HH^\top$ with the $k$ largest eigenvalues, that is, by
 the $k$ leading left singular vectors of $H$. If
 $\sigma_1\ge\sigma_2\ge\cdots$ are the singular values of $H$, the Eckart--Young
@@ -149,8 +149,7 @@ theorem \cite{eckart1936approximation} gives the minimum
 \min_{U^\top U=I_k}\|H-UU^\top H\|_F^2=\sum_{i>k}\sigma_i^2.
 \label{eq:eckartyoung}
 \end{equation}
-The paper contains no theorem of its own; this classical result is what
-justifies the SVD step.
+Equation~\eqref{eq:eckartyoung} explains why the leading subspace minimizes the reconstruction residual.
 
 \textit{Uniqueness and rank.} For any orthogonal $R\in\mathbb{R}^{k\times k}$,
 $(UR)(UR)^\top=UU^\top$, so only the subspace is determined, not the basis.
@@ -175,6 +174,7 @@ the corresponding feature map is
   (\sqrt{2b}\,u_a)_a,\; b\big]^\top .
   \label{eq:quadratic-feature-map}
 \end{equation}
+Equation~\eqref{eq:quadratic-feature-map} gives the explicit factor used below.
 The weights $\sqrt{2}$ and $\sqrt{2b}$ account for the cross terms in
 the square. The dot product of two mapped rows is
 $(u_i^\top u_j)^2+2b\,u_i^\top u_j+b^2$. Thus the matrix $Q$, with
@@ -231,7 +231,7 @@ turns these continuous points into a partition by minimizing
 \sum_{i=1}^{n}\lVert z_i-\mu_{\pi_i}\rVert_2^2,
 \label{eq:kmeans-objective}
 \end{equation}
-where $\mu_j$ is the centroid of cluster $j$. Lloyd's algorithm alternates
+In Eq.~\eqref{eq:kmeans-objective}, $\mu_j$ is the centroid of cluster $j$. Lloyd's algorithm alternates
 between assigning points to their nearest centroid and recomputing centroids
 from the assigned points. Our reproduction uses the lowest-inertia result
 across 20 seeded k-means++ initializations, with at most 300 iterations per
@@ -247,7 +247,7 @@ iterations, $R$ the number of $k$-means restarts, and $L\ge k$ the number of
 Lanczos steps. An economy SVD of an $n\times m$ matrix
 uses $O(nmq)$ time and $O((n+m)q)$ output storage; when $n\ge m$, $q=m$.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \caption{Time complexity per stage}
 \label{tab:time}
 \centering
@@ -264,7 +264,7 @@ SVD of normalized $Q$ & $O(nm\log k)$ & $O(nmq)$ \\
 $k$-means & $O(nk^2)$ & $O(RInk^2)$ \\
 \hline
 \end{tabular}
-\end{table}
+\end{table*}
 
 \textit{Propagation.} Each of the $p$ steps multiplies $S$, which has at most
 $2|\mathcal{E}|+n$ nonzeros, by an $n\times d$ matrix.
@@ -302,11 +302,11 @@ O\!\bigl(&p(|\mathcal{E}|+n)d+Lnd+(n+d)L^2+ndk\\
 \end{aligned}
 \label{eq:implementation-total}
 \end{equation}
-The paper's expression is linear in $n$ and $|\mathcal{E}|$ for fixed
+Equation~\eqref{eq:total} is linear in $n$ and $|\mathcal{E}|$ for fixed
 $d$, $k$, and $p$. The economy SVD and rank validation add terms absent from
-that bound, so it does not characterize the implementation's measured cost.
+that bound. Equation~\eqref{eq:implementation-total} accounts for these terms.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \caption{Complexity comparison reported in the SAGSC paper}
 \label{tab:predecessor-complexity}
 \centering
@@ -321,9 +321,9 @@ SGC, S$^2$GC, GCC & $O(p|\mathcal{E}|d+ndk)$ & $O(n(k+d))$ \\
 SAGSC & \shortstack[l]{$O(p|\mathcal{E}|d+$\\$n(d+m)\log k+$\\$nk^2)$} & $O(n(k+d+m))$ \\
 \hline
 \end{tabular}
-\end{table}
+\end{table*}
 
-The comparison follows Table~1 of the paper \cite[Table~1]{fettal2023sagsc};
+Table~\ref{tab:predecessor-complexity} follows Table~1 of the paper \cite[Table~1]{fettal2023sagsc};
 its graph-baseline bounds assume an embedding dimension in $O(k)$. K-Means
 uses node features without graph propagation. LSR, EnSC, and SSC-OMP are
 classical subspace-clustering baselines whose reported space bound is
@@ -352,7 +352,7 @@ Lanczos workspace, and clustering state gives
 O\!\left(|\mathcal{E}|+nd+nk+nm+(n+d)L+k^2\right).
 \label{eq:implementation-space}
 \end{equation}
-The paper reports $O(n(k+d+m))$ space and abstracts away the sparse graph
+For comparison with Eq.~\eqref{eq:implementation-space}, the paper reports $O(n(k+d+m))$ space and abstracts away the sparse graph
 storage and solver workspace. For fixed $d$, $k$, $m$, and $L$, our bound is
 linear in $n$ and $|\mathcal{E}|$. LSR, EnSC, and SSC-OMP have the reported
 $O(n^2)$ space bound because their methods retain pairwise coefficient or

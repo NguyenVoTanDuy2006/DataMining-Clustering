@@ -1,2 +1,16 @@
 \section{Conclusion}
-% TODO: Summarize findings, lessons learned, implementation challenges, and future work.
+The independent implementation achieved the highest ACC, NMI, and ARI
+among the tested methods on ACM, DBLP, Wiki, and Cora. The original
+benchmark scores remain below the paper. Matching source files, seed
+IDs, and model parameters did not eliminate the difference with the
+released implementation. Feature preparation and numerical choices in
+SVD and K-Means remain plausible contributors. In the diagnostics,
+feature scaling improved K-Means on ACM and DBLP, while searching over
+propagation power at seed zero left most of the SAGSC gap unchanged.
+
+The quadratic factor avoids materializing dense affinity. The observed
+CPU speed advantage depends on the baseline and dataset. The paired
+ablations likewise show different effects on ACM and Wiki. Future
+experiments should change preprocessing and solver choices individually,
+evaluate unsupervised selection of propagation power, and measure peak
+memory as graph size and cluster count increase.

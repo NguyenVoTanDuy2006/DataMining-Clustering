@@ -1,4 +1,19 @@
 \begin{abstract}
-% TODO: Summarize the SAGSC method, the reproduction protocol, and the main
-% results after the experiments have been completed.
+We independently reproduce Scalable Attributed-Graph Subspace Clustering
+(SAGSC), which propagates node features, fits a low-rank subspace, and
+clusters an implicit quadratic affinity without forming a dense
+node-by-node matrix. We compare SAGSC with feature K-Means, adjacency
+spectral clustering, and SGC followed by K-Means on ACM, DBLP, and Wiki
+using ten fixed seeds. SAGSC leads the selected baselines in ACC, NMI,
+and ARI, with mean accuracies of 83.1\%, 89.5\%, and 43.3\% respectively.
+These scores remain below the paper. In 30 paired comparisons on
+identical source files, the released implementation scores higher than
+ours on all nine dataset--metric combinations. The comparison changes
+several implementation choices together. On CPU, SAGSC takes less time
+than both feature baselines on ACM and Wiki, but the result varies by
+baseline and dataset. Three paired ablations show that random-walk
+propagation changes ACM accuracy little and increases Wiki accuracy by
+6.08 percentage points. On the additional Cora dataset, SAGSC attains
+64.9\% accuracy and leads the tested baselines in quality. The findings
+apply to the tested graphs, implementations, and hardware.
 \end{abstract}

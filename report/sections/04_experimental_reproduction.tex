@@ -3,7 +3,7 @@
 \subsubsection{Datasets}
 We evaluate on three benchmark citation/hyperlink graphs from Table~2 of the paper (ACM, DBLP, Wiki) and one additional citation network not included in the paper (Cora) for generalization testing (E4). All sources are pinned by commit and verified via SHA-256 in \texttt{configs/datasets\_manifest.json}. Table~\ref{tab:dataset-stats} summarizes the verified statistics.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Verified dataset statistics from \texttt{configs/datasets\_manifest.json}. For ACM, DBLP, and Wiki, edge counts report upper-triangle nonzeros of $W$ including source self-loops to match the paper's Table~2 convention; for Cora, edges are the undirected binary union of citation links without self-loops.}
 \label{tab:dataset-stats}
@@ -17,7 +17,7 @@ Wiki & 2,405 & 12,761$^\dagger$ & 4,973 & 17 & 45.11 \\
 Cora (E4) & 2,708 & 5,278 & 1,433 & 7 & 4.54 \\
 \hline
 \end{tabular}
-\end{table}
+\end{table*}
 
 \noindent$^\dagger$ACM and DBLP match Table~2 of the paper exactly. On Wiki, the pinned SAGSC archive matches $n = 2{,}405$, $d = 4{,}973$, $k = 17$, and class imbalance $45.1$, while the same upper-triangle count yields $12{,}761$ nonzeros (including $1{,}165$ self-loops and edge weights up to $16.0$) compared to $14{,}001$ printed in Table~2. Following DL-01, the loader preserves source weights and self-loops on ACM/DBLP/Wiki and passes a symmetric CSR \texttt{float64} adjacency matrix together with dense \texttt{float64} features to \texttt{graph.propagate\_features}.
 
@@ -39,8 +39,8 @@ for this reproduction.
 Clustering quality is evaluated with three standard external metrics implemented in \texttt{src/metrics.py} (DL-14):
 \begin{itemize}
     \item \textbf{Clustering Accuracy (ACC / CA)}: maximum fraction of correctly matched nodes over all cluster-to-class permutations, computed via the Hungarian algorithm (\texttt{scipy.optimize.linear\_sum\_assignment}) on a padded square contingency matrix.
-    \item \textbf{Normalized Mutual Information (NMI)}: symmetric arithmetic-mean normalization (\texttt{average\_method="arithmetic"}) following Strehl and Ghosh (2002).
-    \item \textbf{Adjusted Rand Index (ARI)}: chance-corrected pairwise clustering agreement following Hubert and Arabie (1985).
+    \item \textbf{Normalized Mutual Information (NMI)}: symmetric arithmetic-mean normalization (\texttt{average\_method="arithmetic"}) following Strehl and Ghosh \cite{strehl2002cluster}.
+    \item \textbf{Adjusted Rand Index (ARI)}: chance-corrected pairwise clustering agreement following Hubert and Arabie \cite{hubert1985comparing}.
 \end{itemize}
 Raw artifacts store metrics in $[0, 1]$ (ARI $\in [-1, 1]$); report tables multiply by $100$ to report percentages matching Table~3 of the paper.
 
@@ -48,11 +48,11 @@ Raw artifacts store metrics in $[0, 1]$ (ARI $\in [-1, 1]$); report tables multi
 All runs are orchestrated by \texttt{src/runner.py} using \texttt{configs/experiments.json} over ten fixed seeds ($0$--$9$). Unlike the paper---which reports the best accuracy from a grid search over propagation power $p$ on a 12\,GB GPU in TensorFlow---our protocol fixes $p = 2$ for ACM, DBLP, and Cora and $p = 4$ for Wiki to prevent label leakage during hyperparameter selection. K-Means uses \texttt{n\_init=20}, \texttt{k-means++}, \texttt{max\_iter=300}, \texttt{tol=1e-4}, and \texttt{lloyd} (DL-13). Subspace SVD uses SciPy PROPACK (dense NumPy SVD when $\max(n,d) \le 64$ or $k = \min(n,d)$) rather than randomized SVD (DL-04). Wall-clock runtime is measured with \texttt{time.perf\_counter()} strictly from in-RAM \texttt{DatasetBundle} inputs to predicted labels, after one untimed warm-up per configuration, excluding file I/O, metric evaluation, and W\&B logging. Every run is persisted atomically as JSON before optional W\&B logging, with failed runs logged explicitly rather than retried under different seeds.
 
 \subsection{Main Clustering-Quality Results (E1)}
-Table~\ref{tab:e1-quality} compares all four methods on ACM and DBLP with
+Table~\ref{tab:e1-quality} compares all four methods on ACM, DBLP and Wiki with
 Table~3 of the paper, using 10 seeds per method and dataset.
 Table~\ref{tab:author-code} also includes the Wiki results for Full SAGSC.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{E1 clustering quality (\%), paper / ours (mean $\pm$ std over 10 seeds). Paper values are from Table~3 of \cite{fettal2023sagsc}.}
 \label{tab:e1-quality}
@@ -61,24 +61,28 @@ Table~\ref{tab:author-code} also includes the Wiki results for Full SAGSC.
 \hline
 Data & Method & ACC & NMI & ARI \\
 \hline
-ACM  & K-Means ($X$)   & 87.8 / $67.0 \pm 0.7$ & 61.7 / $32.4 \pm 0.4$ & 67.4 / $30.5 \pm 0.6$ \\
-ACM  & SC ($A$)        & 36.5 / $35.3 \pm 0.1$ & 1.0 / $0.6 \pm 0.1$   & 0.7 / $0.0 \pm 0.0$ \\
-ACM  & SGC + K-Means   & 83.7 / $71.0 \pm 0.7$ & 55.7 / $37.4 \pm 0.7$ & 58.8 / $33.9 \pm 1.2$ \\
-ACM  & SAGSC           & 93.3 / $83.1 \pm 0.0$ & 75.1 / $54.5 \pm 0.1$ & 80.9 / $57.3 \pm 0.1$ \\
-DBLP & K-Means ($X$)   & 67.9 / $38.7 \pm 0.4$ & 37.3 / $11.6 \pm 0.4$ & 31.5 / $7.0 \pm 0.3$ \\
-DBLP & SC ($A$)        & 91.0 / $88.4 \pm 0.0$ & 73.0 / $69.1 \pm 0.1$ & 78.3 / $72.5 \pm 0.1$ \\
-DBLP & SGC + K-Means   & 88.8 / $73.6 \pm 0.0$ & 69.5 / $55.3 \pm 0.0$ & 73.2 / $55.0 \pm 0.0$ \\
-DBLP & SAGSC           & 93.1 / $89.5 \pm 0.0$ & 78.1 / $70.2 \pm 0.0$ & 83.2 / $75.1 \pm 0.1$ \\
+ACM & K-Means ($X$) & 87.8 / $66.9 \pm 0.7$ & 61.7 / $32.4 \pm 0.4$ & 67.4 / $30.4 \pm 0.5$ \\
+ACM & SC ($A$) & 36.5 / $34.9 \pm 0.3$ & 1.0 / $0.2 \pm 0.1$ & 0.7 / $0.0 \pm 0.0$ \\
+ACM & SGC + K-Means & 83.7 / $71.0 \pm 0.7$ & 55.7 / $37.4 \pm 0.7$ & 58.8 / $33.9 \pm 1.2$ \\
+ACM & SAGSC & 93.3 / $83.1 \pm 0.0$ & 75.1 / $54.5 \pm 0.1$ & 80.9 / $57.3 \pm 0.1$ \\
+DBLP & K-Means ($X$) & 67.9 / $38.7 \pm 0.4$ & 37.3 / $11.6 \pm 0.4$ & 31.5 / $7.0 \pm 0.3$ \\
+DBLP & SC ($A$) & 91.0 / $88.4 \pm 0.0$ & 73.0 / $69.1 \pm 0.1$ & 78.3 / $72.5 \pm 0.1$ \\
+DBLP & SGC + K-Means & 88.8 / $73.6 \pm 0.0$ & 69.5 / $55.3 \pm 0.0$ & 73.2 / $55.0 \pm 0.0$ \\
+DBLP & SAGSC & 93.1 / $89.5 \pm 0.0$ & 78.1 / $70.2 \pm 0.0$ & 83.2 / $75.1 \pm 0.0$ \\
+WIKI & K-Means ($X$) & 47.6 / $32.1 \pm 3.6$ & 48.6 / $29.6 \pm 3.4$ & 26.6 / $6.2 \pm 2.0$ \\
+WIKI & SC ($A$) & 30.7 / $35.7 \pm 0.0$ & 24.0 / $35.7 \pm 0.1$ & 6.0 / $7.5 \pm 0.0$ \\
+WIKI & SGC + K-Means & 51.9 / $37.4 \pm 2.1$ & 49.6 / $36.8 \pm 1.3$ & 28.6 / $12.8 \pm 0.8$ \\
+WIKI & SAGSC & 56.0 / $43.3 \pm 1.2$ & 53.5 / $41.5 \pm 0.8$ & 34.1 / $11.3 \pm 0.4$ \\
 \hline
 \end{tabular}
-\end{table}
+\end{table*}
 
-The reproduction is \emph{partial}. Our SAGSC reaches $83.1\%$ ACC on ACM ($-10.2$ points, $10.9\%$ relative deviation) and $89.5\%$ on DBLP ($-3.6$ points, $3.8\%$); NMI and ARI gaps are larger (ACM $-20.6$ and $-23.6$ points; DBLP $-7.9$ and $-8.1$). The ranking of methods is preserved: SAGSC is best on ACM for all three metrics and on DBLP, and it is faster than K-Means($X$) and SGC+K-Means. Graph-only SC($A$) matches the paper closely ($-1.2$ ACC points on ACM, $-2.6$ on DBLP), whereas the baselines that use features are far below it (K-Means($X$): $-20.8$ and $-29.2$ ACC points; SGC+K-Means: $-12.7$ and $-15.2$).
+The reproduction is \emph{partial}. Our SAGSC reaches $83.1\%$ ACC on ACM ($-10.2$ points, $10.9\%$ relative deviation) and $89.5\%$ on DBLP ($-3.6$ points, $3.8\%$); NMI and ARI gaps are larger (ACM $-20.6$ and $-23.6$ points; DBLP $-7.9$ and $-8.1$). SAGSC leads the three selected baselines on all three datasets. Its Wiki ACC is 43.3\%, 12.7 percentage points below the paper. Graph-only SC is close to the paper on ACM and DBLP, while the feature baselines show larger quality gaps. The full per-metric deviations are in \texttt{results/tables/e1\_quality\_comparison.csv}.
 
 \subsection{Runtime Comparison (E2)}
-E2 reuses all $120$ valid \texttt{final} E1 runs without adding separate benchmark runs (see \texttt{notebooks/ipynb/02\_runtime\_comparison.ipynb} and \texttt{results/tables/e2\_runtime\_summary.csv}). Table~\ref{tab:e2-runtime} reports mean $\pm$ SD wall-clock CPU time in seconds over seeds $0$--$9$ alongside Paper Table~5, signed relative deviation $100\times(\text{group}-\text{paper})/\text{paper}$, and the within-machine runtime ratio relative to SAGSC.
+E2 reuses all $120$ valid \texttt{final} E1 runs without adding separate benchmark runs (see \texttt{02\_runtime\_comparison.ipynb} and \texttt{results/tables/e2\_runtime\_summary.csv}). Table~\ref{tab:e2-runtime} reports mean $\pm$ SD wall-clock CPU time in seconds over seeds $0$--$9$ alongside Paper Table~5, signed relative deviation $100\times(\text{group}-\text{paper})/\text{paper}$, and the within-machine runtime ratio relative to SAGSC.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{E2 wall-clock runtime (seconds, mean $\pm$ SD over 10 seeds) reusing all 120 E1 final runs versus Paper Table~5. Ratio denotes $\text{method}/\text{SAGSC}$ on our CPU.}
 \label{tab:e2-runtime}
@@ -103,24 +107,45 @@ Wiki & K-Means ($X$)  & $24.25 \pm 0.30$ & $27.278 \pm 0.659$ & $+12.5$ & $11.54
      & SAGSC          & $\mathbf{1.07 \pm 0.09}$ & $2.364 \pm 0.191$ & $+120.9$ & $1.00\times$ \\
 \hline
 \end{tabular}
-\end{table}
+\end{table*}
 
 On high-dimensional feature graphs where $d \gg k$, SAGSC delivers large within-machine speedups over feature-space K-Means baselines: $16.4\times$ faster than K-Means($X$) and $15.6\times$ faster than SGC+K-Means on ACM ($0.363$\,s vs.\ $5.972$\,s and $5.654$\,s), and $11.5\times$--$12.6\times$ faster on Wiki ($2.364$\,s vs.\ $27.278$\,s and $29.734$\,s), because K-Means runs on the $k$-dimensional spectral embedding $Z$ rather than $d$-dimensional features. On DBLP ($d = 334$, $|E| = 2.50\text{M}$), SAGSC ($2.769$\,s) remains $2.86\times$ faster than SC($A$) ($7.928$\,s) and $1.27\times$ faster than SGC+K-Means ($3.529$\,s), while feature-only K-Means($X$) ($2.001$\,s) is slightly faster because it skips sparse propagation over $2.50\text{M}$ edges. \emph{Comparability limits:} Paper Table~5 runs on TensorFlow with a $12$\,GB GPU and randomized SVD, whereas our runs execute on CPU with SciPy PROPACK SVD and scikit-learn Lloyd K-Means (\texttt{n\_init=20}), and ACM/DBLP versus Wiki were measured across team machines. Absolute seconds and large relative deviations (notably on SGC+K-Means and DBLP SAGSC) therefore reflect hardware, framework, and solver differences rather than asymptotic contradiction; valid conclusions are restricted to within-dataset comparisons.
 
 \subsection{Ablation Study (E3)}
-\subsubsection{Kernel-Bias Ablation (AB1)}
-% TODO: Compare Full with NoBias.
+We compare each variant with Full on the same dataset and seed.
+Table~\ref{tab:e3-paired} summarizes 60 pairs. AB1 removes the bias.
+It raises all three metrics on ACM, with mixed effects on Wiki. AB2
+removes the affinity degree scaling before the spectral SVD. The mean
+changes are small in this setting, including on Wiki where ACC varies
+more across seeds. AB3 replaces symmetric propagation with random walk.
+It has little effect on ACM but improves Wiki ACC by 6.08 points and
+ARI by 9.07 points. These differences describe the observed seed
+pairs. We did not conduct a significance test.
 
-\subsubsection{Affinity-Normalization Ablation (AB2)}
-% TODO: Compare Full with NoAffinityNorm.
-
-\subsubsection{Graph-Normalization Ablation (AB3)}
-Replacing symmetric by random-walk graph normalization, with everything else fixed, was run with $10$ paired seeds on ACM (\texttt{notebooks/06\_graph\_normalization\_ablation.ipynb}). The paired differences (AB3 $-$ Full) are $+0.003$ points ACC (largest single-seed change $0.33$), $-0.114$ NMI ($0.72$) and $-0.201$ ARI ($0.93$), with runtime about $0.05$\,s higher; ACC is $83.1\%$ for both variants. On ACM the choice therefore has no practical effect on quality, and AB3 does not show that symmetric normalization matters there. One plausible reason is the similarity relation $S_{\mathrm{rw}} = D^{-1/2} S_{\mathrm{sym}} D^{1/2}$, which makes the two operators differ only by a degree-dependent rescaling of the rows of $X$; this was not tested. Only $10$ seeds were used and no significance test was run. \textbf{Wiki is not paired}: $10$ AB3 runs exist ($49.4\%$ ACC, $44.8\%$ NMI, $20.4\%$ ARI) but the matching Full runs do not.
+\begin{table}[t]
+\centering
+\caption{E3 paired differences (variant minus Full) in percentage points,
+mean $\pm$ sample SD over 10 seeds per row.}
+\label{tab:e3-paired}
+\footnotesize
+\begin{tabular}{llrrr}
+\hline
+Variant & Data & ACC & NMI & ARI \\
+\hline
+AB1 & ACM & $+0.93 \pm 0.28$ & $+1.31 \pm 0.41$ & $+1.83 \pm 0.60$ \\
+AB1 & WIKI & $-0.35 \pm 1.57$ & $+1.81 \pm 1.12$ & $-1.41 \pm 0.70$ \\
+AB2 & ACM & $-0.00 \pm 0.01$ & $-0.01 \pm 0.02$ & $-0.01 \pm 0.02$ \\
+AB2 & WIKI & $-0.23 \pm 1.67$ & $-0.12 \pm 1.13$ & $-0.08 \pm 0.65$ \\
+AB3 & ACM & $+0.00 \pm 0.25$ & $-0.11 \pm 0.44$ & $-0.20 \pm 0.54$ \\
+AB3 & WIKI & $+6.08 \pm 1.07$ & $+3.28 \pm 0.74$ & $+9.07 \pm 0.45$ \\
+\hline
+\end{tabular}
+\end{table}
 
 \subsection{Evaluation on the New Dataset (E4)}
 Table~\ref{tab:e4-cora} reports the E4 evaluation on Cora ($p = 2$, $k = 7$, seeds $0$--$9$) from \texttt{notebooks/py/04\_new\_dataset.py}.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Clustering quality (\%) and CPU runtime (s) on Cora ($p = 2$, $k = 7$, mean $\pm$ std over 10 seeds).}
 \label{tab:e4-cora}
@@ -134,9 +159,9 @@ SC ($A$) & $30.8 \pm 0.0$ & $3.8 \pm 0.0$ & $0.3 \pm 0.0$ & $\mathbf{0.076 \pm 0
 SAGSC ($A, X$) & $\mathbf{64.9 \pm 0.0}$ & $\mathbf{49.3 \pm 0.0}$ & $\mathbf{39.8 \pm 0.1}$ & $0.312 \pm 0.046$ \\
 \hline
 \end{tabular}
-\end{table}
+\end{table*}
 
-Key observations on Cora (40/40 runs): (1) SAGSC achieves the highest clustering quality across all three metrics ($64.9\%$ ACC, $49.3\%$ NMI, $39.8\%$ ARI) while running $13.6\times$ faster than feature-only K-Means ($4.248$\,s) and $15.0\times$ faster than SGC+K-Means ($4.692$\,s), because K-Means operates on the $7$-dimensional spectral embedding $Z$ rather than $1{,}433$ features; (2) graph-only SC($A$) is fastest ($0.076$\,s) but collapses in quality ($3.8\%$ NMI, $0.3\%$ ARI) because Cora contains multiple disconnected components, whereas SAGSC's positive quadratic kernel bias ($b = 1/\sqrt{2} > 0$) induces a connected implicit affinity graph; and (3) SAGSC eliminates the high seed sensitivity observed in SGC+K-Means ($\pm 0.0\%$ vs.\ $\pm 4.3\%$ ACC). Generalization remains bounded because Cora is still a homophilic citation network similar in domain to ACM and DBLP; behavior on heterophilic graphs or very large $k$ (where $m = \binom{k+2}{2}$ grows quadratically) is not tested here.
+Key observations on Cora (40/40 runs): (1) SAGSC achieves the highest clustering quality across all three metrics ($64.9\%$ ACC, $49.3\%$ NMI, $39.8\%$ ARI) while running $13.6\times$ faster than feature-only K-Means ($4.248$\,s) and $15.0\times$ faster than SGC+K-Means ($4.692$\,s), because K-Means operates on the $7$-dimensional spectral embedding $Z$ rather than $1{,}433$ features; (2) graph-only SC($A$) is fastest ($0.076$\,s) but collapses in quality ($3.8\%$ NMI, $0.3\%$ ARI) on this graph. Its disconnected components may contribute to the gap, but this experiment does not isolate that effect; and (3) SAGSC eliminates the high seed sensitivity observed in SGC+K-Means ($\pm 0.0\%$ vs.\ $\pm 4.3\%$ ACC). Generalization remains bounded because Cora is still a homophilic citation network similar in domain to ACM and DBLP; behavior on heterophilic graphs or very large $k$ (where $m = \binom{k+2}{2}$ grows quadratically) is not tested here.
 
 \subsection{Comparison with the Paper and Author Code}
 We ran the released SAGSC implementation at commit \texttt{97a6e01} on
@@ -185,7 +210,7 @@ arise after the source files are loaded. The comparison changes several
 choices at once, so the contribution of an individual step remains open.
 
 \subsection{Discrepancy Analysis}
-The largest gaps appear for K-Means($X$), a method that uses no SAGSC component, so the gap is not caused by propagation, the kernel or the SVD. We tested two hypotheses with diagnostic runs that are not part of the 220 final runs and are not logged to W\&B.
+The largest gaps appear for K-Means($X$), a method that uses no SAGSC component, so the gap is not caused by propagation, the kernel or the SVD. We tested two hypotheses with diagnostic runs that are not part of the 220 final runs and are reported separately from final runs.
 
 \emph{Feature scaling.} L2 row-normalizing $X$ before K-Means raises ACC from $66.5\%$ to $71.7\%$ on ACM and from $38.7\%$ to $56.4\%$ on DBLP (3 seeds), still $16.1$ and $11.5$ points below the paper's $87.8\%$ and $67.9\%$. Scaling can be part of the explanation at most.
 

@@ -51,3 +51,16 @@ For graphs with larger $k$, test a lower-dimensional approximation to the
 quadratic feature map. Measure peak memory and embedding error alongside
 clustering scores, using the exact feature map on the same graphs and
 seeds as the reference.
+
+\subsection{Evidence from the Reproduction}
+The released code scores higher than our implementation on all nine
+dataset--metric pairs in Table~\ref{tab:author-code}. The input checksums
+match, so the combined implementation choices are a plausible source of
+the gap. That comparison does not isolate preprocessing, centering, SVD
+or K-Means restarts. On Wiki, Table~\ref{tab:e3-paired} shows that random
+walk improves all three metrics, while removing the kernel bias trades a
+higher NMI for lower mean ACC and ARI. These are dataset-specific
+effects. In E4, Cora adds evidence on one smaller citation graph. An
+evaluation on graphs with different feature and edge structure, plus
+peak-memory measurements as $n$ and $k$ vary, is needed to assess
+generalization and scaling.
