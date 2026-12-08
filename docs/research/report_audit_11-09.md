@@ -42,7 +42,7 @@
   2. Expand Methodology (e.g., compact worked numerical example of the quadratic kernel + implicit degree step, explicit pseudocode block for Algorithm 1 matching our solver/guardrails).
   3. Expand Section IV-B/E/F (per-dataset discrepancy breakdown for ACM vs DBLP vs Wiki, deeper discussion of Wiki's high class imbalance `45.11` and `m = 171` kernel width).
 
-### [HIGH — Factual Accuracy] F2 — Overstatement on Wiki ARI in Abstract, Section IV-B, and Conclusion
+### [FIXED — Factual Accuracy] F2 — Overstatement on Wiki ARI in Abstract, Section IV-B, and Conclusion
 - **Where**:
   - `report/sections/00_abstract.tex:7-8`: *"SAGSC leads the selected baselines in ACC, NMI, and ARI"*
   - `report/sections/04_experimental_reproduction.tex:80`: review wording where SAGSC's lead over baselines is summarized.
@@ -51,22 +51,22 @@
 - **Owner**: Duy (`D`) for Abstract & Conclusion; Khang (`K`) / Duy (`D`) for Section IV-B.
 - **Recommended fix**: Qualify the claim accurately (e.g., *"leads in ACC and NMI across all four datasets and in ARI on ACM, DBLP, and Cora, while SGC+K-Means attains higher ARI on Wiki (12.8 vs. 11.3)"*).
 
-### [MINOR] F3 — Mixed Standard Deviation Conventions (`ddof=0` vs `ddof=1`)
+### [FIXED] F3 — Mixed Standard Deviation Conventions (`ddof=0` vs `ddof=1`)
 - **Where**: Tables V, VI, VIII use population SD (`ddof=0`, matching `runs_summary.csv`), whereas Tables VII and IX explicitly report sample SD (`ddof=1`).
 - **Owner**: Khang (`K`) / Trung (`T`).
 - **Recommended fix**: State the SD convention explicitly in the captions of Tables V, VI, and VIII (or standardize to a single convention across all tables and update captions accordingly).
 
-### [MINOR] F4 — Author Name Diacritics Inconsistency
+### [FIXED] F4 — Author Name Diacritics Inconsistency
 - **Where**: `report/main.tex:17-24` — `Lê Phúc Khang` uses Vietnamese diacritics while `Nguyen Thanh Trung` and `Nguyen Vo Tan Duy` omit diacritics.
 - **Owner**: Duy (`D`).
 - **Recommended fix**: Either use consistent ASCII (`Le Phuc Khang`, `Nguyen Thanh Trung`, `Nguyen Vo Tan Duy`) or consistent Vietnamese diacritics for all three authors.
 
-### [MINOR] F5 — E4 Notebook Path Reference
+### [FIXED] F5 — E4 Notebook Path Reference
 - **Where**: `report/sections/04_experimental_reproduction.tex:146` cites `notebooks/py/04_new_dataset.py` while E2 cites `notebooks/ipynb/02_runtime_comparison.ipynb`.
 - **Owner**: Trung (`T`) (apply when next rebuilding `Report.pdf` so `.tex` and `Report.pdf` stay in sync).
 - **Recommended fix**: Update to `notebooks/ipynb/04_new_dataset.ipynb` to match the committed Colab notebook path convention.
 
-### [MINOR] F6 — Missing IEEE Quotes on Two Bibliography Entries
+### [FIXED] F6 — Missing IEEE Quotes on Two Bibliography Entries
 - **Where**: `report/sections/06_references.tex:32-39` (`strehl2002cluster` and `hubert1985comparing`) omit ``...'' around article titles, unlike the other 6 entries.
 - **Owner**: Duy (`D`).
 - **Recommended fix**: Wrap both article titles in IEEE double quotes (` ``...'' `).

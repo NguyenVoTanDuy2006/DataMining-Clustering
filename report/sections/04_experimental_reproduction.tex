@@ -54,7 +54,7 @@ Table~\ref{tab:author-code} also includes the Wiki results for Full SAGSC.
 
 \begin{table*}[t]
 \centering
-\caption{E1 clustering quality (\%), paper / ours (mean $\pm$ std over 10 seeds). Paper values are from Table~3 of \cite{fettal2023sagsc}.}
+\caption{E1 clustering quality (\%), paper / ours (mean $\pm$ population SD over 10 seeds). Paper values are from Table~3 of \cite{fettal2023sagsc}.}
 \label{tab:e1-quality}
 \footnotesize
 \begin{tabular}{llccc}
@@ -77,14 +77,14 @@ WIKI & SAGSC & 56.0 / $43.3 \pm 1.2$ & 53.5 / $41.5 \pm 0.8$ & 34.1 / $11.3 \pm 
 \end{tabular}
 \end{table*}
 
-The reproduction is \emph{partial}. Our SAGSC reaches $83.1\%$ ACC on ACM ($-10.2$ points, $10.9\%$ relative deviation) and $89.5\%$ on DBLP ($-3.6$ points, $3.8\%$); NMI and ARI gaps are larger (ACM $-20.6$ and $-23.6$ points; DBLP $-7.9$ and $-8.1$). SAGSC leads the three selected baselines on all three datasets. Its Wiki ACC is 43.3\%, 12.7 percentage points below the paper. Graph-only SC is close to the paper on ACM and DBLP, while the feature baselines show larger quality gaps. The full per-metric deviations are in \texttt{results/tables/e1\_quality\_comparison.csv}.
+The reproduction is \emph{partial}. Our SAGSC reaches $83.1\%$ ACC on ACM ($-10.2$ points, $10.9\%$ relative deviation) and $89.5\%$ on DBLP ($-3.6$ points, $3.8\%$); NMI and ARI gaps are larger (ACM $-20.6$ and $-23.6$ points; DBLP $-7.9$ and $-8.1$). SAGSC leads the three selected baselines in ACC and NMI on all three datasets and in ARI on ACM and DBLP, while SGC+K-Means achieves higher ARI on Wiki ($12.8\%$ vs.\ $11.3\%$). Its Wiki ACC is 43.3\%, 12.7 percentage points below the paper. Graph-only SC is close to the paper on ACM and DBLP, while the feature baselines show larger quality gaps. The full per-metric deviations are in \texttt{results/tables/e1\_quality\_comparison.csv}.
 
 \subsection{Runtime Comparison (E2)}
 E2 reuses all $120$ valid \texttt{final} E1 runs without adding separate benchmark runs (see \texttt{02\_runtime\_comparison.ipynb} and \texttt{results/tables/e2\_runtime\_summary.csv}). Table~\ref{tab:e2-runtime} reports mean $\pm$ SD wall-clock CPU time in seconds over seeds $0$--$9$ alongside Paper Table~5, signed relative deviation $100\times(\text{group}-\text{paper})/\text{paper}$, and the within-machine runtime ratio relative to SAGSC.
 
 \begin{table*}[t]
 \centering
-\caption{E2 wall-clock runtime (seconds, mean $\pm$ SD over 10 seeds) reusing all 120 E1 final runs versus Paper Table~5. Ratio denotes $\text{method}/\text{SAGSC}$ on our CPU.}
+\caption{E2 wall-clock runtime (seconds, mean $\pm$ population SD over 10 seeds) reusing all 120 E1 final runs versus Paper Table~5. Ratio denotes $\text{method}/\text{SAGSC}$ on our CPU.}
 \label{tab:e2-runtime}
 \footnotesize
 \begin{tabular}{llrrrr}
@@ -143,11 +143,11 @@ AB3 & WIKI & $+6.08 \pm 1.07$ & $+3.28 \pm 0.74$ & $+9.07 \pm 0.45$ \\
 \end{table}
 
 \subsection{Evaluation on the New Dataset (E4)}
-Table~\ref{tab:e4-cora} reports the E4 evaluation on Cora ($p = 2$, $k = 7$, seeds $0$--$9$) from \texttt{notebooks/py/04\_new\_dataset.py}.
+Table~\ref{tab:e4-cora} reports the E4 evaluation on Cora ($p = 2$, $k = 7$, seeds $0$--$9$) from \texttt{notebooks/ipynb/04\_new\_dataset.ipynb}.
 
 \begin{table*}[t]
 \centering
-\caption{Clustering quality (\%) and CPU runtime (s) on Cora ($p = 2$, $k = 7$, mean $\pm$ std over 10 seeds).}
+\caption{Clustering quality (\%) and CPU runtime (s) on Cora ($p = 2$, $k = 7$, mean $\pm$ population SD over 10 seeds).}
 \label{tab:e4-cora}
 \begin{tabular}{lrrrr}
 \hline

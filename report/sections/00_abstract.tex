@@ -4,8 +4,10 @@ We independently reproduce Scalable Attributed-Graph Subspace Clustering
 clusters an implicit quadratic affinity without forming a dense
 node-by-node matrix. We compare SAGSC with feature K-Means, adjacency
 spectral clustering, and SGC followed by K-Means on ACM, DBLP, and Wiki
-using ten fixed seeds. SAGSC leads the selected baselines in ACC, NMI,
-and ARI, with mean accuracies of 83.1\%, 89.5\%, and 43.3\% respectively.
+using ten fixed seeds. SAGSC leads the selected baselines in ACC and NMI
+across all three datasets and in ARI on ACM and DBLP (mean accuracies of
+83.1\%, 89.5\%, and 43.3\% respectively), while SGC followed by K-Means
+attains higher ARI on Wiki (12.8\% vs.\ 11.3\%).
 These scores remain below the paper. In 30 paired comparisons on
 identical source files, the released implementation scores higher than
 ours on all nine dataset--metric combinations. The comparison changes
