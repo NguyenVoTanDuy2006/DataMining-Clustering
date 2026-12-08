@@ -33,8 +33,8 @@ Tổng số task: **114**, 13 Work Packages. Giờ công theo người: K 43.5h,
 ### Kiểm tra các task của Duy có hạn 04–08/12
 
 - E1 pilot chạy đủ bốn phương pháp trên ACM và Wiki với seed 0. E3 pilot chạy Full, AB1 và AB2 trên hai tập. ACM thành công cả ba cấu hình. Wiki thành công với Full và AB2. Với AB1, một hàng của ma trận đặc trưng sau lan truyền bằng 0, cho degree affinity nhỏ nhất khoảng $8{,}26\times10^{-35}$, dưới ngưỡng DL-11. JSON cục bộ nằm trong `results/raw/pilot/`. Các lượt này chạy tuần tự, một luồng BLAS/OpenMP, bật warm-up và tắt W&B trên worktree có bản SC(A) mới. Bảng kết quả final dùng các lượt chính thức riêng.
-- Đã kiểm tra end-to-end cục bộ trên đồ thị tổng hợp và ACM. Cả bốn phương pháp cho đúng số nhãn và các metric hữu hạn. SAGSC cho embedding hữu hạn. `07-06` còn chờ nghiệm thu pilot chung, xử lý Wiki AB1 theo DL-11, tích hợp notebook và W&B online (`08-03`). `09-03` chờ khóa commit/cấu hình và máy benchmark theo `08-07`.
-- `09-09` chưa có 20 run Full chính thức của ACM và Wiki khớp cấu hình. CSV chung hiện có 30 lượt DBLP và 30 lượt Cora, chưa có W&B ID. `09-06` và `09-07` chờ đối chứng Full. `10-04` chờ kết quả ghép cặp AB1, AB2 và AB3. `10-07` và `11-03` chờ phân tích sai lệch, E3 và Cora đủ kết quả. `11-04` đã có mô tả baseline và còn chờ khóa số liệu và đối chiếu kết quả (`10-06`, `10-08`).
+- Đã kiểm tra end-to-end cục bộ trên đồ thị tổng hợp và ACM. Cả bốn phương pháp cho đúng số nhãn và các metric hữu hạn. SAGSC cho embedding hữu hạn. `07-06` còn chờ nghiệm thu pilot chung, xử lý Wiki AB1 theo DL-11, và tích hợp notebook. `08-03` đã nghiệm thu đồng bộ W&B trên DBLP và Cora. `09-03` chờ khóa commit/cấu hình và máy benchmark theo `08-07`.
+- `09-09` chưa có 20 run Full chính thức của ACM và Wiki khớp cấu hình. CSV chung có 30 lượt DBLP và 30 lượt Cora, cả 60 lượt đã có W&B ID (`0386be8`). `09-06` và `09-07` chờ đối chứng Full. `10-04` chờ kết quả ghép cặp AB1, AB2 và AB3. `10-07` và `11-03` chờ phân tích sai lệch, E3 và Cora đủ kết quả. `11-04` đã có mô tả baseline và còn chờ khóa số liệu và đối chiếu kết quả (`10-06`, `10-08`).
 - `02-03` chờ runtime Colab CPU sạch để chạy E1 và ghi log. Kiểm tra cục bộ ở trên dùng runner Python.
 
 ## WP00 — Project management & scope (02–11/12)
@@ -144,7 +144,7 @@ Smoke test: `uv sync --locked` (sau khi có lockfile), `uv run python --version`
 | Done | ID | Loại | Owner | Hạn | Depends on | Effort (h) | Công việc, đầu ra và điều kiện nghiệm thu |
 |---|---|---|---|---|---|---|---|
 | [x] | 08-01 | P/H | T | 04/12 | 05-04, 05-05, 03-02 | T 0.5 | [configs/experiments.json](../configs/experiments.json) (`94651a7`). |
-| [ ] | 08-02 | H | T | 04/12 | 06-05, 06-06, 06-08, 08-01, 08-03, 08-10 | T 1 | **Partial:** [src/runner.py](../src/runner.py) và [test_runner.py](../tests/test_runner.py) đã chạy được `kmeans`, `sgc_kmeans`, `sagsc` (`c3fb868`, `010dcce`); còn chờ `SC(A)` (`06-08`). |
+| [ ] | 08-02 | H | T | 04/12 | 06-05, 06-06, 06-08, 08-01, 08-03, 08-10 | T 1 | **Partial:** [Runner](../src/runner.py) đã chạy pilot đủ bốn phương pháp trên ACM và Wiki, gồm `SC(A)` (`06-08`). Còn xác minh đường chạy từ các notebook thực nghiệm. |
 | [x] | 08-03 | B/H | T | 04/12 | 02-02, 08-10 | T 0.75 | [src/tracking.py](../src/tracking.py) và [test_tracking.py](../tests/test_tracking.py) lưu JSON nguyên tử trước upload, dựng lại CSV và đồng bộ thành công 60/60 run lên W&B (`missing_wandb_count=0`). |
 | [x] | 08-04 | H | T | 05/12 | 08-02 | T 0.5 | Quy tắc `run_key`, resume/dedupe, ghi run lỗi, tách stage `pilot`/`final` trong [src/tracking.py](../src/tracking.py) và [src/runner.py](../src/runner.py) (`94651a7`, `c3fb868`). |
 | [x] | 08-05 | P/H | T | 05/12 | 01-10, 08-02 | T 0.5 | [docs/research/runtime_protocol.md](research/runtime_protocol.md) + timer `perf_counter()` và warm-up trong `src/runner.py` (`c3fb868`). |
