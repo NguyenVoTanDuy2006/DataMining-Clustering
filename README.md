@@ -93,4 +93,4 @@ Xem [kế hoạch chuyển sang Colab](docs/plan.md#chuyển-notebook-sang-colab
 
 Phạm vi kế hoạch cập nhật gồm sáu notebook. E3 chạy trên ACM/Wiki, 10 seed cho Full và từng biến thể; Full dùng chung cho ba phép đối chiếu. Tổng dự kiến **220 run riêng biệt** cho E1/E3/E4 nếu tái sử dụng hợp lệ 20 run Full E1, hoặc **240 run** nếu phải chạy lại đối chứng; E2 phân tích runtime từ E1. Pilot, warm-up và các lần kiểm tra chạy lại tính riêng. Trạng thái xác nhận của cả nhóm nằm trong hồ sơ đăng ký.
 
-**W&B project:** `hcmus-dm-sagsc` (chưa đồng bộ online — cần `wandb login` và public project).
+**W&B project:** [sagsc-clustering-reproduction](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`entity: lekhangphuc24127180-hcmus`).

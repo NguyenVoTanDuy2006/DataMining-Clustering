@@ -245,10 +245,31 @@ def rebuild_csv_summary(
     return target
 
 
+DEFAULT_WANDB_ENTITY = "lekhangphuc24127180-hcmus"
+DEFAULT_WANDB_PROJECT = "sagsc-clustering-reproduction"
+
+
+def load_dotenv_if_present(path: str | Path = ".env") -> None:
+    """Nạp các biến môi trường từ ``.env`` cục bộ nếu tồn tại (không ghi đè env sẵn có)."""
+    env_path = Path(path)
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and value and not os.environ.get(key):
+            os.environ[key] = value
+
+
 def log_to_wandb(
     record: Mapping[str, Any],
     *,
-    project: str = "hcmus-dm-sagsc",
+    project: str | None = None,
+    entity: str | None = None,
     mode: str = "offline",
 ) -> tuple[str | None, str | None]:
     """Đồng bộ bản ghi sang W&B sau khi đã lưu cục bộ.
@@ -258,12 +279,25 @@ def log_to_wandb(
     """
     if mode == "disabled":
         return None, None
+    load_dotenv_if_present()
+    resolved_project = project or os.environ.get("WANDB_PROJECT") or DEFAULT_WANDB_PROJECT
+    resolved_entity = entity or os.environ.get("WANDB_ENTITY") or DEFAULT_WANDB_ENTITY
     try:
         import wandb
 
         run = wandb.init(
-            project=project,
+            entity=resolved_entity,
+            project=resolved_project,
             name=str(record["run_key"]),
+            group=f"{record.get('experiment')}_{record.get('dataset')}",
+            job_type=str(record.get("stage", "final")),
+            tags=[
+                str(record.get("experiment", "")),
+                str(record.get("dataset", "")),
+                str(record.get("method", "")),
+                str(record.get("variant", "")),
+                str(record.get("stage", "")),
+            ],
             mode=mode,
             config={
                 key: record.get(key)
@@ -436,14 +470,55 @@ def audit_runs(
     }
 
 
+def sync_raw_runs_to_wandb(
+    *,
+    raw_dir: str | Path = "results/raw",
+    csv_path: str | Path = "results/tables/runs_summary.csv",
+    stage: str = "final",
+    project: str | None = None,
+    entity: str | None = None,
+    mode: str = "online",
+) -> tuple[int, int]:
+    """Đồng bộ các run đã lưu cục bộ nhưng chưa có ``wandb_id`` lên W&B và dựng lại CSV."""
+    runs = load_runs(raw_dir, stage=stage, status="succeeded")
+    synced = 0
+    failed = 0
+    for rec in runs:
+        if rec.get("wandb_id"):
+            continue
+        run_id, err = log_to_wandb(rec, project=project, entity=entity, mode=mode)
+        rec["wandb_id"] = run_id
+        rec["wandb_error"] = err
+        save_run(rec, out_dir=raw_dir)
+        if run_id:
+            synced += 1
+        else:
+            failed += 1
+    if stage == "final":
+        rebuild_csv_summary(out_dir=raw_dir, csv_path=csv_path, stage="final")
+    return synced, failed
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Audit SAGSC experiment artifacts.")
+    parser = argparse.ArgumentParser(description="Audit and sync SAGSC experiment artifacts.")
     parser.add_argument("--audit", action="store_true", help="Run completeness & integrity audit.")
+    parser.add_argument("--sync-raw", action="store_true", help="Sync local raw runs missing wandb_id to W&B.")
     parser.add_argument("--source", choices=["raw", "csv"], default="csv")
     parser.add_argument("--raw-dir", default="results/raw")
     parser.add_argument("--csv-path", default="results/tables/runs_summary.csv")
+    parser.add_argument("--wandb-mode", choices=["online", "offline"], default="online")
     parser.add_argument("--include-e3-full", action="store_true")
     args = parser.parse_args(argv)
+
+    if args.sync_raw:
+        synced, failed = sync_raw_runs_to_wandb(
+            raw_dir=args.raw_dir,
+            csv_path=args.csv_path,
+            stage="final",
+            mode=args.wandb_mode,
+        )
+        print(f"Synced {synced} runs to W&B ({failed} failed).")
+        return 0 if failed == 0 else 1
 
     if not args.audit:
         parser.print_help()
