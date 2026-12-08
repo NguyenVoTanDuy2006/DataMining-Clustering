@@ -35,6 +35,7 @@
     <label>Phạm vi <select id="scope">
       <option value="direct">Trực tiếp</option><option value="before">Toàn bộ việc cần trước</option>
       <option value="after">Toàn bộ việc bị ảnh hưởng</option>
+      <option value="all">Toàn bộ đồ thị</option>
     </select></label>
   </div>
   <p><small>Mũi tên đi từ việc cần làm trước đến việc phụ thuộc. Bộ lọc áp dụng cho danh sách task đang chọn.</small></p>
@@ -99,12 +100,12 @@
     graph.replaceChildren();
     const task = byId.get(select.value);
     get("detail").hidden = !task;
-    if (!task) return;
-    const root = task.id;
+    const scope = get("scope").value;
+    if (!task && scope !== "all") return;
+    const root = task?.id;
     const parents = id => byId.get(id).parents;
     const children = id => next.get(id);
-    const scope = get("scope").value;
-    const ids = new Set([root, ...(scope === "direct"
+    const ids = scope === "all" ? new Set(byId.keys()) : new Set([root, ...(scope === "direct"
       ? [...parents(root), ...children(root)]
       : reachable(root, scope === "before" ? parents : children))]);
     const levels = new Map();
@@ -124,7 +125,8 @@
       rows.set(column, row + 1);
     }
     const svg = svgNode("svg", { width: Math.max(340, 132 * rows.size + 16),
-      height: 46 * Math.max(...rows.values()) + 16, "aria-label": "Đồ thị task " + root });
+      height: 46 * Math.max(...rows.values()) + 16,
+      "aria-label": scope === "all" ? "Toàn bộ đồ thị task" : "Đồ thị task " + root });
     const defs = svgNode("defs", {});
     const arrow = svgNode("marker", { id: "arrow", viewBox: "0 0 10 10",
       refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" });
@@ -158,6 +160,7 @@
       svg.append(box);
     }
     graph.append(svg);
+    if (!task) return;
     const waiting = missing(task);
     get("title").textContent = root + " · " + task.status;
     get("meta").textContent = (owners[task.owner] || task.owner) + " · Hạn " + task.deadline +
