@@ -1,0 +1,69 @@
+{
+  "acc": 0.8949963026867144,
+  "ari": 0.7501541389662998,
+  "b": 0.7071067811865475,
+  "checksum": "4980c995e68c3f61781106124c1eb08f02e3058865fa3cf5e4c2e0afe5c931d3",
+  "commit": "9baadcbc14bd3984dc92ded0f3a08198086045c912fa8d555fe15bccd833f5d5",
+  "dataset": "dblp",
+  "environment": {
+    "blas_threads": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas"
+      }
+    ],
+    "commit": "9baadcbc14bd3984dc92ded0f3a08198086045c912fa8d555fe15bccd833f5d5",
+    "env_thread_vars": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "git_dirty": false,
+    "hardware": {
+      "cpu_count_logical": 2,
+      "cpu_count_physical": 1,
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "ram_total_gb": 12.67
+    },
+    "libraries": {
+      "numpy": "2.4.6",
+      "scikit_learn": "1.6.1",
+      "scipy": "1.16.3"
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "error_message": null,
+  "experiment": "E1",
+  "graph_normalization": "symmetric",
+  "k": 4,
+  "method": "sagsc",
+  "n_init": 20,
+  "nmi": 0.7024018263039575,
+  "normalize_affinity": true,
+  "p": 2,
+  "preprocessing_version": "1.0",
+  "run_key": "E1_final_dblp_sagsc_full_s1_463198bd6a2c",
+  "runtime_s": 2.399990253000169,
+  "seed": 1,
+  "solver": "scipy_propack_or_numpy_dense_le_64",
+  "source_id": "E1_final_dblp_sagsc_full_s1_463198bd6a2c",
+  "stage": "final",
+  "status": "succeeded",
+  "timestamp_utc": "2026-12-08T13:44:58.526077+00:00",
+  "variant": "full",
+  "wandb_error": null,
+  "wandb_id": "si4xzjrn"
+}
