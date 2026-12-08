@@ -76,8 +76,36 @@ DBLP & SAGSC           & 93.1 / $89.5 \pm 0.0$ & 78.1 / $70.2 \pm 0.0$ & 83.2 / 
 The reproduction is \emph{partial}. Our SAGSC reaches $83.1\%$ ACC on ACM ($-10.2$ points, $10.9\%$ relative deviation) and $89.5\%$ on DBLP ($-3.6$ points, $3.8\%$); NMI and ARI gaps are larger (ACM $-20.6$ and $-23.6$ points; DBLP $-7.9$ and $-8.1$). The ranking of methods is preserved: SAGSC is best on ACM for all three metrics and on DBLP, and it is faster than K-Means($X$) and SGC+K-Means. Graph-only SC($A$) matches the paper closely ($-1.2$ ACC points on ACM, $-2.6$ on DBLP), whereas the baselines that use features are far below it (K-Means($X$): $-20.8$ and $-29.2$ ACC points; SGC+K-Means: $-12.7$ and $-15.2$).
 
 \subsection{Runtime Comparison (E2)}
-E2 reuses the valid \texttt{final} runs of E1 without introducing separate benchmark runs (see \texttt{notebooks/ipynb/02\_runtime\_comparison.ipynb}). Because Table~5 of the paper measures TensorFlow GPU execution whereas our implementation runs on CPU with SciPy/scikit-learn and PROPACK SVD, absolute seconds are not directly comparable; analysis focuses on within-machine relative speedups. Across all four methods on DBLP (10 seeds), CPU runtimes are $2.944 \pm 0.059$\,s for \texttt{kmeans}, $2.852 \pm 0.051$\,s for \texttt{sc}, $3.347 \pm 0.040$\,s for \texttt{sgc\_kmeans} ($p = 2$), and $0.971 \pm 0.055$\,s for \texttt{sagsc} ($p = 2$)---making \texttt{sagsc} $2.9\times$--$3.4\times$ faster than every baseline on DBLP.
-% [PENDING: Complete E2 table and speedup analysis once ACM and Wiki E1 runs (remaining 80/120) are merged.]
+E2 reuses all $120$ valid \texttt{final} E1 runs without adding separate benchmark runs (see \texttt{notebooks/ipynb/02\_runtime\_comparison.ipynb} and \texttt{results/tables/e2\_runtime\_summary.csv}). Table~\ref{tab:e2-runtime} reports mean $\pm$ SD wall-clock CPU time in seconds over seeds $0$--$9$ alongside Paper Table~5, signed relative deviation $100\times(\text{group}-\text{paper})/\text{paper}$, and the within-machine runtime ratio relative to SAGSC.
+
+\begin{table}[t]
+\centering
+\caption{E2 wall-clock runtime (seconds, mean $\pm$ SD over 10 seeds) reusing all 120 E1 final runs versus Paper Table~5. Ratio denotes $\text{method}/\text{SAGSC}$ on our CPU.}
+\label{tab:e2-runtime}
+\footnotesize
+\begin{tabular}{llrrrr}
+\hline
+Data & Method & Paper (s) & Ours (s) & Rel.\ Dev.\ (\%) & Ratio \\
+\hline
+ACM  & K-Means ($X$)  & $4.29 \pm 0.70$ & $5.972 \pm 0.904$ & $+39.2$ & $16.43\times$ \\
+     & SC ($A$)       & $2.15 \pm 0.32$ & $0.674 \pm 0.243$ & $-68.7$ & $1.85\times$ \\
+     & SGC + K-Means  & $0.56 \pm 0.13$ & $5.654 \pm 0.970$ & $+909.6$ & $15.56\times$ \\
+     & SAGSC          & $\mathbf{0.40 \pm 0.05}$ & $\mathbf{0.363 \pm 0.025}$ & $-9.2$ & $1.00\times$ \\
+\hline
+DBLP & K-Means ($X$)  & $6.05 \pm 0.70$ & $\mathbf{2.001 \pm 0.439}$ & $-66.9$ & $0.72\times$ \\
+     & SC ($A$)       & $18.54 \pm 1.30$ & $7.928 \pm 0.540$ & $-57.2$ & $2.86\times$ \\
+     & SGC + K-Means  & $0.19 \pm 0.04$ & $3.529 \pm 0.552$ & $+1757.2$ & $1.27\times$ \\
+     & SAGSC          & $\mathbf{0.18 \pm 0.05}$ & $2.769 \pm 0.659$ & $+1438.5$ & $1.00\times$ \\
+\hline
+Wiki & K-Means ($X$)  & $24.25 \pm 0.30$ & $27.278 \pm 0.659$ & $+12.5$ & $11.54\times$ \\
+     & SC ($A$)       & $2.86 \pm 0.44$ & $\mathbf{0.986 \pm 0.197}$ & $-65.5$ & $0.42\times$ \\
+     & SGC + K-Means  & $1.68 \pm 0.14$ & $29.734 \pm 2.565$ & $+1669.9$ & $12.58\times$ \\
+     & SAGSC          & $\mathbf{1.07 \pm 0.09}$ & $2.364 \pm 0.191$ & $+120.9$ & $1.00\times$ \\
+\hline
+\end{tabular}
+\end{table}
+
+On high-dimensional feature graphs where $d \gg k$, SAGSC delivers large within-machine speedups over feature-space K-Means baselines: $16.4\times$ faster than K-Means($X$) and $15.6\times$ faster than SGC+K-Means on ACM ($0.363$\,s vs.\ $5.972$\,s and $5.654$\,s), and $11.5\times$--$12.6\times$ faster on Wiki ($2.364$\,s vs.\ $27.278$\,s and $29.734$\,s), because K-Means runs on the $k$-dimensional spectral embedding $Z$ rather than $d$-dimensional features. On DBLP ($d = 334$, $|E| = 2.50\text{M}$), SAGSC ($2.769$\,s) remains $2.86\times$ faster than SC($A$) ($7.928$\,s) and $1.27\times$ faster than SGC+K-Means ($3.529$\,s), while feature-only K-Means($X$) ($2.001$\,s) is slightly faster because it skips sparse propagation over $2.50\text{M}$ edges. \emph{Comparability limits:} Paper Table~5 runs on TensorFlow with a $12$\,GB GPU and randomized SVD, whereas our runs execute on CPU with SciPy PROPACK SVD and scikit-learn Lloyd K-Means (\texttt{n\_init=20}), and ACM/DBLP versus Wiki were measured across team machines. Absolute seconds and large relative deviations (notably on SGC+K-Means and DBLP SAGSC) therefore reflect hardware, framework, and solver differences rather than asymptotic contradiction; valid conclusions are restricted to within-dataset comparisons.
 
 \subsection{Ablation Study (E3)}
 \subsubsection{Kernel-Bias Ablation (AB1)}
