@@ -4,16 +4,20 @@ Bảng final của nhóm nằm trong `tables/`. Notebook có output và log ki�
 
 ## Kết quả final
 
-Tại bản mã nguồn `61ad6a3`, CSV có **140 lượt final thành công**. E2 dùng lại kết quả E1 để tính runtime.
+CSV có **230 lượt final thành công**. Đợt Colab CPU tại SHA `9baadcb` bổ sung E1 Wiki, Full ACM đối chứng, AB1 và AB2. Mười lượt AB3 Wiki chạy lại cùng SHA thay thế các bản ghi Wiki cũ trong bảng final. [Đợt E1/AB1/AB2](evidence/colab_cpu/duy-final/summary.json) · [Đợt AB3 Wiki](evidence/colab_cpu/ab3-wiki-final/summary.json) · [CSV AB3 Wiki trước khi chạy lại](evidence/colab_cpu/ab3-wiki-final/ab3_wiki_previous_sha.csv)
 
 | Thực nghiệm | Kết quả có trong CSV | Còn thiếu |
 | --- | --- | --- |
-| E1 | 40 lượt ACM và 40 lượt DBLP | 40 lượt Wiki |
-| E2 | Runtime từ 80 lượt E1 | Runtime Wiki để hoàn thiện so sánh |
-| E3 | 10 lượt AB3 ACM và 10 lượt AB3 Wiki | AB1 và AB2 final, cùng Full Wiki để ghép cặp |
+| E1 | 120 lượt trên ACM, DBLP và Wiki | Đủ bốn phương pháp và 10 seed trên từng bộ |
+| E2 | Runtime từ 120 lượt E1 | Kiểm tra môi trường trước khi so trực tiếp thời gian giữa các lượt |
+| E3 | 20 lượt mỗi biến thể AB1, AB2 và AB3, cùng 10 Full ACM bổ sung | Đủ 10 cặp với Full trên từng bộ cho cả ba biến thể |
 | E4 | 40 lượt Cora | Đã đủ bốn phương pháp, mỗi phương pháp 10 seed |
 
-CSV lưu `stage`, `run_key`, checksum dữ liệu, commit, cấu hình, seed và W&B ID theo từng lượt. Các ID mới của ACM và AB3 là ID offline theo ghi nhận của Khang. [CSV final](tables/runs_summary.csv) · [Ghi chú đồng bộ W&B](../docs/checklist_Khang.md)
+CSV lưu `stage`, `run_key`, checksum dữ liệu, commit, cấu hình, seed và W&B ID theo từng lượt. Đợt 90 lượt mới ghi W&B offline. Các lượt ACM và AB3 từ đợt của Khang cũng có ID offline theo checklist. [CSV final](tables/runs_summary.csv) · [Ghi chú đồng bộ W&B](../docs/checklist_Khang.md)
+
+## Kết quả ghép cặp E3
+
+Chênh lệch là biến thể trừ Full, tính bằng điểm phần trăm và lấy trung bình trên 10 seed ghép cặp cho từng bộ. AB1 bỏ bias cho kết quả dương ở cả ba metric trên ACM. Trên Wiki, NMI tăng nhưng ACC và ARI giảm. AB2 bỏ chuẩn hóa affinity cho chênh lệch trung bình gần 0 ở cả hai bộ. AB3 đổi sang random walk có chênh lệch trung bình nhỏ trên ACM, trong khi cả ba metric đều tăng trên Wiki. Mỗi cặp dùng cùng SHA. Riêng AB3 ACM giữ các cặp gốc ở `da524e0`, còn AB3 Wiki dùng `9baadcb`. [Từng seed](tables/e3_paired_deltas.csv) · [Trung bình và độ lệch chuẩn mẫu](tables/e3_paired_summary.csv) · [Biểu đồ](figures/e3_paired_deltas.png)
 
 ## Bằng chứng chạy trên Colab CPU
 
