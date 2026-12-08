@@ -6,7 +6,7 @@
 
 | Thành viên | MSSV | Phần việc chính |
 | --- | --- | --- |
-| Khang | Chưa điền | Graph smoothing, SVD, model và chất lượng phân cụm |
+| Khang | 24127180  | Graph smoothing, SVD, model và chất lượng phân cụm |
 | Trung | Chưa điền | Dữ liệu, metrics, tracking, runtime và dataset mới |
 | Duy | Chưa điền | Kernel, spectral embedding, baselines, ablation và tích hợp báo cáo |
 
@@ -80,12 +80,12 @@ Xem [kế hoạch chuyển sang Colab](docs/plan.md#chuyển-notebook-sang-colab
 
 | Thực nghiệm | Notebook | Colab | W&B run |
 | --- | --- | --- | --- |
-| E1 — Chất lượng trên ACM, DBLP, Wiki | [01_main_quality.ipynb](notebooks/ipynb/01_main_quality.ipynb) | Chưa có link | Đã hoàn tất 40/40 run DBLP (`kmeans`, `sc`, `sgc_kmeans`, `sagsc`) trên W&B; chờ ACM & Wiki |
-| E2 — So sánh thời gian | [02_runtime_comparison.ipynb](notebooks/ipynb/02_runtime_comparison.ipynb) | Chưa có link | Tái dùng E1 (đã có 40/120 run có `wandb_id`) |
+| E1 — Chất lượng trên ACM, DBLP, Wiki | [01_main_quality.ipynb](notebooks/ipynb/01_main_quality.ipynb) | Chưa có link | Đã hoàn tất 40/40 run DBLP (`kmeans`, `sc`, `sgc_kmeans`, `sagsc`) trên W&B; 40/40 run ACM đã chạy (offline, **chưa sync W&B**); chờ Wiki |
+| E2 — So sánh thời gian | [02_runtime_comparison.ipynb](notebooks/ipynb/02_runtime_comparison.ipynb) | Chưa có link | Tái dùng E1 (đã có 80/120 run; chờ Wiki) |
 | E3 / AB1 — Bỏ bias kernel | [03_kernel_ablation.ipynb](notebooks/ipynb/03_kernel_ablation.ipynb) | Chưa có link | Chưa chạy |
 | E4 — Đánh giá trên Cora | [04_new_dataset.ipynb](notebooks/ipynb/04_new_dataset.ipynb) | Chưa có link | Đã hoàn tất 40/40 run Cora (`kmeans`, `sc`, `sgc_kmeans`, `sagsc`) trên W&B |
 | E3 / AB2 — Bỏ chuẩn hóa degree affinity | [05_affinity_normalization_ablation.ipynb](notebooks/ipynb/05_affinity_normalization_ablation.ipynb) | Chưa có link | Chưa chạy |
-| E3 / AB3 — Symmetric so với random-walk normalization | [06_graph_normalization_ablation.ipynb](notebooks/ipynb/06_graph_normalization_ablation.ipynb) | Chưa có link | Chưa chạy |
+| E3 / AB3 — Symmetric so với random-walk normalization | [06_graph_normalization_ablation.ipynb](notebooks/ipynb/06_graph_normalization_ablation.ipynb) | Chưa có link | 20/20 run AB3 đã chạy (ACM + Wiki, offline, **chưa sync W&B**); chỉ ghép cặp được trên ACM, chờ Full Wiki |
 
 Phạm vi kế hoạch cập nhật gồm sáu notebook. E3 chạy trên ACM/Wiki, 10 seed cho Full và từng biến thể; Full dùng chung cho ba phép đối chiếu. Tổng dự kiến **220 run riêng biệt** cho E1/E3/E4 nếu tái sử dụng hợp lệ 20 run Full E1, hoặc **240 run** nếu phải chạy lại đối chứng; E2 phân tích runtime từ E1. Pilot, warm-up và các lần kiểm tra chạy lại tính riêng. Trạng thái xác nhận của cả nhóm nằm trong hồ sơ đăng ký.
 
