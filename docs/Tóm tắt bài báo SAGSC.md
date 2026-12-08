@@ -10,7 +10,7 @@ Thông tin bài báo
 | Ngày công bố | 26/06/2023                                                 |
 | Lĩnh vực     | Graph Clustering, Subspace Clustering, Spectral Clustering |
 
-[Paper gốc – PDF](https://ojs.aaai.org/index.php/AAAI/article/download/25918/25690?utm_source=chatgpt.com) · [Official GitHub](https://github.com/chakib401/SAGSC?utm_source=chatgpt.com)
+[Paper gốc – PDF](https://ojs.aaai.org/index.php/AAAI/article/download/25918/25690) · [Official GitHub](https://github.com/chakib401/SAGSC)
 
 ## 1. Abstract – Tóm tắt nghiên cứu
 

@@ -38,13 +38,14 @@ All runs are orchestrated by \texttt{src/runner.py} using \texttt{configs/experi
 
 \subsection{Main Clustering-Quality Results (E1)}
 % TODO: Compare reproduced results with paper values and report mean and standard deviation.
-% Preliminary DBLP baselines recorded in results/tables/trung_baselines_summary.csv (10 seeds):
-% kmeans: ACC 38.7 +/- 0.4, NMI 11.6 +/- 0.4, ARI 7.0 +/- 0.3
-% sgc_kmeans (p=2): ACC 73.6 +/- 0.0, NMI 55.3 +/- 0.0, ARI 55.0 +/- 0.0
-% [PENDING: DBLP SC & SAGSC; ACM and Wiki E1 runs from Khang/Duy]
+% Preliminary DBLP results recorded in results/tables/trung_baselines_summary.csv (10 seeds):
+% kmeans:     ACC 38.7 +/- 0.4, NMI 11.6 +/- 0.4, ARI 7.0 +/- 0.3
+% sgc_kmeans: ACC 73.6 +/- 0.0, NMI 55.3 +/- 0.0, ARI 55.0 +/- 0.0
+% sagsc:      ACC 89.5 +/- 0.0, NMI 70.2 +/- 0.0, ARI 75.1 +/- 0.0
+% [PENDING: DBLP SC; ACM and Wiki E1 runs from Khang/Duy]
 
 \subsection{Runtime Comparison (E2)}
-E2 reuses the valid \texttt{final} runs of E1 without introducing separate benchmark runs (see \texttt{notebooks/02\_runtime\_comparison.py}). Because Table~5 of the paper measures TensorFlow GPU execution whereas our implementation runs on CPU with SciPy/scikit-learn and PROPACK SVD, absolute seconds are not directly comparable; analysis focuses on within-machine relative speedups. Preliminary DBLP CPU runtimes over 10 seeds are $2.944 \pm 0.059$\,s for \texttt{kmeans} and $3.347 \pm 0.040$\,s for \texttt{sgc\_kmeans} ($p = 2$).
+E2 reuses the valid \texttt{final} runs of E1 without introducing separate benchmark runs (see \texttt{notebooks/02\_runtime\_comparison.py}). Because Table~5 of the paper measures TensorFlow GPU execution whereas our implementation runs on CPU with SciPy/scikit-learn and PROPACK SVD, absolute seconds are not directly comparable; analysis focuses on within-machine relative speedups. On DBLP (10 seeds), CPU runtimes are $2.944 \pm 0.059$\,s for \texttt{kmeans}, $3.347 \pm 0.040$\,s for \texttt{sgc\_kmeans} ($p = 2$), and $0.971 \pm 0.055$\,s for \texttt{sagsc} ($p = 2$)---a $3.0\times$ speedup over \texttt{kmeans} and $3.4\times$ over \texttt{sgc\_kmeans}.
 % [PENDING: Complete E2 table and speedup analysis once all 120 E1 runs (ACM, DBLP, Wiki x 4 methods) are merged.]
 
 \subsection{Ablation Study (E3)}
@@ -71,12 +72,12 @@ Method & ACC (\%) & NMI (\%) & ARI (\%) & Time (s) \\
 K-Means ($X$) & $34.7 \pm 2.2$ & $16.7 \pm 1.9$ & $9.5 \pm 1.1$ & $4.248 \pm 0.270$ \\
 SGC + K-Means ($A, X$) & $58.0 \pm 4.3$ & $48.1 \pm 1.8$ & $35.5 \pm 4.0$ & $4.692 \pm 0.260$ \\
 SC ($A$) & \multicolumn{4}{c}{\textit{[PENDING: Duy \texttt{spectral\_graph}]}} \\
-SAGSC ($A, X$) & \multicolumn{4}{c}{\textit{[PENDING: Khang \texttt{model.py} + Duy \texttt{kernel}/\texttt{spectral}]}} \\
+SAGSC ($A, X$) & $\mathbf{64.9 \pm 0.0}$ & $\mathbf{49.3 \pm 0.0}$ & $\mathbf{39.8 \pm 0.1}$ & $\mathbf{0.312 \pm 0.046}$ \\
 \hline
 \end{tabular}
 \end{table}
 
-Preliminary observations from the completed baselines: (1) two-hop graph propagation raises Cora performance substantially over feature-only K-Means (+23.3 pp ACC, +31.4 pp NMI, +26.0 pp ARI) for only $\sim 0.44$\,s of additional CPU time; (2) seed variance is markedly higher on Cora ($\pm 4.3\%$ ACC) than on DBLP ($\pm 0.0\%$ ACC) due to Cora's sparser edge structure ($5{,}278$ edges) and higher class imbalance ($4.54$). Generalization remains bounded because Cora is still a homophilic citation network; final conclusions await the pending SC and SAGSC runs.
+Observations from the completed runs: (1) SAGSC achieves the highest clustering quality across all three metrics ($64.9\%$ ACC, $49.3\%$ NMI, $39.8\%$ ARI) while running $13.6\times$ faster than feature-only K-Means ($4.248$\,s) and $15.0\times$ faster than SGC+K-Means ($4.692$\,s), because K-Means operates on the $7$-dimensional spectral embedding $Z$ rather than $1{,}433$ features; (2) SAGSC eliminates the high seed sensitivity seen in SGC+K-Means on sparse Cora ($\pm 0.0\%$ vs.\ $\pm 4.3\%$ ACC). Generalization remains bounded because Cora is still a homophilic citation network; final four-way comparison awaits the pending SC runs.
 
 \subsection{Comparison with the Paper and Author Code}
 % TODO: Keep paper, author-code, and group results distinct and traceable.

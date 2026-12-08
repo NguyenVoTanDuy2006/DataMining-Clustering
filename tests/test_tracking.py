@@ -9,8 +9,11 @@ from pathlib import Path
 import pytest
 
 from tracking import (
+    audit_runs,
     collect_environment,
+    expected_run_specs,
     load_runs,
+    load_runs_from_csv,
     log_to_wandb,
     make_run_key,
     rebuild_csv_summary,
@@ -179,3 +182,46 @@ def test_log_to_wandb_disabled_returns_none():
     run_id, err = log_to_wandb(_sample_record(), mode="disabled")
     assert run_id is None
     assert err is None
+
+
+def test_expected_run_specs_counts_220_and_240():
+    assert len(expected_run_specs(include_e3_full=False)) == 220
+    assert len(expected_run_specs(include_e3_full=True)) == 240
+
+
+def test_audit_runs_detects_missing_duplicates_failures_wandb_and_checksum():
+    manifest = json.loads(Path("configs/datasets_manifest.json").read_text(encoding="utf-8"))["datasets"]
+    dblp_sha = manifest["dblp"]["file_sha256"]
+
+    rec_ok = _sample_record(checksum=dblp_sha, wandb_id="wb_001")
+    rec_dup = _sample_record(run_key="dup_key", checksum=dblp_sha, wandb_id=None)
+    rec_bad_sha = _sample_record(
+        run_key="bad_sha_key", seed=1, checksum="wrong_sha", wandb_id="wb_002"
+    )
+    rec_fail = _sample_record(
+        run_key="fail_key",
+        seed=2,
+        checksum=dblp_sha,
+        status="failed",
+        error_message="boom",
+    )
+
+    report = audit_runs([rec_ok, rec_dup, rec_bad_sha, rec_fail])
+    assert report["expected_count"] == 220
+    assert report["succeeded_expected_count"] == 2
+    assert report["missing_count"] == 218
+    assert report["duplicate_count"] == 1
+    assert report["failed_count"] == 1
+    assert report["missing_wandb_count"] == 1
+    assert report["checksum_mismatch_count"] == 1
+    assert report["passed"] is False
+
+
+def test_audit_runs_on_tracked_csv_has_no_duplicates_failures_or_checksum_errors():
+    records = load_runs_from_csv("results/tables/runs_summary.csv", stage="final")
+    report = audit_runs(records)
+    assert report["expected_count"] == 220
+    assert report["succeeded_expected_count"] >= 60
+    assert report["duplicate_count"] == 0
+    assert report["failed_count"] == 0
+    assert report["checksum_mismatch_count"] == 0

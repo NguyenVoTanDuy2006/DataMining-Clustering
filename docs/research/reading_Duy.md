@@ -43,6 +43,8 @@ Paper không ghi rõ chỉ số của chuẩn trong công thức (5). Cách hi�
 
 Với Q = Φ(U) ∈ Rⁿˣᵐ, paper dùng M = QQᵀ; một dạng kernel được nêu là mᵢⱼ = (cᵢⱼ + b)². Khi b = 0, M = C ∘ C. Quadratic feature map có m = (k + 1)(k + 2)/2 chiều. (p. 7562)
 
+Khai triển $(x^\top y+b)^2$ cho bốn nhóm hạng tử: $\sum_i x_i^2 y_i^2$, $2\sum_{i<j}x_i x_j y_i y_j$, $2b\sum_i x_i y_i$ và $b^2$. Vì vậy, feature map dùng các cột $x_i^2$, $\sqrt{2}x_i x_j$, $\sqrt{2b}x_i$ và $b$. Eq. (8) như in thiếu hai hệ số căn. Ví dụ, với $x=(1,2)$ và $y=(3,4)$, phần bậc hai của tích vô hướng trong không gian mới là $9+48+64=121$. Phần tuyến tính và hằng cộng thêm $22b+b^2$, đúng bằng khai triển $(11+b)^2$.
+
 Không cần tạo M để tính degree:
 
     r = Qᵀ1,   d = Qr = M1,   Q̂ = D⁻¹ᐟ²Q.

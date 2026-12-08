@@ -11,6 +11,8 @@ Thiết kế theo ``docs/research/method_spec.md`` mục 6 và checklist ``08-03
 
 from __future__ import annotations
 
+import argparse
+from collections import Counter
 import csv
 from datetime import datetime, timezone
 import hashlib
@@ -19,7 +21,7 @@ import os
 from pathlib import Path
 import platform
 import subprocess
-from typing import Any, Mapping
+from typing import Any, Iterable, Mapping
 
 import numpy as np
 import psutil
@@ -297,3 +299,178 @@ def log_to_wandb(
         return run_id, None
     except Exception as exc:
         return None, str(exc)
+
+
+def load_runs_from_csv(
+    csv_path: str | Path = "results/tables/runs_summary.csv",
+    *,
+    stage: str | None = None,
+    status: str | None = None,
+) -> list[dict[str, Any]]:
+    """Đọc các bản ghi từ CSV tổng hợp (phục vụ audit khi chưa có ``results/raw/``)."""
+    path = Path(csv_path)
+    if not path.exists():
+        return []
+    records: list[dict[str, Any]] = []
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if stage is not None and row.get("stage") != stage:
+                continue
+            if status is not None and row.get("status") != status:
+                continue
+            normalized = {k: (None if v == "" else v) for k, v in row.items()}
+            if normalized.get("seed") is not None:
+                normalized["seed"] = int(normalized["seed"])
+            records.append(normalized)
+    return records
+
+
+def expected_run_specs(
+    config_path: str | Path = "configs/experiments.json",
+    *,
+    include_e3_full: bool = False,
+) -> list[tuple[str, str, str, str, int]]:
+    """Sinh danh sách đầy đủ các tổ hợp ``(experiment, dataset, method, variant, seed)`` dự kiến.
+
+    Mặc định ``include_e3_full=False`` cho đúng **220** run (E1: 120, E3 mới: 60, E4: 40);
+    đặt ``True`` nếu chạy riêng 20 run Full đối chứng cho E3 (tổng **240** run).
+    """
+    cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    seeds = [int(s) for s in cfg["seeds"]]
+    specs: list[tuple[str, str, str, str, int]] = []
+    for exp_name, exp_cfg in cfg["experiments"].items():
+        if "reuse_from" in exp_cfg:
+            continue
+        variants = list(exp_cfg["variants"])
+        if exp_name == "E3" and not include_e3_full:
+            variants = [v for v in variants if v != "full"]
+        for ds in exp_cfg["datasets"]:
+            for method in exp_cfg["methods"]:
+                for variant in variants:
+                    for seed in seeds:
+                        specs.append((exp_name, ds.lower(), method, variant, seed))
+    return specs
+
+
+def audit_runs(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    config_path: str | Path = "configs/experiments.json",
+    manifest_path: str | Path = "configs/datasets_manifest.json",
+    include_e3_full: bool = False,
+) -> dict[str, Any]:
+    """Kiểm toán tổ hợp run final: phát hiện thiếu, trùng, lỗi, thiếu W&B ID và sai checksum."""
+    expected = expected_run_specs(config_path, include_e3_full=include_e3_full)
+    expected_set = set(expected)
+
+    manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))["datasets"]
+    expected_checksums = {
+        ds: entry.get("file_sha256") if isinstance(entry.get("file_sha256"), str) else entry.get("combined_sha256")
+        for ds, entry in manifest.items()
+    }
+
+    succeeded_counts: Counter[tuple[str, str, str, str, int]] = Counter()
+    failed_runs: list[dict[str, Any]] = []
+    missing_wandb_ids: list[str] = []
+    checksum_mismatches: list[dict[str, Any]] = []
+
+    for rec in records:
+        if rec.get("stage") != "final":
+            continue
+        ds = str(rec.get("dataset", "")).lower()
+        combo = (
+            str(rec.get("experiment", "")),
+            ds,
+            str(rec.get("method", "")),
+            str(rec.get("variant", "")),
+            int(rec["seed"]),
+        )
+        expected_sha = expected_checksums.get(ds)
+        if expected_sha and rec.get("checksum") != expected_sha:
+            checksum_mismatches.append(
+                {
+                    "run_key": rec.get("run_key"),
+                    "dataset": ds,
+                    "expected": expected_sha,
+                    "actual": rec.get("checksum"),
+                }
+            )
+        if rec.get("status") == "succeeded":
+            succeeded_counts[combo] += 1
+            if not rec.get("wandb_id"):
+                missing_wandb_ids.append(str(rec.get("run_key")))
+        else:
+            failed_runs.append(
+                {
+                    "run_key": rec.get("run_key"),
+                    "combo": combo,
+                    "status": rec.get("status"),
+                    "error_message": rec.get("error_message"),
+                }
+            )
+
+    missing = [combo for combo in expected if succeeded_counts[combo] == 0]
+    duplicates = [combo for combo, count in sorted(succeeded_counts.items()) if count > 1]
+    succeeded_expected = sum(1 for combo in expected_set if succeeded_counts[combo] >= 1)
+
+    return {
+        "expected_count": len(expected),
+        "succeeded_expected_count": succeeded_expected,
+        "missing_count": len(missing),
+        "duplicate_count": len(duplicates),
+        "failed_count": len(failed_runs),
+        "missing_wandb_count": len(missing_wandb_ids),
+        "checksum_mismatch_count": len(checksum_mismatches),
+        "missing_combinations": missing,
+        "duplicate_combinations": duplicates,
+        "failed_runs": failed_runs,
+        "missing_wandb_ids": missing_wandb_ids,
+        "checksum_mismatches": checksum_mismatches,
+        "passed": (
+            len(missing) == 0
+            and len(duplicates) == 0
+            and len(failed_runs) == 0
+            and len(missing_wandb_ids) == 0
+            and len(checksum_mismatches) == 0
+        ),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Audit SAGSC experiment artifacts.")
+    parser.add_argument("--audit", action="store_true", help="Run completeness & integrity audit.")
+    parser.add_argument("--source", choices=["raw", "csv"], default="csv")
+    parser.add_argument("--raw-dir", default="results/raw")
+    parser.add_argument("--csv-path", default="results/tables/runs_summary.csv")
+    parser.add_argument("--include-e3-full", action="store_true")
+    args = parser.parse_args(argv)
+
+    if not args.audit:
+        parser.print_help()
+        return 0
+
+    records = (
+        load_runs(args.raw_dir, stage="final")
+        if args.source == "raw"
+        else load_runs_from_csv(args.csv_path, stage="final")
+    )
+    report = audit_runs(records, include_e3_full=args.include_e3_full)
+    summary = {
+        k: report[k]
+        for k in (
+            "expected_count",
+            "succeeded_expected_count",
+            "missing_count",
+            "duplicate_count",
+            "failed_count",
+            "missing_wandb_count",
+            "checksum_mismatch_count",
+            "passed",
+        )
+    }
+    print(json.dumps(summary, indent=2))
+    return 0 if report["passed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
