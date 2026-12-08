@@ -1,0 +1,30 @@
+{
+  "audited_at": "2026-12-08",
+  "source_csv": "results/tables/runs_summary.csv",
+  "total_rows_in_csv": 230,
+  "expected_distinct_runs": 220,
+  "succeeded_expected_count": 220,
+  "missing_count": 0,
+  "duplicate_count": 0,
+  "failed_count": 0,
+  "missing_wandb_count": 0,
+  "unique_wandb_ids": 230,
+  "checksum_mismatch_count": 0,
+  "e2_synthetic_runs": 0,
+  "stages": {
+    "final": 230
+  },
+  "rows_by_experiment": {
+    "E1": 120,
+    "E3": 70,
+    "E4": 40
+  },
+  "rows_by_commit_prefix": {
+    "9baadcb": 180,
+    "bd61d6e": 10,
+    "c3fb868": 20,
+    "d725c9e": 10,
+    "da524e0": 10
+  },
+  "passed": true
+}
