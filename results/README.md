@@ -2,9 +2,22 @@
 
 Bảng final của nhóm nằm trong `tables/`. Notebook có output và log kiểm chứng Colab nằm trong `evidence/`. Runner ghi các lượt thử nghiệm cục bộ vào `raw/`. Bắt đầu từ [CSV final](tables/runs_summary.csv) hoặc [bảng số liệu tham chiếu của paper](tables/paper_reference.csv).
 
+## Tra bằng chứng theo sản phẩm
+
+| Sản phẩm | Vị trí | Task |
+| --- | --- | --- |
+| E1 theo dataset | [ACM](evidence/e1/acm/) · [DBLP](evidence/e1/dblp/) · [Wiki](evidence/e1/wiki/) | 09-01, 09-02, 09-03 |
+| E1 so với Table 3 | [Bảng đối chiếu](evidence/analysis/e1-table3/) | 09-04 |
+| E3 theo biến thể | [AB1](evidence/e3/ab1/) · [AB2](evidence/e3/ab2/) · [AB3 Wiki](evidence/e3/ab3/) | 09-06, 09-07, 09-08 |
+| Full đối chứng | [Full ACM](evidence/e3/full-controls/acm/) · [Full Wiki trong E1](evidence/e1/wiki/) · [Xác minh đối chứng](evidence/validation/full-controls/) | 09-09 |
+| Code tác giả | [CSV, môi trường và lệnh tái tạo](evidence/author-code/README.md) | 08-08, 09-11, 09-13 |
+| Kiểm chứng | [Colab](evidence/validation/colab/) · [Sửa lỗi Wiki AB1](evidence/validation/wiki-ab1-fix/) · [Ghép cặp AB3](evidence/validation/ab3-pairing/) | 02-07, 07-06, 09-08 |
+
+`evidence/provenance/` giữ metadata và bản xuất gốc dùng chung cho nhiều sản phẩm để truy vết. Khi tra kết quả, bắt đầu từ thư mục theo dataset hoặc biến thể ở trên. Các snapshot có thể ghi đường dẫn của máy và phiên chạy gốc.
+
 ## Kết quả final
 
-CSV có **230 lượt final thành công**. Đợt Colab CPU tại SHA `9baadcb` bổ sung E1 Wiki, Full ACM đối chứng, AB1 và AB2. Mười lượt AB3 Wiki chạy lại cùng SHA thay thế các bản ghi Wiki cũ trong bảng final. [Đợt E1/AB1/AB2](evidence/colab_cpu/duy-final/summary.json) · [Đợt AB3 Wiki](evidence/colab_cpu/ab3-wiki-final/summary.json) · [CSV AB3 Wiki trước khi chạy lại](evidence/colab_cpu/ab3-wiki-final/ab3_wiki_previous_sha.csv)
+CSV có **230 lượt final thành công**. Đợt Colab CPU tại SHA `9baadcb` bổ sung E1 Wiki, Full ACM đối chứng, AB1 và AB2. Mười lượt AB3 Wiki chạy lại cùng SHA thay thế các bản ghi Wiki cũ trong bảng final. [Đợt E1/AB1/AB2](evidence/provenance/wiki-ablation-colab.json) · [Đợt AB3 Wiki](evidence/e3/ab3/summary.json) · [CSV AB3 Wiki trước khi chạy lại](evidence/e3/ab3/ab3_wiki_previous_sha.csv)
 
 | Thực nghiệm | Kết quả có trong CSV | Còn thiếu |
 | --- | --- | --- |
@@ -23,11 +36,11 @@ Chênh lệch là biến thể trừ Full, tính bằng điểm phần trăm và
 
 | Lượt kiểm chứng | Notebook có output | Log và dữ liệu truy vết |
 | --- | --- | --- |
-| Chạy cả sáu notebook, Python 3.13.18 | [E1](evidence/colab_cpu/run_all/01_main_quality.read.ipynb) · [E2](evidence/colab_cpu/run_all/02_runtime_comparison.read.ipynb) · [AB1](evidence/colab_cpu/run_all/03_kernel_ablation.read.ipynb) · [E4](evidence/colab_cpu/run_all/04_new_dataset.read.ipynb) · [AB2](evidence/colab_cpu/run_all/05_affinity_normalization_ablation.read.ipynb) · [AB3](evidence/colab_cpu/run_all/06_graph_normalization_ablation.read.ipynb) | [Tổng hợp số cell và trạng thái](evidence/colab_cpu/run_all/summary.json) · [Mã nguồn và checksum](evidence/colab_cpu/run_all/source_snapshot.json) |
-| Pilot trước khi sửa DL-11 | [AB1](evidence/colab_cpu/run_all/03_kernel_ablation.pilot.ipynb) · [AB2](evidence/colab_cpu/run_all/05_affinity_normalization_ablation.pilot.ipynb) | [JSON từng lượt](evidence/colab_cpu/run_all/pilot_runs/) |
-| Kiểm chứng bản sửa Wiki AB1 | [AB1 sau khi sửa](evidence/colab_cpu/wiki_ab1_fix/03_kernel_ablation.pilot.ipynb) | [Tổng hợp và checksum](evidence/colab_cpu/wiki_ab1_fix/summary.json) · [JSON từng lượt](evidence/colab_cpu/wiki_ab1_fix/pilot_runs/) |
-| Kiểm tra ghép Full và AB3 | [AB3 có kiểm tra cấu hình](evidence/colab_cpu/ab3_pairing/06_graph_normalization_ablation.checked.ipynb) | [Kết quả 10 cặp ACM và 6 ca sai cấu hình hoặc nguồn](evidence/colab_cpu/ab3_pairing/checks.json) |
+| Chạy cả sáu notebook, Python 3.13.18 | [E1](evidence/validation/colab/01_main_quality.read.ipynb) · [E2](evidence/validation/colab/02_runtime_comparison.read.ipynb) · [AB1](evidence/validation/colab/03_kernel_ablation.read.ipynb) · [E4](evidence/validation/colab/04_new_dataset.read.ipynb) · [AB2](evidence/validation/colab/05_affinity_normalization_ablation.read.ipynb) · [AB3](evidence/validation/colab/06_graph_normalization_ablation.read.ipynb) | [Tổng hợp số cell và trạng thái](evidence/validation/colab/summary.json) · [Mã nguồn và checksum](evidence/validation/colab/source_snapshot.json) |
+| Pilot trước khi sửa DL-11 | [AB1](evidence/validation/colab/03_kernel_ablation.pilot.ipynb) · [AB2](evidence/validation/colab/05_affinity_normalization_ablation.pilot.ipynb) | [JSON từng lượt](evidence/validation/colab/pilot_runs/) |
+| Kiểm chứng bản sửa Wiki AB1 | [AB1 sau khi sửa](evidence/validation/wiki-ab1-fix/03_kernel_ablation.pilot.ipynb) | [Tổng hợp và checksum](evidence/validation/wiki-ab1-fix/summary.json) · [JSON từng lượt](evidence/validation/wiki-ab1-fix/pilot_runs/) |
+| Kiểm tra ghép Full và AB3 | [AB3 có kiểm tra cấu hình](evidence/validation/ab3-pairing/06_graph_normalization_ablation.checked.ipynb) | [Kết quả 10 cặp ACM và 6 ca sai cấu hình hoặc nguồn](evidence/validation/ab3-pairing/checks.json) |
 
-Trong lượt kiểm chứng đầu, AB1 seed 0 chạy được trên ACM và lỗi degree gần 0 trên Wiki. AB2 chạy được trên cả hai bộ. Sau bản sửa DL-11, cả cặp Full và AB1 đều chạy thành công trên ACM và Wiki với seed 0. Các số đo này thuộc stage `pilot`. [Log trước khi sửa](evidence/colab_cpu/run_all/summary.json) · [Log sau khi sửa](evidence/colab_cpu/wiki_ab1_fix/summary.json)
+Trong lượt kiểm chứng đầu, AB1 seed 0 chạy được trên ACM và lỗi degree gần 0 trên Wiki. AB2 chạy được trên cả hai bộ. Sau bản sửa DL-11, cả cặp Full và AB1 đều chạy thành công trên ACM và Wiki với seed 0. Các số đo này thuộc stage `pilot`. [Log trước khi sửa](evidence/validation/colab/summary.json) · [Log sau khi sửa](evidence/validation/wiki-ab1-fix/summary.json)
 
 Để chạy lại, mở notebook nguồn và đặt `repo_root` trỏ đến checkout của bạn. Các bản có output ghi lại đường dẫn của phiên Colab đã chạy. [Notebook nguồn](../notebooks/ipynb/) · [Hướng dẫn Colab](../README.md#thực-nghiệm-và-liên-kết-công-khai)

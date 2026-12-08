@@ -26,7 +26,7 @@ Ngày khóa: 2026-12-07 · Phụ trách: Trung (TV2)
 ## 4. Cấu hình khóa cho các lượt final còn lại (`08-07`)
 
 - Chạy **Colab CPU, 2 vCPU**, tuần tự trong cùng một runtime cho mỗi nhóm phương pháp dùng để so thời gian. Đặt `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1` và `MKL_NUM_THREADS=1` trước khi import thư viện. Dùng một lượt warm-up cho mỗi cấu hình theo mục 2.
-- Môi trường đã qua pilot Wiki AB1 dùng Python 3.13.18, NumPy 2.4.6, SciPy 1.16.3 và scikit-learn 1.6.1. Ghi snapshot `environment` cho từng lượt. [Bằng chứng Colab](../../results/evidence/colab_cpu/wiki_ab1_fix/summary.json)
+- Môi trường đã qua pilot Wiki AB1 dùng Python 3.13.18, NumPy 2.4.6, SciPy 1.16.3 và scikit-learn 1.6.1. Ghi snapshot `environment` cho từng lượt. [Bằng chứng Colab](../../results/evidence/validation/wiki-ab1-fix/summary.json)
 - Checkout SHA đã ghi trong [checklist `08-07`](../checklist.md). Dùng [manifest dữ liệu](../../configs/datasets_manifest.json) để xác nhận checksum và [cấu hình khóa](../../configs/experiments.json) cho seed 0–9, K-Means `n_init=20`, solver và các biến thể Full/AB1/AB2/AB3. Cấu hình Wiki là `p=4`, `k=17`.
 - Dùng runner Python với `out_dir` riêng cho mỗi đợt và `rebuild_csv_path` trỏ tới CSV riêng, chẳng hạn `results/tables/wiki_final.csv` cho `09-03`. Kiểm tra seed, checksum, SHA, cấu hình, trạng thái và W&B ID khi ghép các bản ghi vào bảng kết quả chung.
 - E2 chỉ so trực tiếp thời gian của các lượt có môi trường tương đương theo mục 3. E3 ghép với Full có cùng dataset, checksum, SHA, seed và cấu hình giữ cố định. Full ACM cũ ở `da524e0` cần chạy lại trên SHA khóa nếu dùng làm đối chứng cho một ablation ở SHA mới. [Quy tắc đối chứng](../checklist.md)

@@ -24,7 +24,7 @@ git -C "$author_checkout" checkout --detach 97a6e01f66086f1bae5f0dce107ee3c48a0d
 unzip -n "$author_checkout/data.zip" acm.mat dblp.mat wiki.mat -d "$author_checkout/data"
 uv venv --python 3.11.16 "$author_checkout/.venv"
 uv pip install --python "$author_checkout/.venv/bin/python" --torch-backend=cpu \
-  -r "$project_root/results/evidence/author_code/requirements.txt"
+  -r "$project_root/results/evidence/author-code/requirements.txt"
 
 export CUDA_VISIBLE_DEVICES=-1
 export TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1

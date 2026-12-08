@@ -1,0 +1,1 @@
+E1 final rerun for ACM and DBLP. Source commit 9baadcbc14bd3984dc92ded0f3a08198086045c912fa8d555fe15bccd833f5d5; Google Colab CPU; one warm-up and ten seeds per method. Exact run records are in [ACM](../e1/acm/raw/) and [DBLP](../e1/dblp/raw/). See the [original CSV](acm-dblp-runs.csv) and [run summary](acm-dblp-colab.json).
