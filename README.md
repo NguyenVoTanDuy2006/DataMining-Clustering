@@ -84,10 +84,10 @@ Xem [kế hoạch chuyển sang Colab](docs/plan.md#chuyển-notebook-sang-colab
 
 | Thực nghiệm | Notebook | Colab | W&B run |
 | --- | --- | --- | --- |
-| E1 — Chất lượng trên ACM, DBLP, Wiki | [01_main_quality.ipynb](notebooks/01_main_quality.ipynb) | Chưa có link | Đã chạy 20/40 run DBLP (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
-| E2 — So sánh thời gian | [02_runtime_comparison.ipynb](notebooks/02_runtime_comparison.ipynb) | Chưa có link | Tái dùng E1 (hiện có 20/120 run) |
+| E1 — Chất lượng trên ACM, DBLP, Wiki | [01_main_quality.ipynb](notebooks/01_main_quality.ipynb) | Chưa có link | Đã chạy 30/40 run DBLP (`kmeans`, `sgc_kmeans`, `sagsc`); chờ đồng bộ W&B |
+| E2 — So sánh thời gian | [02_runtime_comparison.ipynb](notebooks/02_runtime_comparison.ipynb) | Chưa có link | Tái dùng E1 (hiện có 30/120 run) |
 | E3 / AB1 — Bỏ bias kernel | [03_kernel_ablation.ipynb](notebooks/03_kernel_ablation.ipynb) | Chưa có link | Chưa chạy |
-| E4 — Đánh giá trên Cora | [04_new_dataset.ipynb](notebooks/04_new_dataset.ipynb) | Chưa có link | Đã chạy 20/40 run Cora (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
+| E4 — Đánh giá trên Cora | [04_new_dataset.ipynb](notebooks/04_new_dataset.ipynb) | Chưa có link | Đã chạy 30/40 run Cora (`kmeans`, `sgc_kmeans`, `sagsc`); chờ đồng bộ W&B |
 | E3 / AB2 — Bỏ chuẩn hóa degree affinity | [05_affinity_normalization_ablation.ipynb](notebooks/05_affinity_normalization_ablation.ipynb) | Chưa có link | Chưa chạy |
 | E3 / AB3 — Symmetric so với random-walk normalization | [06_graph_normalization_ablation.ipynb](notebooks/06_graph_normalization_ablation.ipynb) | Chưa có link | Chưa chạy |
 

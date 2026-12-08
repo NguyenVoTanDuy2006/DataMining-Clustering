@@ -217,11 +217,11 @@ def test_audit_runs_detects_missing_duplicates_failures_wandb_and_checksum():
     assert report["passed"] is False
 
 
-def test_audit_runs_on_tracked_csv_reports_40_completed_and_zero_duplicates():
+def test_audit_runs_on_tracked_csv_has_no_duplicates_failures_or_checksum_errors():
     records = load_runs_from_csv("results/tables/runs_summary.csv", stage="final")
     report = audit_runs(records)
     assert report["expected_count"] == 220
-    assert report["succeeded_expected_count"] == 40
+    assert report["succeeded_expected_count"] >= 60
     assert report["duplicate_count"] == 0
     assert report["failed_count"] == 0
     assert report["checksum_mismatch_count"] == 0
