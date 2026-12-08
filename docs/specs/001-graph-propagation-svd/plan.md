@@ -7,7 +7,7 @@
 Triển khai hai bước đầu của SAGSC, từ adjacency và đặc trưng node đến nhân tử
 `U`. Khang phụ trách các task `06-01`, `06-02`, `07-01`. Trung review
 giao diện và kết quả đối chứng trước khi tích hợp.
-[Master Checklist v2](../../docs/clustering_master_checklist_02-12_to_11-12_v2.md)
+[Master Checklist v2](../../checklist.md)
 
 ## Technical Context
 

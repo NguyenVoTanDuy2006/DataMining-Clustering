@@ -4,8 +4,8 @@
 
 ## Summary
 
-Soạn [method_spec.md](../../docs/research/method_spec.md) từ paper, spec 001 và
-[kế hoạch](../../docs/clustering_plan.md).
+Soạn [method_spec.md](../../research/method_spec.md) từ paper, spec 001 và
+[kế hoạch](../../plan.md).
 
 ## Technical Context
 

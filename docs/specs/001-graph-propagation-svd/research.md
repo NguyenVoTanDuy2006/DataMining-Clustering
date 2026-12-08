@@ -11,7 +11,7 @@ Tính `H` bằng cách áp dụng `S @ H` lặp `p` lần, bắt đầu từ `X`
 Dùng cùng `Â` cho hai chế độ giúp AB3 chỉ đổi cách chuẩn hóa. CSR giữ cấu trúc
 thưa qua các phép nhân với đường chéo. Với đặc trưng dense, chi phí lan truyền
 xấp xỉ `O(p × nnz(Â) × d)` sau khi chuẩn hóa.
-[Paper, trang 2–3](../../paper/paper.pdf) · [SciPy sparse arrays](https://docs.scipy.org/doc/scipy/reference/sparse.html)
+[Paper, trang 2–3](../../../paper/paper.pdf) · [SciPy sparse arrays](https://docs.scipy.org/doc/scipy/reference/sparse.html)
 
 **Đã cân nhắc.** Tạo `S^p` từ đầu khiến toán tử có thể tăng số phần tử khác
 không. Đặt đường chéo bằng 1 làm thay đổi `A + I` khi dữ liệu đã có self-loop.
@@ -31,7 +31,7 @@ Algorithm 1 chỉ cần `U` cho bước tiếp theo. Paper phân tích chi phí 
 SVD. PROPACK là lựa chọn dự kiến của nhóm, nên cần ghi solver khi tái hiện và
 kiểm tra chất lượng lẫn runtime ở pilot. SciPy 1.17 hỗ trợ PRNG ngoài cho
 PROPACK, giúp tái lập trong cùng môi trường đã khóa.
-[Paper, trang 3–4](../../paper/paper.pdf) · [SciPy svds](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.svds.html) · [SciPy 1.17](https://docs.scipy.org/doc/scipy-1.17.0/release/1.17.0-notes.html#scipy-sparse-improvements) · [NumPy SVD](https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html)
+[Paper, trang 3–4](../../../paper/paper.pdf) · [SciPy svds](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.svds.html) · [SciPy 1.17](https://docs.scipy.org/doc/scipy-1.17.0/release/1.17.0-notes.html#scipy-sparse-improvements) · [NumPy SVD](https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html)
 
 **Hạng số.** Với `float64`, dùng ngưỡng
 `tol_rank = max(n, d) × eps(float64) × sigma_max`. Từ chối khi
