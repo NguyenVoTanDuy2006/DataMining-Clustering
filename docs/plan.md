@@ -25,7 +25,7 @@ Master Checklist (`checklist.md`) là nguồn chính về task, deadline, owner,
 
 E3 dùng lại đúng 20 run Full nếu dataset, checksum, code, seed, cấu hình và giao thức khớp; nếu không, chạy thêm 20 run đối chứng, tổng 240. Đối chiếu code tác giả (dự kiến 30 run SAGSC), pilot, warm-up, debug, clean-run tính riêng. Không mở rộng sang toàn bộ 10 baseline, OGBN-arXiv, Nemenyi test hay quét p mới ngoài phạm vi đã chọn.
 
-Yêu cầu bắt buộc của đề bài là ít nhất hai thực nghiệm chính trong Core Reproduction (có thực nghiệm so sánh hiệu năng chính), ít nhất một ablation mới, ít nhất một dataset mới, ít nhất ba độ đo, tự cài đặt thuật toán, đối chiếu paper và code tác giả nếu có, Marimo/Molab/W&B/IEEE Report. Ba ablation, bốn dataset, mười seed và 220 run là phạm vi kế hoạch nhóm, không phải số lượng bắt buộc do giảng viên ấn định. E1 và E2 là hai câu hỏi thực nghiệm khác nhau nhưng có thể dùng cùng phép chạy nếu giao thức đo thống nhất; cần xác nhận cách chọn phạm vi với giảng viên nếu chưa rõ.
+Yêu cầu bắt buộc của đề bài là ít nhất hai thực nghiệm chính trong Core Reproduction (có thực nghiệm so sánh hiệu năng chính), ít nhất một ablation mới, ít nhất một dataset mới, ít nhất ba độ đo, tự cài đặt thuật toán, đối chiếu paper và code tác giả nếu có, notebook trên Google Colab, W&B và IEEE Report theo cập nhật ngày 08/12. Ba ablation, bốn dataset, mười seed và 220 run là phạm vi kế hoạch nhóm, không phải số lượng bắt buộc do giảng viên ấn định. E1 và E2 là hai câu hỏi thực nghiệm khác nhau nhưng có thể dùng cùng phép chạy nếu giao thức đo thống nhất; cần xác nhận cách chọn phạm vi với giảng viên nếu chưa rõ.
 
 ## 2. Phân công cố định và điều chỉnh
 
@@ -66,12 +66,12 @@ paper/paper.pdf
 src/                          # data, graph, subspace, kernel, spectral, model, baselines, metrics, tracking, runner
 configs/experiments.json
 tests/test_*.py
-notebooks/01_main_quality.py
-notebooks/02_runtime_comparison.py
-notebooks/03_kernel_ablation.py
-notebooks/04_new_dataset.py
-notebooks/05_affinity_normalization_ablation.py
-notebooks/06_graph_normalization_ablation.py
+notebooks/01_main_quality.ipynb
+notebooks/02_runtime_comparison.ipynb
+notebooks/03_kernel_ablation.ipynb
+notebooks/04_new_dataset.ipynb
+notebooks/05_affinity_normalization_ablation.ipynb
+notebooks/06_graph_normalization_ablation.ipynb
 results/raw/                 # raw + provenance; code tác giả phân biệt stage
 results/tables/              # paper_reference.csv và các bảng tổng hợp
 results/figures/
@@ -90,6 +90,8 @@ Bảng dưới đây sinh từ deadline và phân bổ effort của checklist v2
 
 Các task 11-02 và 11-03 bắt đầu viết ngay 02–04/12, draft 04/12 và final 08/12; xem bảng giờ làm đã dời sớm ở mục 6; 11-04 viết song song từ khi có kết quả. Đối chiếu code tác giả bắt đầu sau khi bản tự viết tích hợp, setup/pilot 05/12, chạy 06–07/12. Publish bắt đầu 09/12, nghiệm thu 10/12. Các việc Done có bằng chứng được miễn làm lại.
 
+Các bảng 02–07/12 lưu lịch gốc. Lịch mới của 02-01, 02-03 và 02-07 nằm trong mục chuyển Colab ngày 08/12 và trong Master Checklist.
+
 ### 02/12 — M1 — Kiểm kê và setup
 
 | Thành viên | Task ID (hạn trong ngày) | Giờ công quy về deadline |
@@ -98,7 +100,7 @@ Các task 11-02 và 11-03 bắt đầu viết ngay 02–04/12, draft 04/12 và f
 | Trung | 00-02, 00-04, 01-03, 01-04, 01-05, 01-07, 01-08, 01-10, 02-02, 03-01, 04-01 | 6.25 |
 | Duy | 00-02, 00-04, 02-01, 02-04, 04-01 | 4.00 |
 
-**Gate:** Kiểm kê và scope, nguồn dữ liệu, repo, môi trường cơ bản, W&B/Marimo/LaTeX smoke, interface. Chốt lịch học/giờ làm.
+**Gate:** Kiểm kê và scope, nguồn dữ liệu, repo, môi trường cơ bản, W&B/LaTeX smoke và kiểm tra môi trường notebook, interface. Chốt lịch học/giờ làm.
 
 ### 03/12 — M2a — Đặc tả, dữ liệu, module độc lập
 
@@ -108,7 +110,7 @@ Các task 11-02 và 11-03 bắt đầu viết ngay 02–04/12, draft 04/12 và f
 | Trung | 01-06, 01-09, 03-02, 03-03, 03-04, 03-05, 03-06, 04-07, 05-04, 05-05, 06-06 | 8.00 |
 | Duy | 02-03, 02-05, 02-07, 04-05, 04-06, 05-02, 05-04, 05-05, 06-03, 06-04, 07-02 | 11.50 |
 
-**Gate:** Loader đủ bốn tập; clone/cài độc lập; đặc tả và decision log; module toán và unit tests; Molab thử công khai và artifact mẫu.
+**Gate:** Loader đủ bốn tập; clone/cài độc lập; đặc tả và decision log; module toán và unit tests; kiểm tra môi trường notebook và artifact mẫu.
 
 ### 04/12 — M2b — Tích hợp, runner, baseline
 
@@ -160,6 +162,22 @@ Các task 11-02 và 11-03 bắt đầu viết ngay 02–04/12, draft 04/12 và f
 
 **Gate:** Bảng/figure truy nguồn, relative deviation và phân tích; khóa số liệu, draft đầy đủ các chương.
 
+#### Chuyển notebook sang Colab — cập nhật 08/12
+
+Nhóm chuyển sáu notebook thực nghiệm sang Google Colab theo cập nhật ngày 08/12. GitHub lưu bản .ipynb chuẩn. Mỗi notebook có chế độ đọc kết quả để dựng lại bảng/hình và hướng dẫn chạy lại phần thực nghiệm liên quan. Lưu thông báo xác nhận cùng hồ sơ phạm vi khi có. Giữ [bản đề gốc](requirement.md), vốn ghi Marimo/Molab, để đối chiếu. Các mốc dưới đây bổ sung cho công việc phân tích và báo cáo ở trên. Ước lượng giờ công trong bảng chưa tính phần chuyển đổi.
+
+| Mốc | Phụ trách | Công việc và bằng chứng |
+|---|---|---|
+| **08/12** | Duy, Trung hỗ trợ môi trường | Rà sáu notebook hiện tại và tạo mẫu E1 .ipynb (02-01). Chạy smoke với mẫu E1 (02-03). Trên runtime CPU mới, xác nhận Python tương thích với pyproject.toml, cài dependency, lấy source theo commit cố định, import module thật từ src/ và chạy thử từ đầu. Ghi commit, phiên bản và log. |
+| **08–09/12** | Duy điều phối, Khang và Trung phụ trách notebook tương ứng | Áp dụng setup cho sáu notebook. Tái sử dụng logic đọc kết quả/bảng đang có ở E2 và E4. E1 và các ablation gọi runner khi có đủ module; E2 đọc kết quả E1, AB1–AB3 ghép Full đúng dataset/config/seed, E4 tự chuẩn bị Cora khi chạy lại. Hoàn tất 02-07 bằng cách thử tải dữ liệu và artifact mẫu từ nguồn có thể chia sẻ. |
+| **09–10/12** | Duy tổng hợp link, Khang và Trung review theo 12-02–12-07 | Commit sáu notebook và gắn Open in Colab cùng link W&B trong README. Chạy Run all từng notebook từ runtime sạch theo 12-13. Một thành viên khác kiểm tra quyền xem qua link và đối chiếu kết quả, commit, dữ liệu và báo cáo. Ghi rõ notebook còn thiếu run hoặc artifact. |
+
+Cell setup kiểm tra phiên bản Python và dùng đường dẫn tương đối từ root repo. Dữ liệu lấy từ nguồn trong manifest. Lưu CSV, hình và log ở nơi có thể tải lại sau khi kết thúc phiên Colab. Khi cần ghi W&B, dùng secret của người chạy. Chỉ gỡ dependency Marimo và cập nhật lockfile sau khi toàn bộ notebook đã chuyển và repo không còn dùng Marimo.
+
+Ưu tiên kiểm tra setup E1 trước khi chuyển năm notebook còn lại. Khi đọc kết quả, kiểm tra schema, seed, checksum và nguồn run trước khi tổng hợp. Nếu thiếu kết quả thật, ghi rõ tổ hợp thiếu. Smoke và clean run lưu riêng, không tính vào số lượt final.
+
+E2 có thể dùng lại số đo E1 hợp lệ trên máy benchmark đã chốt. Nếu cần đo lại trên Colab, đo tất cả phương pháp đem so sánh trong cùng điều kiện CPU, số luồng, warm-up và timer. Lưu thông tin môi trường từng run.
+
 ### 09/12 — M6 — Báo cáo
 
 | Thành viên | Task ID (hạn trong ngày) | Giờ công quy về deadline |
@@ -178,7 +196,7 @@ Các task 11-02 và 11-03 bắt đầu viết ngay 02–04/12, draft 04/12 và f
 | Trung | 12-03, 12-06, 12-07, 12-13, 12-09 | 3.00 |
 | Duy | 12-04, 12-05, 12-13, 12-09 | 2.75 |
 
-**Gate:** Clean clone, 6 Run All, tái tạo artifacts, public GitHub/Molab/W&B, README và release candidate.
+**Gate:** Clean clone, 6 Run All, tái tạo artifacts, public GitHub/Colab/W&B, README và release candidate.
 
 ### 11/12 — M8 — Release cuối, vấn đáp, nộp
 
@@ -194,7 +212,7 @@ Nếu Moodle chưa mở hoặc lỗi, lưu trạng thái, liên hệ giảng vi�
 
 ## 4. Giao thức thực nghiệm chung (kế thừa plan cũ)
 
-- Python 3.12 theo plan, NumPy/SciPy/scikit-learn, Marimo, W&B, pytest; ghi dependency và phiên bản. Nếu môi trường hiện có khác, kiểm tra đáp ứng Python ≥3.9 và ghi lý do, không đổi vô ích.
+- Python 3.12 theo plan, NumPy/SciPy/scikit-learn, W&B, pytest; ghi dependency và phiên bản. Nếu môi trường hiện có khác, kiểm tra đáp ứng Python ≥3.9 và ghi lý do, không đổi vô ích.
 - Seed 0–9, cùng k = số lớp benchmark, n_init=20, cố định/công khai SVD config; truyền seed đến mọi bước ngẫu nhiên. Không dùng nhãn để học biểu diễn, công khai giả định biết k.
 - ACM p=2, DBLP p=2, Wiki p=4 theo cấu hình ghi trong plan cũ; Cora p=2, k=7 định trước. Đây không phải khẳng định p tối ưu. Cấu hình SGC cùng p với SAGSC là lựa chọn nhóm, không tuyên bố trùng baseline tối ưu paper.
 - AB1 đổi duy nhất bias từ 1/√2 sang 0; AB2 bỏ chuẩn hóa degree affinity; AB3 đổi symmetric graph normalization sang random-walk. Giữ nguyên các cấu hình còn lại và tính lại đại lượng phụ thuộc. So sánh Full và biến thể theo cùng seed, dataset và giao thức.
@@ -282,7 +300,7 @@ Mốc 44/44/45 giờ (133 giờ) của plan trước là ngân sách sơ bộ, k
 | Local development | Python ≥3.9, plan 3.12, uv/lockfile, package import, test | Trung | 02/12 cơ bản, 03/12 clone độc lập |
 | Benchmark | Máy cụ thể, CPU/RAM/threads, warm-up, chạy tuần tự, dự báo thời gian/RAM | Trung | 05/12 |
 | Author environment | Dependency tách riêng, original repo/commit, lệnh tái tạo | Khang | 05/12 pilot, 07/12 kết quả |
-| Molab | Import source đúng commit, dependency/data/artifact public | Duy | 03/12 smoke, 05/12 pilot, 10/12 public |
+| Colab | Runtime sạch, import source đúng commit, dependency và nguồn dữ liệu/kết quả truy cập được | Duy | 08/12 smoke, 09/12 tích hợp, 10/12 nghiệm thu |
 | W&B | Một project public, authentication, run smoke và schema | Trung | 02/12 smoke, 04/12 schema, 10/12 audit public |
 | LaTeX | IEEE template/compiler/bibliography | Duy | 02/12 smoke, 09/12 PDF |
 | Clean environment | Fresh clone, tests, Run All, artifact regeneration | Khang điều phối | 10/12 |
@@ -301,7 +319,7 @@ Mỗi issue có ID, người phụ trách, reviewer, phụ thuộc, hạn, effor
 | Dữ liệu cùng tên khác paper | Ghi rõ manifest/checksum/edge convention; tìm bản phù hợp, nếu thay phải công khai và phân tích |
 | Paper/code gốc lệch | Kiểm tra công thức, data, p, SVD, KMeans, seed; không chỉnh tham số dựa trên nhãn để ép khớp |
 | 07/12 thiếu run | Ưu tiên E1/E2, ít nhất 1 ablation mới hoàn chỉnh và E4; cắt AB2/AB3 chỉ nếu nhóm thống nhất đổi phạm vi và cập nhật report/README/registration; không bỏ toàn bộ E3/E4 |
-| Molab hoặc W&B bị chặn | Smoke 02–03/12; thử lại 05/12, lưu raw artifacts và log, sửa truy cập trước 10/12; nếu vẫn không đạt, báo cáo chính xác và xin hướng dẫn giảng viên |
+| Colab hoặc W&B bị chặn | Thử từ runtime sạch ngày 08/12; lưu kết quả và log ngoài runtime, ghi lỗi truy cập và người xử lý trước nghiệm thu 10/12 |
 | Thiếu giờ công | Tận dụng việc đã nghiệm thu; giảm tài liệu nội bộ trùng lặp, không mở rộng benchmark; ưu tiên rubric và sản phẩm bắt buộc |
 | Nộp Moodle chưa mở | Duy theo dõi, lưu trạng thái; Khang/Trung kiểm tra độc lập; hạn chính thức không thay đổi |
 
@@ -315,9 +333,9 @@ Mỗi issue có ID, người phụ trách, reviewer, phụ thuộc, hạn, effor
 - [ ] E3 đủ AB1–AB3 theo phạm vi nhóm (ít nhất 1 là yêu cầu đề bài); câu hỏi, đối chứng, kết quả, kết luận.
 - [ ] E4 có Cora và phân tích khả năng tổng quát hóa; ≥3 metric.
 - [ ] Run final truy nguồn được, W&B public, số liệu khớp CSV/notebook/PDF.
-- [ ] Sáu Marimo notebook có markdown từng bước, Run All sạch, sáu link Molab public.
+- [ ] Sáu notebook .ipynb có Markdown từng bước, chạy Run all trên Colab từ runtime sạch và có sáu link Open in Colab.
 - [ ] `Report.pdf` root đúng IEEE, 10–15 trang nội dung, ≥5 refs ngoài bài gốc, công thức và caption/tham chiếu đầy đủ, hình tự tạo.
-- [ ] README có MSSV/tên, phân công thực tế, môi trường và cách chạy, link dữ liệu, bảng notebook–Molab–W&B, W&B project.
+- [ ] README có MSSV/tên, phân công thực tế, môi trường và cách chạy, link dữ liệu, bảng notebook–Colab–W&B, W&B project.
 - [ ] GitHub public, dữ liệu lớn có nguồn Hugging Face/Kaggle phù hợp, mã chuẩn bị dữ liệu chạy được từ notebook hoặc import.
 - [ ] Cả ba review chéo, giải thích được cả module và kết quả của người khác; vấn đáp thử.
 - [ ] Link GitHub đã nộp Moodle, có bằng chứng và kiểm tra độc lập.

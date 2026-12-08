@@ -82,14 +82,16 @@ Khi đã đăng nhập Weights & Biases (`wandb login`), dùng `--wandb-mode onl
 
 ## Thực nghiệm và liên kết công khai
 
-| Thực nghiệm | Notebook | Molab | W&B run |
+Xem [kế hoạch chuyển sang Colab](docs/plan.md#chuyển-notebook-sang-colab--cập-nhật-0812) để biết cách tái tạo môi trường và nghiệm thu. Các file .py bên dưới là mã nguồn hiện có để chuyển đổi.
+
+| Thực nghiệm | Notebook | Colab | W&B run |
 | --- | --- | --- | --- |
-| E1 — Chất lượng trên ACM, DBLP, Wiki | `notebooks/01_main_quality.py` | Chưa publish | Đã chạy 20/40 run DBLP (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
-| E2 — So sánh thời gian | `notebooks/02_runtime_comparison.py` | Chưa publish | Tái dùng E1 (hiện có 20/120 run) |
-| E3 / AB1 — Bỏ bias kernel | `notebooks/03_kernel_ablation.py` | Chưa publish | Chưa chạy |
-| E4 — Đánh giá trên Cora | `notebooks/04_new_dataset.py` | Chưa publish | Đã chạy 20/40 run Cora (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
-| E3 / AB2 — Bỏ chuẩn hóa degree affinity | `notebooks/05_affinity_normalization_ablation.py` | Chưa publish | Chưa chạy |
-| E3 / AB3 — Symmetric so với random-walk normalization | `notebooks/06_graph_normalization_ablation.py` | Chưa publish | Chưa chạy |
+| E1 — Chất lượng trên ACM, DBLP, Wiki | `notebooks/01_main_quality.py` | Chưa có .ipynb | Đã chạy 20/40 run DBLP (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
+| E2 — So sánh thời gian | `notebooks/02_runtime_comparison.py` | Chưa có .ipynb | Tái dùng E1 (hiện có 20/120 run) |
+| E3 / AB1 — Bỏ bias kernel | `notebooks/03_kernel_ablation.py` | Chưa có .ipynb | Chưa chạy |
+| E4 — Đánh giá trên Cora | `notebooks/04_new_dataset.py` | Chưa có .ipynb | Đã chạy 20/40 run Cora (`kmeans`, `sgc_kmeans`); chờ đồng bộ W&B |
+| E3 / AB2 — Bỏ chuẩn hóa degree affinity | `notebooks/05_affinity_normalization_ablation.py` | Chưa có .ipynb | Chưa chạy |
+| E3 / AB3 — Symmetric so với random-walk normalization | `notebooks/06_graph_normalization_ablation.py` | Chưa có .ipynb | Chưa chạy |
 
 Phạm vi kế hoạch cập nhật gồm sáu notebook. E3 chạy trên ACM/Wiki, 10 seed cho Full và từng biến thể; Full dùng chung cho ba phép đối chiếu. Tổng dự kiến **220 run riêng biệt** cho E1/E3/E4 nếu tái sử dụng hợp lệ 20 run Full E1, hoặc **240 run** nếu phải chạy lại đối chứng; E2 phân tích runtime từ E1. Pilot, warm-up và các lần kiểm tra chạy lại tính riêng. Trạng thái xác nhận của cả nhóm nằm trong hồ sơ đăng ký.
 
