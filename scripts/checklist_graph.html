@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ thuộc task SAGSC</title>
+<style>
+  body { max-width: 72rem; margin: auto; padding: 1.5rem; font: 1rem/1.5 system-ui; color: #192a32; background: #f8faf9; }
+  .controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+  label { display: grid; gap: .25rem; }
+  input, select, button { font: inherit; padding: .4rem; }
+  #tasks { min-width: min(100%, 29rem); max-width: 100%; }
+  #graph { overflow: auto; border: 1px solid #c6d4d3; background: white; max-height: 34rem; }
+  #graph button { width: 100%; height: 100%; background: #edf4f5; border: 1px solid #a4b9bd; border-radius: .25rem; cursor: pointer; }
+  #graph button[data-status="Done"] { background: #deefdf; }
+  #graph button[data-status="Blocked"] { background: #f8ded9; }
+  #graph button[aria-current="true"] { border: 2px solid #254656; font-weight: bold; }
+  #description { white-space: pre-wrap; overflow-wrap: anywhere; }
+  small { color: #445d63; }
+</style>
+<main>
+  <h1>Phụ thuộc task SAGSC</h1>
+  <p id="source"></p>
+  <div class="controls">
+    <label>Tìm task <input id="search" type="search" placeholder="Mã hoặc nội dung"></label>
+    <label>Người phụ trách <select id="owner"><option value="">Tất cả</option></select></label>
+    <label>Hạn <select id="deadline"><option value="">Tất cả</option></select></label>
+    <label>Trạng thái <select id="status">
+      <option value="">Tất cả</option><option>Done</option><option>Open</option>
+      <option>Partial</option><option>Blocked</option><option value="ready">Đủ điều kiện</option>
+    </select></label>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div class="controls">
+    <label>Task <select id="tasks"></select></label>
+    <label>Phạm vi <select id="scope">
+      <option value="direct">Trực tiếp</option><option value="before">Toàn bộ việc cần trước</option>
+      <option value="after">Toàn bộ việc bị ảnh hưởng</option>
+    </select></label>
+  </div>
+  <p><small>Mũi tên đi từ việc cần làm trước đến việc phụ thuộc. Bộ lọc áp dụng cho danh sách task đang chọn.</small></p>
+  <div id="graph"></div>
+  <section aria-live="polite" id="detail">
+    <h2 id="title"></h2><p id="meta"></p><p id="relations"></p><p id="description"></p>
+  </section>
+</main>
+<script type="application/json" id="data">__CHECKLIST_DATA__</script>
+<script>
+  const get = id => document.getElementById(id);
+  const data = JSON.parse(get("data").textContent);
+  const byId = new Map(data.tasks.map(task => [task.id, task]));
+  const next = new Map(data.tasks.map(task => [task.id, []]));
+  for (const task of data.tasks) {
+    for (const parent of task.parents) next.get(parent).push(task.id);
+  }
+  const owners = { K: "Khang", T: "Trung", D: "Duy" };
+  const select = get("tasks");
+  const missing = task => task.parents.filter(id => byId.get(id).status !== "Done");
+  get("source").textContent = data.source + " · " + data.tasks.length + " task · " +
+    data.tasks.reduce((sum, task) => sum + task.parents.length, 0) + " liên kết";
+  for (const [id, label] of Object.entries(owners)) get("owner").add(new Option(label, id));
+  for (const date of [...new Set(data.tasks.map(task => task.deadline))].sort()) {
+    get("deadline").add(new Option(date));
+  }
+  function reachable(root, neighbors) {
+    const found = new Set();
+    const pending = [...neighbors(root)];
+    while (pending.length) {
+      const id = pending.pop();
+      if (found.has(id)) continue;
+      found.add(id);
+      pending.push(...neighbors(id));
+    }
+    return [...found];
+  }
+  function updateList(preferred = select.value) {
+    const query = get("search").value.trim().toLowerCase();
+    const owner = get("owner").value;
+    const deadline = get("deadline").value;
+    const status = get("status").value;
+    const filtered = data.tasks.filter(task =>
+      (task.id + " " + task.description).toLowerCase().includes(query) &&
+      (!owner || task.owner === owner) && (!deadline || task.deadline === deadline) &&
+      (!status || (status === "ready"
+        ? !["Done", "Blocked"].includes(task.status) && !missing(task).length
+        : task.status === status)));
+    select.replaceChildren(...filtered.map(task =>
+      new Option(task.id + " · " + task.description.slice(0, 48), task.id)));
+    if (filtered.some(task => task.id === preferred)) select.value = preferred;
+    get("count").textContent = filtered.length + " task phù hợp";
+    render();
+  }
+  function svgNode(tag, attributes) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    return node;
+  }
+  function render() {
+    const graph = get("graph");
+    graph.replaceChildren();
+    const task = byId.get(select.value);
+    get("detail").hidden = !task;
+    if (!task) return;
+    const root = task.id;
+    const parents = id => byId.get(id).parents;
+    const children = id => next.get(id);
+    const scope = get("scope").value;
+    const ids = new Set([root, ...(scope === "direct"
+      ? [...parents(root), ...children(root)]
+      : reachable(root, scope === "before" ? parents : children))]);
+    const levels = new Map();
+    function level(id) {
+      if (!levels.has(id)) {
+        const previous = parents(id).filter(parent => ids.has(parent));
+        levels.set(id, previous.length ? 1 + Math.max(...previous.map(level)) : 0);
+      }
+      return levels.get(id);
+    }
+    const rows = new Map();
+    const positions = new Map();
+    for (const id of [...ids].sort()) {
+      const column = level(id);
+      const row = rows.get(column) || 0;
+      positions.set(id, [16 + 132 * column, 16 + 46 * row]);
+      rows.set(column, row + 1);
+    }
+    const svg = svgNode("svg", { width: Math.max(340, 132 * rows.size + 16),
+      height: 46 * Math.max(...rows.values()) + 16, "aria-label": "Đồ thị task " + root });
+    const defs = svgNode("defs", {});
+    const arrow = svgNode("marker", { id: "arrow", viewBox: "0 0 10 10",
+      refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" });
+    arrow.append(svgNode("path", { d: "M 0 0 L 10 5 L 0 10 Z", fill: "#61777c" }));
+    defs.append(arrow);
+    svg.append(defs);
+    for (const [id, [x, y]] of positions) {
+      for (const parent of parents(id).filter(value => ids.has(value))) {
+        const [px, py] = positions.get(parent);
+        svg.append(svgNode("line", { x1: px + 76, y1: py + 15, x2: x - 3,
+          y2: y + 15, stroke: "#61777c", "marker-end": "url(#arrow)" }));
+      }
+    }
+    for (const [id, [x, y]] of positions) {
+      const box = svgNode("foreignObject", { x, y, width: 76, height: 34 });
+      const button = document.createElement("button");
+      const nodeTask = byId.get(id);
+      button.textContent = id;
+      button.dataset.status = nodeTask.status;
+      button.setAttribute("aria-label", id + " · " + nodeTask.status);
+      if (id === root) button.setAttribute("aria-current", "true");
+      button.addEventListener("click", () => {
+        if (![...select.options].some(option => option.value === id)) {
+          select.add(new Option(id + " · task liên quan", id));
+        }
+        select.value = id;
+        render();
+        graph.querySelector('[aria-current="true"]').focus();
+      });
+      box.append(button);
+      svg.append(box);
+    }
+    graph.append(svg);
+    const waiting = missing(task);
+    get("title").textContent = root + " · " + task.status;
+    get("meta").textContent = (owners[task.owner] || task.owner) + " · Hạn " + task.deadline +
+      " · Checklist dòng " + task.line + " · " + task.effort;
+    get("relations").textContent = "Phụ thuộc trực tiếp: " + (task.parents.join(", ") || "—") +
+      " · Chưa xong: " + (waiting.join(", ") || "—") +
+      " · Task phụ thuộc trực tiếp: " + (children(root).join(", ") || "—");
+    get("description").textContent = task.description;
+  }
+  get("search").addEventListener("input", () => updateList());
+  for (const id of ["owner", "deadline", "status"]) {
+    get(id).addEventListener("change", () => updateList());
+  }
+  for (const id of ["tasks", "scope"]) get(id).addEventListener("change", render);
+  updateList("12-05");
+</script>
+</html>
