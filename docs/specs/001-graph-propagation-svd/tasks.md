@@ -2,7 +2,7 @@
 
 **Đầu vào** [Spec](spec.md), [plan](plan.md), [research](research.md), [data model](data-model.md), [hợp đồng Python](contracts/python-api.md) và [quickstart](quickstart.md).
 
-**Phạm vi** Hai bước đầu SAGSC, theo các task nhóm `06-01`, `06-02` và `07-01`. Khang phụ trách, Trung review. [Master Checklist v2](../../docs/checklist.md)
+**Phạm vi** Hai bước đầu SAGSC, theo các task nhóm `06-01`, `06-02` và `07-01`. Khang phụ trách, Trung review. [Master Checklist v2](../../checklist.md)
 
 **Cách đọc** `[P]` đánh dấu task có thể chạy song song khi các điều kiện trước
 đó đã xong. Các đường dẫn mã nguồn và test tính từ thư mục gốc.
@@ -13,7 +13,7 @@
 
 ## Phase 2 — Chuẩn bị giao diện
 
-- [X] T002 Review và ghi xác nhận giao diện `propagate_features`, `fit_subspace` trong `specs/001-graph-propagation-svd/contracts/python-api.md` theo task nhóm `05-03`. Đối chiếu kiểu mảng, tham số, mặc định và đầu ra sẽ truyền cho bước affinity.
+- [X] T002 Review và ghi xác nhận giao diện `propagate_features`, `fit_subspace` trong `docs/specs/001-graph-propagation-svd/contracts/python-api.md` theo task nhóm `05-03`. Đối chiếu kiểu mảng, tham số, mặc định và đầu ra sẽ truyền cho bước affinity.
 
 ## Phase 3 — US1: Lan truyền đặc trưng trên đồ thị (P1, MVP)
 
@@ -46,7 +46,7 @@ và điều kiện được nêu trong thông báo theo [hợp đồng Python](c
 ## Phase 6 — Kiểm thử xuyên suốt và bàn giao
 
 - [X] T011 Bổ sung ca kiểm thử nối `propagate_features` với `fit_subspace` trong `tests/test_subspace.py`. Trên fixture graph của [quickstart](quickstart.md), kiểm tra `U` có shape `(3, 1)` và phép chiếu tái tạo `H` trong dung sai.
-- [ ] T012 Chạy `uv run pytest tests/test_graph.py tests/test_subspace.py` theo `specs/001-graph-propagation-svd/quickstart.md`. Lưu kết quả và xác nhận review của Trung trong phần bằng chứng của `specs/001-graph-propagation-svd/tasks.md`.
+- [ ] T012 Chạy `uv run pytest tests/test_graph.py tests/test_subspace.py` theo `docs/specs/001-graph-propagation-svd/quickstart.md`. Lưu kết quả và xác nhận review của Trung trong phần bằng chứng của `docs/specs/001-graph-propagation-svd/tasks.md`.
 
 ## Phụ thuộc và thứ tự thực hiện
 

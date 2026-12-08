@@ -2,7 +2,7 @@
 
 **Created** 2026-12-05
 **Status** Draft
-**Input** Task `05-01`, `05-03`, `05-04`, `05-05` của Khang trong [Master Checklist v2](../../docs/checklist.md).
+**Input** Task `05-01`, `05-03`, `05-04`, `05-05` của Khang trong [Master Checklist v2](../../checklist.md).
 
 ## User Scenarios & Testing *(mandatory)*
 

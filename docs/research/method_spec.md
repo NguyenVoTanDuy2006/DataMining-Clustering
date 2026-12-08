@@ -125,7 +125,7 @@ Module đặt thẳng trong `src/`. Quy ước chung: hàng thứ $i$ của mọ
 | `metrics` | `evaluate(y_true, y_pred)` | → `{"acc","nmi","ari"}`, thang 0–1 | không | T | Trung xác nhận 2026-12-07 |
 | `tracking` | `save_run(record, *, out_dir)` | `dict` → đường dẫn file raw JSON (và tổng hợp CSV) | không | T | Trung xác nhận 2026-12-07 |
 
-Chi tiết lỗi của `graph` và `subspace`: [hợp đồng Python](../../specs/001-graph-propagation-svd/contracts/python-api.md).
+Chi tiết lỗi của `graph` và `subspace`: [hợp đồng Python](../specs/001-graph-propagation-svd/contracts/python-api.md).
 
 `config` của `model` gồm: `k`, `p`, `bias`, `graph_normalization`, `normalize_affinity`, `seed`, `n_init`. Giá trị mặc định là cấu hình Full; `k` và `p` bắt buộc truyền.
 
