@@ -20,11 +20,12 @@ Symbol & Meaning \\
 $n$, $d$, $k$ & numbers of nodes, features, clusters \\
 $p$ & number of propagation steps \\
 $\hat{A}=A+I_n$ & adjacency matrix with self-loops \\
+$D_A,\ D_M$ & graph and affinity degree matrices \\
 $S\in\mathbb{R}^{n\times n}$ & normalized propagation matrix \\
 $H=S^pX\in\mathbb{R}^{n\times d}$ & smoothed features \\
 $U\in\mathbb{R}^{n\times k}$ & orthonormal subspace factor \\
 $C=UU^\top$ & coefficient matrix (never formed) \\
-$\Phi$, $m$ & kernel feature map and its dimension \\
+$b$, $\Phi$, $m$ & kernel bias, feature map, and map width \\
 $Q=\Phi(U)\in\mathbb{R}^{n\times m}$ & mapped factor \\
 $M=QQ^\top$ & affinity matrix (never formed) \\
 $Z\in\mathbb{R}^{n\times k}$ & spectral embedding \\
@@ -80,8 +81,8 @@ matrix.
 
 \subsection{Graph Propagation}
 \textit{Purpose.} This stage replaces each node's features by a weighted
-average over its neighborhood. Linked nodes often share a cluster, so the
-average brings their representations closer before self-expression.
+sum over its neighborhood. On homophilic graphs, aggregation can bring
+representations of nodes from the same cluster closer before self-expression.
 
 \textit{Operator.} Self-loops are added so that a node keeps part of its own
 features and every degree is positive. With
@@ -108,11 +109,12 @@ reflects both neighbors.
 \textit{Smoothing view.} Writing $S=I_n-\tilde{L}$, where $\tilde{L}$ is the
 normalized Laplacian of the graph with self-loops, each eigencomponent of a
 feature with eigenvalue $\lambda$ of $\tilde{L}$ is scaled by
-$(1-\lambda)^p$. Because of the self-loops, $0\le\lambda<2$. The components
-with $\lambda=0$ are preserved and all others decay as $p$ grows. A small $p$
-removes noise, whereas a very large $p$ leaves, on each connected component,
-little more than the direction determined by the node degrees
-(oversmoothing).
+$(1-\lambda)^p$. Because every node has a self-loop, $0\le\lambda<2$.
+The components with $\lambda=0$ are preserved and all others decay as
+$p$ grows, at rates determined by $|1-\lambda|$. A few steps can suppress
+variation between neighbors. In the limit each connected component retains
+only the direction proportional to the square roots of its node degrees,
+which is the oversmoothing effect.
 
 \textit{Computation.} $S^p$ is never formed, since powers of a sparse matrix
 become dense. Instead, $H$ is initialized to $X$ and multiplied by the sparse
@@ -129,9 +131,9 @@ regularizer by the constraint $C=UU^\top$ with orthonormal columns in $U$
 \quad\text{subject to}\quad U^\top U=I_k.
 \label{eq:objective}
 \end{equation}
-The paper does not name the norm; we read it as the Frobenius norm. The
-constraint makes $C$ a symmetric projector of rank $k$ and rules out the
-trivial solution $C=I_n$.
+We interpret the norm in the paper as the Frobenius norm. The constraint
+makes $C$ a symmetric projector of rank $k$ and rules out the trivial
+solution $C=I_n$ whenever $k<n$, as required by the spectral step.
 
 \textit{Solution.} Since $UU^\top$ is an orthogonal projector,
 \begin{equation}
@@ -186,7 +188,12 @@ are zero and the implementation retains the same width.
   \label{eq:implicit-degree}
 \end{equation}
 The two products in \eqref{eq:implicit-degree} compute all affinity
-degrees in $O(nm)$ time from $Q$.
+degrees in $O(nm)$ time from $Q$. With $b=0$, orthonormality of $U$
+gives $d_{M,i}=u_i^\top(U^\top U)u_i=\lVert u_i\rVert_2^2$, so a
+zero row has degree zero. With $b>0$, the diagonal term gives
+$d_{M,i}\ge M_{ii}=(\lVert u_i\rVert_2^2+b)^2\ge b^2$. Because $M$
+depends on $U$ through $UU^\top$, changing the orthonormal basis of the
+same subspace leaves the affinity unchanged.
 
 \subsection{Implicit Spectral Clustering}
 The affinity degree belongs to each node, so the implementation scales
@@ -204,7 +211,8 @@ In the implementation, a degree at or below
 $\tau_d=n\varepsilon\max_j d_{M,j}$ is treated as zero when
 its absolute value is within $\tau_d$, where $\varepsilon$ is machine
 epsilon. The inverse square-root factor then assigns zero to that
-diagonal entry and the corresponding embedding row is zero.
+diagonal entry, and the implementation sets the corresponding embedding
+row to zero explicitly.
 Every node remains in the final K-Means step. On an affinity with
 positive degrees, $D_M^{1/2}\mathbf{1}_n$ is an eigenvector with
 eigenvalue one. Following Algorithm~1 of the paper
@@ -212,15 +220,29 @@ eigenvalue one. Following Algorithm~1 of the paper
 vectors numbered $2$ through $k+1$ and applies K-Means directly to
 their rows. AB2 decomposes $Q$ directly and keeps the same vector
 selection rule. The implementation reports an error for a degree
-below $-\tau_d$ or if the factor has insufficient
-numerical rank for the requested embedding.
+below $-\tau_d$ or if the $(k+1)$-th singular value of the factor is at
+most $\max(n,m)\varepsilon$ times its largest singular value.
+
+\subsection{Clustering the Spectral Embedding}
+The embedding gives each node a point $z_i$ in $\mathbb{R}^k$. K-Means
+turns these continuous points into a partition by minimizing
+\begin{equation}
+\min_{\pi \in \{1,\dots,k\}^n,\ \mu_1,\ldots,\mu_k \in \mathbb{R}^k}
+\sum_{i=1}^{n}\lVert z_i-\mu_{\pi_i}\rVert_2^2,
+\label{eq:kmeans-objective}
+\end{equation}
+where $\mu_j$ is the centroid of cluster $j$. Lloyd's algorithm alternates
+between assigning points to their nearest centroid and recomputing centroids
+from the assigned points. Our reproduction uses the lowest-inertia result
+across 20 seeded k-means++ initializations, with at most 300 iterations per
+initialization and a convergence tolerance of $10^{-4}$.
 
 \subsection{Complexity Analysis}
 \subsubsection{Time Complexity}
 We assume a sparse adjacency matrix, dense $X$ and $H$, and
 $k\le\min(n,d)$. Table~\ref{tab:time} separates the costs reported by the
 authors \cite{fettal2023sagsc} from those of our implementation. Here
-$m=\binom{k+2}{2}$ for the quadratic kernel, $I$ is the number of Lloyd
+$m=\binom{k+2}{2}$ for the quadratic kernel, $q=\min(n,m)$, $I$ is the number of Lloyd
 iterations, $R$ the number of $k$-means restarts, and $L\ge k$ the number of
 Lanczos steps.
 
@@ -237,7 +259,7 @@ $H=S^pX$ & $O(p|\mathcal{E}|d)$ & $O(p(|\mathcal{E}|+n)d)$ \\
 SVD of $H$ & $O(nd\log k)$ & $O(Lnd+(n+d)L^2)$ \\
 Rank check & --- & $O(ndk+(n+d)k^2)$ \\
 $Q$ and degrees & $O(nm)$ & $O(nm)$ \\
-SVD of normalized $Q$ & $O(nm\log k)$ & $O(nm^2)$ (planned) \\
+SVD of normalized $Q$ & $O(nm\log k)$ & $O(nmq)$ \\
 $k$-means & $O(nk^2)$ & $O(RInk^2)$ \\
 \hline
 \end{tabular}
@@ -258,9 +280,10 @@ reported in the paper.
 
 \textit{Later stages.} Row degrees are obtained as
 $Q(Q^\top\mathbf{1}_n)$ in $O(nm)$ time, instead of $O(n^2m)$ if $M$ were
-formed. A full economy SVD of the normalized factor costs $O(nm^2)$, that is,
-$O(nk^4)$ here; it is practical only for small $k$. The paper's $O(nk^2)$ for
-$k$-means corresponds to one iteration of one run.
+formed. For the benchmark datasets, $n\ge m$, so the economy SVD of
+the normalized factor costs $O(nm^2)=O(nk^4)$. This step becomes expensive
+as the number of clusters grows. The paper's $O(nk^2)$ for K-Means
+corresponds to one iteration of one run.
 
 \textit{Total and comparison.} The authors report
 \begin{equation}
@@ -277,14 +300,21 @@ SVD and is therefore not guaranteed for our implementation. Measured runtimes
 are needed to compare the methods in practice.
 
 \subsubsection{Space Complexity}
-SAGSC avoids instantiating both the $n \times n$ self-expressive coefficient matrix $C = U U^\top$ and the $n \times n$ quadratic affinity matrix $M = Q Q^\top$. In our implementation, peak memory is governed by four components:
-\begin{enumerate}
-    \item \textbf{Sparse graph operator}: storing $A$, $\hat{A} = A + I$, and the normalized sparse operator $S$ in CSR format requires $O(|E| + n)$ memory. Repeated sparse--dense multiplication $H \leftarrow S H$ avoids forming dense powers $S^p$.
-    \item \textbf{Propagated features}: $X$ and $H \in \mathbb{R}^{n \times d}$ require $O(nd)$ memory.
-    \item \textbf{Low-rank subspace factor}: truncated SVD stores $U \in \mathbb{R}^{n \times k}$ in $O(nk)$ memory plus the Lanczos/Krylov workspace of the partial SVD solver.
-    \item \textbf{Implicit quadratic feature map and spectral embedding}: $Q, \hat{Q} \in \mathbb{R}^{n \times m}$ with $m = \binom{k+2}{2} = \frac{(k+2)(k+1)}{2}$, the degree vector $d_M = Q(Q^\top \mathbf{1}) \in \mathbb{R}^n$, and the spectral embedding $Z \in \mathbb{R}^{n \times k}$ require $O(n(m + k))$ memory (plus $O(m^2)$ for economy SVD of $\hat{Q}$ and $O(k^2)$ for K-Means centroids).
-\end{enumerate}
-Summing these terms yields $O(|E| + n(d + m + k))$ total memory, matching the $O(n(k + d + m))$ space complexity reported in Table~1 of the paper when the sparse edge term is omitted. Unlike classical subspace clustering methods (LSR, EnSC, SSC-OMP) whose $O(n^2)$ memory prohibits scaling to large graphs, SAGSC remains linear in $n$ whenever $k$ (and thus $m$) is small relative to $n$. However, because $m = O(k^2)$, memory grows quadratically in the number of clusters $k$ when $k$ becomes large.
+CSR storage for the graph and its propagation operator costs
+$O(|\mathcal{E}|+n)$. The features $X$ and $H$ take $O(nd)$ space.
+The subspace factor $U$ and embedding $Z$ each take $O(nk)$, and
+$Q$ and $\widehat Q$ each take $O(nm)$. The degree vector has $n$
+entries and the K-Means centroids have $k^2$ entries. Together these
+arrays take $O(|\mathcal{E}|+n(d+k+m))$, which agrees with the storage
+bound in the paper after accounting for CSR graph storage.
 
-\paragraph{K-Means discretization convention.}
-Because Algorithm~1 of the paper leaves K-Means hyperparameters unspecified, our reproduction fixes \texttt{KMeans} with \texttt{n\_init=20}, \texttt{init="k-means++"}, \texttt{max\_iter=300}, \texttt{tol=1e-4}, \texttt{algorithm="lloyd"}, and explicit \texttt{random\_state=seed} across SAGSC and all K-Means-based baselines.
+The implementation also allocates solver workspace. A Lanczos basis
+with $L$ steps can take $O((n+d)L)$ space. The economy SVD of
+$\widehat Q$ produces factors requiring $O((n+m)q)$ space, which is
+$O(nm+m^2)$ when $n\ge m$. By storing factors of $C$ and $M$, SAGSC
+avoids the $O(n^2)$ coefficient and affinity storage associated with
+LSR. SGC uses the same sparse propagation and feature storage but
+does not allocate the kernel or spectral factors. With fixed $d$, $k$,
+and solver basis size, SAGSC's storage scales with the number of nodes
+and edges. The quadratic kernel width makes large $k$ costly even on a
+sparse graph.

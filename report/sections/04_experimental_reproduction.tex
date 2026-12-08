@@ -48,7 +48,9 @@ Raw artifacts store metrics in $[0, 1]$ (ARI $\in [-1, 1]$); report tables multi
 All runs are orchestrated by \texttt{src/runner.py} using \texttt{configs/experiments.json} over ten fixed seeds ($0$--$9$). Unlike the paper---which reports the best accuracy from a grid search over propagation power $p$ on a 12\,GB GPU in TensorFlow---our protocol fixes $p = 2$ for ACM, DBLP, and Cora and $p = 4$ for Wiki to prevent label leakage during hyperparameter selection. K-Means uses \texttt{n\_init=20}, \texttt{k-means++}, \texttt{max\_iter=300}, \texttt{tol=1e-4}, and \texttt{lloyd} (DL-13). Subspace SVD uses SciPy PROPACK (dense NumPy SVD when $\max(n,d) \le 64$ or $k = \min(n,d)$) rather than randomized SVD (DL-04). Wall-clock runtime is measured with \texttt{time.perf\_counter()} strictly from in-RAM \texttt{DatasetBundle} inputs to predicted labels, after one untimed warm-up per configuration, excluding file I/O, metric evaluation, and W\&B logging. Every run is persisted atomically as JSON before optional W\&B logging, with failed runs logged explicitly rather than retried under different seeds.
 
 \subsection{Main Clustering-Quality Results (E1)}
-Table~\ref{tab:e1-quality} compares our results with Table~3 of the paper on ACM and DBLP (10 seeds per cell, 40 runs per dataset; source: \texttt{results/tables/runs\_summary.csv}, tabulated in \texttt{notebooks/01\_main\_quality.ipynb}). \textbf{Wiki has no final E1 run yet and is not reported.}
+Table~\ref{tab:e1-quality} compares all four methods on ACM and DBLP with
+Table~3 of the paper, using 10 seeds per method and dataset.
+Table~\ref{tab:author-code} also includes the Wiki results for Full SAGSC.
 
 \begin{table}[t]
 \centering
@@ -109,7 +111,50 @@ SAGSC ($A, X$) & $\mathbf{64.9 \pm 0.0}$ & $\mathbf{49.3 \pm 0.0}$ & $\mathbf{39
 Key observations on Cora (40/40 runs): (1) SAGSC achieves the highest clustering quality across all three metrics ($64.9\%$ ACC, $49.3\%$ NMI, $39.8\%$ ARI) while running $13.6\times$ faster than feature-only K-Means ($4.248$\,s) and $15.0\times$ faster than SGC+K-Means ($4.692$\,s), because K-Means operates on the $7$-dimensional spectral embedding $Z$ rather than $1{,}433$ features; (2) graph-only SC($A$) is fastest ($0.076$\,s) but collapses in quality ($3.8\%$ NMI, $0.3\%$ ARI) because Cora contains multiple disconnected components, whereas SAGSC's positive quadratic kernel bias ($b = 1/\sqrt{2} > 0$) induces a connected implicit affinity graph; and (3) SAGSC eliminates the high seed sensitivity observed in SGC+K-Means ($\pm 0.0\%$ vs.\ $\pm 4.3\%$ ACC). Generalization remains bounded because Cora is still a homophilic citation network similar in domain to ACM and DBLP; behavior on heterophilic graphs or very large $k$ (where $m = \binom{k+2}{2}$ grows quadratically) is not tested here.
 
 \subsection{Comparison with the Paper and Author Code}
-The comparison with the authors' public code has \textbf{not been performed}: the environment for it was not set up, so no author-code column is reported and paper numbers are never used in its place. Paper values appear only in Table~\ref{tab:e1-quality}.
+We ran the released SAGSC implementation at commit \texttt{97a6e01} on
+TensorFlow CPU 2.15.1. The 30 runs use the same source dataset files,
+propagation orders, cluster counts, kernel bias, and seed IDs as our
+Full E1 runs. The released code uses TF-IDF, two successive graph
+normalizations, feature centering before the first SVD, randomized SVD
+in both stages, and the scikit-learn 1.2.2 defaults for K-Means
+(10 initializations). Our implementation uses the symmetric propagation
+of Eq.~\eqref{eq:propagation}, uncentered features, PROPACK or economy SVD
+for the subspace factor, economy SVD for the spectral embedding, and
+20 K-Means initializations. The comparison therefore measures the combined
+effect of two implementations on the same source inputs.
+
+\begin{table}[t]
+\centering
+\caption{Full SAGSC quality (\%). The paper column is the reported mean.
+The two executable implementations report mean $\pm$ sample SD over seeds
+0--9 for each dataset.}
+\label{tab:author-code}
+\footnotesize
+\begin{tabular}{llrrr}
+\hline
+Data & Metric & Paper & Author code & Group \\
+\hline
+ACM & ACC & 93.3 & $93.21 \pm 0.05$ & $83.13 \pm 0.03$ \\
+    & NMI & 75.1 & $75.00 \pm 0.14$ & $54.55 \pm 0.06$ \\
+    & ARI & 80.9 & $80.76 \pm 0.12$ & $57.29 \pm 0.07$ \\
+DBLP & ACC & 93.1 & $93.00 \pm 0.13$ & $89.52 \pm 0.01$ \\
+     & NMI & 78.1 & $77.93 \pm 0.24$ & $70.25 \pm 0.00$ \\
+     & ARI & 83.2 & $83.20 \pm 0.29$ & $75.06 \pm 0.02$ \\
+Wiki & ACC & 56.0 & $53.96 \pm 2.98$ & $43.29 \pm 1.26$ \\
+     & NMI & 53.5 & $52.17 \pm 1.25$ & $41.52 \pm 0.82$ \\
+     & ARI & 34.1 & $30.99 \pm 2.67$ & $11.31 \pm 0.45$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The released implementation comes within 0.17 percentage points of all
+paper means on ACM and DBLP. On Wiki it remains 2.04 points below the
+paper in ACC and 3.11 points below in ARI, with greater variation across
+seeds. The released implementation scores higher than our reproduction on
+all nine dataset--metric pairs. Using the same input file checksums shows
+that the observed differences between the two executable implementations
+arise after the source files are loaded. The comparison changes several
+choices at once, so the contribution of an individual step remains open.
 
 \subsection{Discrepancy Analysis}
 The largest gaps appear for K-Means($X$), a method that uses no SAGSC component, so the gap is not caused by propagation, the kernel or the SVD. We tested two hypotheses with diagnostic runs that are not part of the 220 final runs and are not logged to W\&B.
@@ -118,4 +163,9 @@ The largest gaps appear for K-Means($X$), a method that uses no SAGSC component,
 
 \emph{Grid search over $p$.} The paper reports the best $p$, whereas we fix it. Choosing $p\in\{1,\dots,10\}$ with the labels (an oracle, seed $0$) gives at most $83.1\%$ ACC on ACM and $89.5\%$ on DBLP, identical to our fixed $p=2$ results and far from $93.3\%$ and $93.1\%$. The $p$ protocol therefore does \emph{not} explain the gap.
 
-The remaining gap is \textbf{unexplained}. Untested candidates are a different feature preprocessing in the paper's pipeline, a different K-Means initialization or number of restarts, a different definition of the propagation filter, and a different dataset snapshot. Resolving this requires running the authors' code on the same inputs, which has not been done, so we make no claim about the cause and did not tune any hyper-parameter toward the paper's numbers. SAGSC is also almost deterministic across seeds (std $\le 0.1$ points), so the ten seeds probe only the final K-Means step.
+Table~\ref{tab:author-code} narrows the remaining gap for Full SAGSC to
+choices that differ between the executable pipelines, including feature
+preprocessing, propagation, SVD, and K-Means restarts. Which choices
+account for how much of the gap would require changing them individually.
+Both the partial SVD and K-Means in our pipeline receive the experiment
+seed. The observed variation is small on ACM and DBLP and higher on Wiki.
