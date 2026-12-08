@@ -30,6 +30,13 @@ CSV lưu `stage`, `run_key`, checksum dữ liệu, commit, cấu hình, seed và
 
 ## Kết quả ghép cặp E3
 
+Các notebook E3 đọc khóa cặp và commit từ `tables/e3_paired_deltas.csv`.
+AB1/AB2 dùng Full ACM bổ sung trong bảng final. AB3 dùng
+[10 lượt Full ACM gốc](evidence/e3/full-controls/acm/ab3_legacy_full.csv),
+được trích theo khóa và commit từ bản CSV tại `dc0973a`. Lượt E1 ACM
+chạy lại có thể trùng khóa với lượt gốc nhưng commit khác. File lịch sử
+này chỉ dùng để tái tạo cặp AB3, và nằm ngoài bảng đếm run final.
+
 Chênh lệch là biến thể trừ Full, tính bằng điểm phần trăm và lấy trung bình trên 10 seed ghép cặp cho từng bộ. AB1 bỏ bias cho kết quả dương ở cả ba metric trên ACM. Trên Wiki, NMI tăng nhưng ACC và ARI giảm. AB2 bỏ chuẩn hóa affinity cho chênh lệch trung bình gần 0 ở cả hai bộ. AB3 đổi sang random walk có chênh lệch trung bình nhỏ trên ACM, trong khi cả ba metric đều tăng trên Wiki. Mỗi cặp dùng cùng SHA. Riêng AB3 ACM giữ các cặp gốc ở `da524e0`, còn AB3 Wiki dùng `9baadcb`. [Từng seed](tables/e3_paired_deltas.csv) · [Trung bình và độ lệch chuẩn mẫu](tables/e3_paired_summary.csv) · [Biểu đồ](figures/e3_paired_deltas.png)
 
 ## Bằng chứng chạy trên Colab CPU

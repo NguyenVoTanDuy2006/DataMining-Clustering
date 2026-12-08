@@ -85,16 +85,24 @@ Build bản nháp IEEE từ root bằng `(cd report && bash build.sh)`.
 
 ## Thực nghiệm và liên kết công khai
 
-Xem [kế hoạch chuyển sang Colab](docs/plan.md#chuyển-notebook-sang-colab--cập-nhật-0812) để biết cách tái tạo môi trường và nghiệm thu. Mở file `.ipynb` trên Colab. Clone hoặc giải nén checkout đã ghim commit vào `/content/DataMining-Clustering`, hoặc sửa `repo_root` trong cell setup. Giữ mã nguồn, config và CSV từ cùng commit rồi chọn **Run all** trên runtime Python 3.12 trở lên. E2 đọc kết quả E1 đã lưu trong repo.
+Cột **Drive** mở bản notebook đã lưu kết quả. Cột **Colab** mở notebook từ GitHub.
 
-| Thực nghiệm | Notebook | Colab | W&B run |
-| --- | --- | --- | --- |
-| E1 — Chất lượng trên ACM, DBLP, Wiki | [01_main_quality.ipynb](notebooks/ipynb/01_main_quality.ipynb) | Chưa có link | Đủ **120/120 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E1`: `E1_acm`, `E1_dblp`, `E1_wiki`) |
-| E2 — So sánh thời gian | [02_runtime_comparison.ipynb](notebooks/ipynb/02_runtime_comparison.ipynb) | Chưa có link | Tái dùng **120/120 run E1** (không tạo run giả; lọc `experiment=E1` trên W&B) |
-| E3 / AB1 — Bỏ bias kernel | [03_kernel_ablation.ipynb](notebooks/ipynb/03_kernel_ablation.ipynb) | Chưa có link | Đủ **20/20 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E3`, `variant=ab1_no_bias`) |
-| E4 — Đánh giá trên Cora | [04_new_dataset.ipynb](notebooks/ipynb/04_new_dataset.ipynb) | Chưa có link | Đủ **40/40 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E4`, `E4_cora`) |
-| E3 / AB2 — Bỏ chuẩn hóa degree affinity | [05_affinity_normalization_ablation.ipynb](notebooks/ipynb/05_affinity_normalization_ablation.ipynb) | Chưa có link | Đủ **20/20 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E3`, `variant=ab2_no_affinity_norm`) |
-| E3 / AB3 — Symmetric so với random-walk normalization | [06_graph_normalization_ablation.ipynb](notebooks/ipynb/06_graph_normalization_ablation.ipynb) | Chưa có link | Đủ **20/20 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E3`, `variant=ab3_random_walk`) |
+Để chạy lại, mở notebook trong Colab và chọn runtime CPU với Python 3.12 trở lên. Thêm một cell trước cell setup và clone repo vào đúng thư mục mà notebook sử dụng.
+
+```python
+!git clone https://github.com/NguyenVoTanDuy2006/DataMining-Clustering.git /content/DataMining-Clustering
+```
+
+Nếu đang kiểm tra một bản nộp đã chốt, checkout đúng commit hoặc tag của bản đó trong thư mục clone. Sau đó chọn **Runtime → Run all**. E2 đọc kết quả E1 đã lưu trong repo.
+
+| Thực nghiệm | Notebook | Drive | Colab | W&B run |
+| --- | --- | --- | --- | --- |
+| E1 — Chất lượng trên ACM, DBLP, Wiki | [01_main_quality.ipynb](notebooks/ipynb/01_main_quality.ipynb) | [Xem trên Drive](https://drive.google.com/file/d/1EbBQ8id3UDS5YLS_ODVI7xV8tv-TzJki/view?usp=sharing) | [Open in Colab](https://colab.research.google.com/github/NguyenVoTanDuy2006/DataMining-Clustering/blob/master/notebooks/ipynb/01_main_quality.ipynb) | Đủ **120/120 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E1`: `E1_acm`, `E1_dblp`, `E1_wiki`) |
+| E2 — So sánh thời gian | [02_runtime_comparison.ipynb](notebooks/ipynb/02_runtime_comparison.ipynb) | [Xem trên Drive](https://drive.google.com/file/d/1BeQvfdbv_y5Jx7e7BZJUp-Mx0fg0hrYx/view?usp=sharing) | [Open in Colab](https://colab.research.google.com/github/NguyenVoTanDuy2006/DataMining-Clustering/blob/master/notebooks/ipynb/02_runtime_comparison.ipynb) | Tái dùng **120/120 run E1** (không tạo run giả; lọc `experiment=E1` trên W&B) |
+| E3 / AB1 — Bỏ bias kernel | [03_kernel_ablation.ipynb](notebooks/ipynb/03_kernel_ablation.ipynb) | [Xem trên Drive](https://drive.google.com/file/d/19O2SspFAyM9S59UjLkFVYkVzmFF2X1Fq/view?usp=sharing) | [Open in Colab](https://colab.research.google.com/github/NguyenVoTanDuy2006/DataMining-Clustering/blob/master/notebooks/ipynb/03_kernel_ablation.ipynb) | Đủ **20/20 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E3`, `variant=ab1_no_bias`) |
+| E4 — Đánh giá trên Cora | [04_new_dataset.ipynb](notebooks/ipynb/04_new_dataset.ipynb) | [Xem trên Drive](https://drive.google.com/file/d/1bxRvjRyWZ5fMbVRa2jUlSH-3HOlIIPY4/view?usp=sharing) | [Open in Colab](https://colab.research.google.com/github/NguyenVoTanDuy2006/DataMining-Clustering/blob/master/notebooks/ipynb/04_new_dataset.ipynb) | Đủ **40/40 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E4`, `E4_cora`) |
+| E3 / AB2 — Bỏ chuẩn hóa degree affinity | [05_affinity_normalization_ablation.ipynb](notebooks/ipynb/05_affinity_normalization_ablation.ipynb) | [Xem trên Drive](https://drive.google.com/file/d/1TGdWVyfJMIkI213SiYR5tehPYYClTz-e/view?usp=sharing) | [Open in Colab](https://colab.research.google.com/github/NguyenVoTanDuy2006/DataMining-Clustering/blob/master/notebooks/ipynb/05_affinity_normalization_ablation.ipynb) | Đủ **20/20 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E3`, `variant=ab2_no_affinity_norm`) |
+| E3 / AB3 — Symmetric so với random-walk normalization | [06_graph_normalization_ablation.ipynb](notebooks/ipynb/06_graph_normalization_ablation.ipynb) | [Xem trên Drive](https://drive.google.com/file/d/1-p2qCO3RSly6d6NlG3wjycBFss6KkSzm/view?usp=sharing) | [Open in Colab](https://colab.research.google.com/github/NguyenVoTanDuy2006/DataMining-Clustering/blob/master/notebooks/ipynb/06_graph_normalization_ablation.ipynb) | Đủ **20/20 run** trên [W&B](https://forge.coreweave.com/wandb/lekhangphuc24127180-hcmus/sagsc-clustering-reproduction) (`experiment=E3`, `variant=ab3_random_walk`) |
 
 Phạm vi kế hoạch cập nhật gồm sáu notebook. E3 chạy trên ACM/Wiki, 10 seed cho Full và từng biến thể; Full dùng chung cho ba phép đối chiếu. Audit ngày 08/12 xác nhận đủ **220/220 run final** (230 dòng kèm 10 run đối chứng `E3 acm full`, 0 thiếu, 0 trùng, 0 lỗi, 230/230 `wandb_id`, 0 sai SHA-256) trong [biên bản audit](docs/research/audit_220_runs.md).
 

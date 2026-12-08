@@ -1,5 +1,7 @@
 """Match SAGSC ablation results to comparable Full runs for notebook analysis."""
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -9,6 +11,42 @@ VARIANT_COLUMNS = {
     "normalize_affinity": "normalize_affinity",
     "graph_normalization": "graph_normalization",
 }
+PAIR_LABELS = {
+    "ab1_no_bias": "AB1",
+    "ab2_no_affinity_norm": "AB2",
+    "ab3_random_walk": "AB3",
+}
+
+
+def load_final_ablation_runs(variant: str, results_root: Path = Path("results")) -> pd.DataFrame:
+    """Select the exact Full and variant runs recorded in the final pairing evidence.
+
+    Use both run key and commit. The original AB3 ACM Full shares run keys
+    with the new E1 ACM benchmark but was run at a different commit.
+    """
+    tables = results_root / "tables"
+    recorded = pd.read_csv(tables / "e3_paired_deltas.csv")
+    recorded = recorded.loc[recorded["ablation"].eq(PAIR_LABELS[variant])]
+    if recorded.empty or recorded.duplicated(["dataset", "seed"]).any():
+        raise ValueError(f"Missing or duplicate recorded pairs for {variant}")
+
+    runs = pd.read_csv(tables / "runs_summary.csv")
+    if variant == "ab3_random_walk":
+        legacy = pd.read_csv(
+            results_root / "evidence/e3/full-controls/acm/ab3_legacy_full.csv"
+        )
+        runs = pd.concat([runs, legacy], ignore_index=True)
+    selected = []
+    for arm in ("full", "ablation"):
+        keys = recorded[[f"run_key_{arm}", "commit"]].rename(
+            columns={f"run_key_{arm}": "run_key"}
+        )
+        matching = keys.merge(runs, how="left", on=["run_key", "commit"],
+                              validate="one_to_one", indicator=True)
+        if not matching["_merge"].eq("both").all():
+            raise ValueError(f"Missing recorded {arm} run for {variant}")
+        selected.append(matching.drop(columns="_merge"))
+    return pd.concat(selected, ignore_index=True)
 
 
 def pair_ablation_runs(
