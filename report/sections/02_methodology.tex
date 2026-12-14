@@ -378,14 +378,14 @@ that bound. Equation~\eqref{eq:implementation-total} accounts for these terms.
 \label{tab:predecessor-complexity}
 \centering
 \scriptsize
-\begin{tabular}{p{0.24\columnwidth}p{0.40\columnwidth}p{0.28\columnwidth}}
+\begin{tabular}{lll}
 \hline
 Method & Time & Space \\
 \hline
 K-Means & $O(ndk)$ & $O(n(k+d))$ \\
 LSR, EnSC, SSC-OMP & $O(n^2k)$ & $O(n^2)$ \\
 SGC, S$^2$GC, GCC & $O(p|\mathcal{E}|d+ndk)$ & $O(n(k+d))$ \\
-SAGSC & \shortstack[l]{$O(p|\mathcal{E}|d+$\\$n(d+m)\log k+$\\$nk^2)$} & $O(n(k+d+m))$ \\
+SAGSC & $O(p|\mathcal{E}|d+n(d+m)\log k+nk^2)$ & $O(n(k+d+m))$ \\
 \hline
 \end{tabular}
 \end{table*}
