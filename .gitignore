@@ -33,7 +33,6 @@ template/
 /report/*.out
 /report/*.synctex.gz
 /report/*.toc
-/report/main.pdf
 /.omx
 /.specify
 /.agents
